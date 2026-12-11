@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { CheckCircle, Clock, TrendingUp, Users, Send, MessageCircle, Zap, Shield } from "lucide-react";
@@ -8,21 +8,30 @@ import { insertLead, SUPABASE_READY } from "@/lib/leads";
 import { SERVICES } from "@/data/services";
 import { useBudgetOptions } from "@/utils/useBudgetOptions";
 import { trackLead, trackContactClick } from "@/lib/trackLead";
+import { LEAD_COUNTRIES, OTHER_COUNTRY, visitorCountryName, hasContactChannel } from "@/lib/leadCountry";
 
 export default function ConsultationPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ name:"", email:"", phone:"", service:"", website_social:"", budget:"", business:"" });
+  const [form, setForm] = useState({ name:"", email:"", phone:"", country:"", service:"", website_social:"", budget:"", business:"" });
   const budgetOptions = useBudgetOptions();
-  const [status, setStatus] = useState<"idle"|"sending"|"err">("idle");
+  const [status, setStatus] = useState<"idle"|"sending"|"err"|"need-contact">("idle");
+
+  // Pre-fill the visitor's country from the geo cookie (after mount, to stay hydration-safe).
+  useEffect(() => {
+    setForm((f) => (f.country ? f : { ...f, country: visitorCountryName() }));
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // One way to reply is enough: WhatsApp/phone or email.
+    if (!hasContactChannel(form.phone, form.email)) { setStatus("need-contact"); return; }
     setStatus("sending");
 
     // Save into the CRM (Manage Leads) — best effort, doesn't block the redirect.
     if (SUPABASE_READY) {
       try {
         const notes = [
+          form.country && `Country: ${form.country}`,
           form.business,
           form.website_social && `Website/Social: ${form.website_social}`,
           form.budget && `Budget: ${form.budget}`,
@@ -41,7 +50,7 @@ export default function ConsultationPage() {
         body: JSON.stringify({...form, _subject:"Free Consultation Request — HaadinGlobal"}),
       });
       if (r.ok) {
-        trackLead("consultation-form");
+        trackLead("consultation-form", form.country);
         router.push(`/thank-you?name=${encodeURIComponent(form.name)}`);
       } else {
         setStatus("err");
@@ -76,7 +85,7 @@ export default function ConsultationPage() {
                   {icon:<CheckCircle size={17}/>,t:"Growth Opportunities",d:"Top 3 fastest ROI opportunities identified for your business"},
                   {icon:<Users size={17}/>,t:"Custom 90-Day Roadmap",d:"Actionable growth plan with clear milestones"},
                   {icon:<Clock size={17}/>,t:"Zero Pressure",d:"Genuinely free — no aggressive sales or hidden agenda"},
-                  {icon:<Shield size={17}/>,t:"Pakistani Market Experts",d:"Team that understands your local and international market"},
+                  {icon:<Shield size={17}/>,t:"Pakistan, Gulf, UK & US Experience",d:"Clients in Pakistan, Saudi Arabia and the UAE; Arabic and English work"},
                 ].map((item,i) => (
                   <motion.div key={item.t}
                     initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}} transition={{delay:0.15+i*0.08}}
@@ -109,13 +118,23 @@ export default function ConsultationPage() {
                           <input id="consult-name" autoComplete="name" type="text" required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Your full name"/>
                         </div>
                         <div>
-                          <label htmlFor="consult-phone">WhatsApp Number *</label>
-                          <input id="consult-phone" autoComplete="tel" type="tel" required value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="Your WhatsApp number"/>
+                          <label htmlFor="consult-country">Country</label>
+                          <select id="consult-country" autoComplete="country-name" value={form.country} onChange={e=>setForm({...form,country:e.target.value})}>
+                            {LEAD_COUNTRIES.map(c => <option key={c.code} value={c.name}>{c.name}</option>)}
+                            <option value={OTHER_COUNTRY}>Other country</option>
+                          </select>
                         </div>
                       </div>
-                      <div>
-                        <label htmlFor="consult-email">Email Address *</label>
-                        <input id="consult-email" autoComplete="email" type="email" required value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/>
+                      <p className="text-slate-400 text-xs -mb-1">WhatsApp or email: one is enough.</p>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="consult-phone">WhatsApp Number</label>
+                          <input id="consult-phone" autoComplete="tel" type="tel" value={form.phone} onChange={e=>{setForm({...form,phone:e.target.value}); if (status==="need-contact") setStatus("idle");}} placeholder="+966 / +971 / +92 …"/>
+                        </div>
+                        <div>
+                          <label htmlFor="consult-email">Email Address</label>
+                          <input id="consult-email" autoComplete="email" type="email" value={form.email} onChange={e=>{setForm({...form,email:e.target.value}); if (status==="need-contact") setStatus("idle");}} placeholder="you@example.com"/>
+                        </div>
                       </div>
                       <div>
                         <label htmlFor="consult-service">Service of Interest</label>
@@ -142,6 +161,11 @@ export default function ConsultationPage() {
                         <textarea id="consult-business" rows={3} value={form.business} onChange={e=>setForm({...form,business:e.target.value})}
                           placeholder="What do you sell? What challenge are you facing? What results do you want?"/>
                       </div>
+                      {status === "need-contact" && (
+                        <p role="alert" className="text-amber-300 text-sm bg-amber-500/10 px-3 py-2 rounded-lg">
+                          Please add a WhatsApp number or an email so we can reply.
+                        </p>
+                      )}
                       {status === "err" && (
                         <p className="text-red-400 text-sm bg-red-500/10 px-3 py-2 rounded-lg">
                           Failed to send. <button type="button" onClick={() => { trackContactClick("whatsapp-consultation-error"); window.open(SITE.social.whatsapp, "_blank", "noopener,noreferrer"); }} className="underline font-semibold text-red-300">WhatsApp us directly</button>

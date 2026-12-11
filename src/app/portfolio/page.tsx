@@ -7,9 +7,9 @@ import { TrendingUp, Search, ShoppingBag, Megaphone, ExternalLink, ArrowRight } 
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Work & Client Results",
+  title: "Portfolio: Websites, Shopify, SEO & Ads Work",
   description:
-    "Real projects HaadinGlobal has delivered — Shopify stores, web apps, SEO and Google/Meta Ads for clients in Pakistan, UAE and Saudi Arabia. See our results.",
+    "Live client projects in Pakistan, Dubai and Saudi Arabia: Shopify stores, business websites, web apps, SEO and Google Ads, with what we built for each one.",
   path: "/portfolio",
 });
 

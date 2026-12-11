@@ -6,9 +6,9 @@ import LandingLeadForm from "@/components/landing/LandingLeadForm";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing — Transparent Plans",
+  title: "Digital Marketing Prices & Packages",
   description:
-    "Transparent pricing for SEO, web development, Shopify, Meta and Google Ads: PKR for Pakistan, USD for international clients. Monthly and one-time.",
+    "Starting prices for SEO, Meta & Google Ads, websites and Shopify: monthly plans and one-time projects, in PKR for Pakistan and USD worldwide. Ad spend extra.",
   path: "/pricing",
 });
 

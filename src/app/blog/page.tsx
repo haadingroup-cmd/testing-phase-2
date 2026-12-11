@@ -5,9 +5,9 @@ import { BLOG_POSTS } from "@/data/blog";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Blog — Digital Marketing Insights",
+  title: "Digital Marketing Blog: SEO, Ads & Websites",
   description:
-    "Practical guides on SEO, web development, Shopify, Meta Ads and Google Ads from the HaadinGlobal team: costs, timelines and what brings leads.",
+    "Practical guides on SEO, websites, Shopify, Meta Ads and Google Ads from the HaadinGlobal team: real costs, honest timelines and what actually brings leads.",
   path: "/blog",
 });
 

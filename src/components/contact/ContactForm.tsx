@@ -8,6 +8,7 @@ import { insertLead, SUPABASE_READY } from "@/lib/leads";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useBudgetOptions } from "@/utils/useBudgetOptions";
 import { trackLead, trackContactClick } from "@/lib/trackLead";
+import { visitorCountryName } from "@/lib/leadCountry";
 
 const SERVICES_LIST = [
   "Meta Ads","Google Ads","TikTok Ads","SEO Services","Social Media Management",
@@ -25,6 +26,7 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus("sending");
     const fd = new FormData(e.currentTarget);
+    fd.append("country", visitorCountryName());
     const name = (fd.get("name") as string) || "";
 
     // Save the lead into the CRM (Supabase) too, so it appears in the dashboard
@@ -36,7 +38,7 @@ export default function ContactForm() {
           phone: (fd.get("phone") as string) || (fd.get("whatsapp") as string) || "",
           email: (fd.get("email") as string) || "",
           service: (fd.get("service") as string) || "",
-          message: (fd.get("message") as string) || "",
+          message: [`Country: ${fd.get("country")}.`, (fd.get("message") as string) || ""].join(" ").trim(),
           source: "website",
           status: "new",
         });
@@ -48,7 +50,7 @@ export default function ContactForm() {
         method: "POST", body: fd, headers: { Accept: "application/json" },
       });
       if (r.ok) {
-        trackLead("contact-form");
+        trackLead("contact-form", visitorCountryName());
         router.push(`/thank-you?name=${encodeURIComponent(name)}`);
       } else {
         setStatus("err");

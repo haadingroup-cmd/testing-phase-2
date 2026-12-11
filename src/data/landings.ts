@@ -38,7 +38,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal is a Sahiwal-based digital marketing agency helping local shops, academies, clinics, property dealers and online stores get more customers with Meta Ads, Google Ads and SEO — managed by specialists who care about your ROI.",
     metaTitle: "Digital Marketing Agency in Sahiwal",
     metaDescription:
-      "Grow your Sahiwal business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "Local Sahiwal team near Pakpattan Chowk Flyover: SEO, Google Maps ranking, Meta & Google Ads and websites for shops, clinics and academies. Free plan.",
     heroPoints: [
       "Based in Sahiwal — local team",
       "ROI-focused Meta & Google Ads",
@@ -90,7 +90,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Multan businesses — retailers, real estate, clinics, agriculture and online sellers — grow with Meta Ads, Google Ads and SEO focused on real leads and sales across South Punjab.",
     metaTitle: "Digital Marketing Agency in Multan",
     metaDescription:
-      "Grow your Multan business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "SEO, Google Maps, Meta & Google Ads and websites for Multan schools, clinics and shops. We built Royal International School's system. Free strategy call.",
     heroPoints: [
       "ROI-focused Meta & Google Ads",
       "Serving Multan & South Punjab",
@@ -130,7 +130,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Jhang businesses — local shops, agriculture, real estate and services — get discovered online and win more customers with affordable, results-focused Meta Ads, Google Ads and SEO.",
     metaTitle: "Digital Marketing Agency in Jhang",
     metaDescription:
-      "Grow your Jhang business with HaadinGlobal — affordable SEO, Meta & Google Ads, social media and websites. ROI-focused, English & Urdu. Free consultation.",
+      "Affordable local SEO, Meta Ads and websites for Jhang shops, schools and clinics, run by our team in nearby Sahiwal. Monthly reports, fast WhatsApp replies.",
     heroPoints: [
       "Affordable, results-focused",
       "Serving Jhang & nearby areas",
@@ -182,7 +182,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Okara businesses — from agriculture and dairy to retail shops, real estate and services — grow with affordable, ROI-focused Meta Ads, Google Ads and SEO.",
     metaTitle: "Digital Marketing Agency in Okara",
     metaDescription:
-      "Grow your Okara business with HaadinGlobal — affordable SEO, Meta & Google Ads, social media and websites. ROI-focused, English & Urdu. Free consultation.",
+      "Okara businesses: rank on Google Maps, run Meta Ads that bring enquiries and get a fast website, from our team in nearby Sahiwal. Free plan in Urdu or English.",
     heroPoints: [
       "Affordable & ROI-focused",
       "Serving Okara & nearby areas",
@@ -234,7 +234,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Lahore businesses cut through a crowded market — from retail and real estate to restaurants, fashion, education and startups — with Meta Ads, Google Ads and SEO engineered for real ROI, not vanity metrics.",
     metaTitle: "Digital Marketing Agency in Lahore",
     metaDescription:
-      "Grow your Lahore business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "SEO, Meta & Google Ads, Shopify stores and websites for Lahore brands and online sellers, with reports on leads and sales, not likes. Free strategy call.",
     heroPoints: [
       "Built for Lahore's competitive market",
       "ROI-focused Meta & Google Ads",
@@ -286,7 +286,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Faisalabad businesses — from textile and industrial units to retailers, wholesalers and online stores — win more customers with Meta Ads, Google Ads and SEO built around real ROI, not vanity metrics.",
     metaTitle: "Digital Marketing Agency in Faisalabad",
     metaDescription:
-      "Grow your Faisalabad business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "SEO, Meta Ads, websites and Shopify stores for Faisalabad textile, retail and service businesses, with every lead tracked to WhatsApp or form. Free call.",
     heroPoints: [
       "ROI-focused Meta & Google Ads",
       "Built for Faisalabad's business market",
@@ -326,7 +326,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Sargodha businesses — retail, citrus and agriculture exporters, real estate, education and services — reach more customers with ROI-focused Meta Ads, Google Ads and SEO.",
     metaTitle: "Digital Marketing Agency in Sargodha",
     metaDescription:
-      "Grow your Sargodha business with HaadinGlobal — affordable SEO, Meta & Google Ads, social media and websites. ROI-focused, English & Urdu. Free consultation.",
+      "Get found on Google and Maps in Sargodha: local SEO, Meta Ads and websites for shops, clinics and academies. Affordable monthly plans, free strategy call.",
     heroPoints: [
       "ROI-focused campaigns",
       "Serving Sargodha & nearby areas",
@@ -378,7 +378,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Pakpattan businesses — local shops, agriculture, real estate and services — get online and bring in more customers with affordable, results-driven Meta Ads, Google Ads and SEO.",
     metaTitle: "Digital Marketing Agency in Pakpattan",
     metaDescription:
-      "Grow your Pakpattan business with HaadinGlobal — affordable SEO, Meta & Google Ads, social media and websites. ROI-focused, English & Urdu. Free consultation.",
+      "Pakpattan businesses: local SEO, Google Maps, Meta Ads and websites from our team next door in Sahiwal. Affordable plans and fast WhatsApp support.",
     heroPoints: [
       "Affordable & results-driven",
       "Serving Pakpattan & nearby areas",
@@ -430,7 +430,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Karachi businesses win in Pakistan's most competitive market — from retail and e-commerce to real estate, restaurants, import/export and startups — with Meta Ads, Google Ads and SEO built for real ROI.",
     metaTitle: "Digital Marketing Agency in Karachi",
     metaDescription:
-      "Grow your Karachi business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "SEO, Meta & Google Ads, Shopify and websites for Karachi brands and online stores, with clear monthly reports on leads and sales. Free strategy call.",
     heroPoints: [
       "Built for Karachi's huge, fast market",
       "ROI-focused Meta & Google Ads",
@@ -482,7 +482,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Islamabad businesses — from corporate and tech to real estate, education, clinics and upscale retail — grow with professional, ROI-focused Meta Ads, Google Ads and SEO.",
     metaTitle: "Digital Marketing Agency in Islamabad",
     metaDescription:
-      "Grow your Islamabad business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "SEO, Google Ads and websites for Islamabad companies, clinics and consultants, reporting on enquiries rather than likes. Free strategy call with our team.",
     heroPoints: [
       "Professional, ROI-focused campaigns",
       "Serving Islamabad & the twin cities",
@@ -534,7 +534,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal helps Rawalpindi businesses — retail, wholesale and trade, real estate, restaurants and services — reach more customers with affordable, results-driven Meta Ads, Google Ads and SEO across Pindi and the twin cities.",
     metaTitle: "Digital Marketing Agency in Rawalpindi",
     metaDescription:
-      "Grow your Rawalpindi business with HaadinGlobal — SEO, Meta & Google Ads, social media and web development. ROI-focused, English & Urdu. Free consultation.",
+      "Local SEO, Google Maps, Meta Ads and websites for Rawalpindi shops, clinics and service businesses. Affordable monthly plans and a free strategy call.",
     heroPoints: [
       "Affordable & results-driven",
       "Serving Rawalpindi & the twin cities",
@@ -679,7 +679,7 @@ export const LANDINGS: Landing[] = [
       "HaadinGlobal builds Arabic and English websites and runs SEO for service and rental businesses across Saudi Arabia — Riyadh, Jeddah and the wider Kingdom — with a page for each service and city your customers really search for. Our current Saudi project is the website and SEO foundation for Abdulla Events, an event-rental company.",
     metaTitle: "Digital Marketing Agency in Saudi Arabia",
     metaDescription:
-      "Arabic and English websites and SEO for service and rental businesses in Saudi Arabia, plus Google and Meta Ads for Riyadh, Jeddah and the Kingdom.",
+      "Websites, online stores, SEO and Meta & Google Ads for Saudi brands in Arabic and English, plus full social media and WhatsApp management. Free review.",
     heroPoints: [
       "Arabic & English websites and SEO",
       "For service & rental businesses",
@@ -694,9 +694,10 @@ export const LANDINGS: Landing[] = [
     services: [
       { name: "SEO in Arabic & English", desc: "Keyword research per language and pages built for how customers in the Kingdom search." },
       { name: "Website Development", desc: "Fast, mobile-first Arabic and English websites with right-to-left layouts." },
+      { name: "Online Store Design", desc: "Shopify stores in Arabic and English with clear product pages, payment and shipping set up for Saudi customers." },
       { name: "Google Ads (Search)", desc: "Capture high-intent searches across Riyadh, Jeddah and the Kingdom." },
       { name: "Meta Ads (Facebook & Instagram)", desc: "Campaigns in Arabic and English for Saudi audiences." },
-      { name: "Social Media Management", desc: "Arabic and English content that builds trust with a Saudi audience." },
+      { name: "Full Social Media & WhatsApp Management", desc: "Content, posting, ads and replies to comments and WhatsApp messages, run by one team, as we do for a current online-store client in Saudi Arabia." },
       { name: "Branding & Creative", desc: "Identity and creative built for the Saudi market." },
     ],
     faqs: [

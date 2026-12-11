@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { Star, Mail, Linkedin, ArrowLeft, MapPin, Briefcase, Quote, CheckCircle2, Globe, FileText } from "lucide-react";
 import { TEAM, getMember, type TeamMember } from "@/data/team";
 import { CTASection } from "@/components/home/SiteSections";
-import { supabaseServer } from "@/lib/supabase-server";
+import { supabasePublic } from "@/lib/supabase-server";
 
-export const dynamic = "force-dynamic";
+// Cached and rebuilt in the background (ISR) so Google gets a fast, cached page.
+// Dashboard edits refresh it at once via revalidatePath; this is the fallback.
+export const revalidate = 600;
 
 interface MediaItem {
   id: string;
@@ -44,7 +46,7 @@ async function load(slug: string): Promise<Display | null> {
 
   if (ready) {
     try {
-      const supabase = supabaseServer();
+      const supabase = supabasePublic();
       const cols = "id, full_name, title, level, bio, photo_url, email, linkedin, website, skills, stars";
       if (staticM) {
         // Real member: find their live (editable) row by name.
@@ -68,7 +70,7 @@ async function load(slug: string): Promise<Display | null> {
   let media: MediaItem[] = [];
   if (ready && db?.id) {
     try {
-      const supabase = supabaseServer();
+      const supabase = supabasePublic();
       const { data } = await supabase
         .from("profile_media").select("id, kind, title, url, body, sort_order")
         .eq("profile_id", db.id)

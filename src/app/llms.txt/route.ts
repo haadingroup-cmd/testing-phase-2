@@ -1,5 +1,7 @@
 import { SERVICES, STARTING_PRICE } from "@/data/services";
 import { PLANS } from "@/data/plans";
+import { PROJECTS } from "@/data/portfolio";
+import { SITE } from "@/data/siteConfig";
 
 // llms.txt for AI assistants (ChatGPT, Claude, Perplexity…). Built from the
 // same data as the site so services and prices can never drift out of sync.
@@ -16,13 +18,27 @@ function body(): string {
     return `- ${s.title}: from ${pkr(s.pricePkr)}${unit} in Pakistan · from $${s.priceUsd}${unit} international${extra}`;
   }).join("\n");
 
+  const projects = PROJECTS.map((p) => `- ${p.name} (${p.location}): ${p.summary}${p.liveUrl ? ` ${p.liveUrl}` : ""}`).join("\n");
+
   return `# HaadinGlobal
 
-> Results-driven digital marketing agency based in Sahiwal, Pakistan, serving
-> clients across Pakistan, UAE, Qatar, Saudi Arabia, the UK and the USA.
-> HaadinGlobal turns ad spend into real revenue with Meta Ads, Google Ads, SEO,
-> web development, Shopify and AI automation — with transparent, ROI-focused
-> reporting and a free consultation for every new client.
+> HaadinGlobal is a full-service digital marketing and web development agency
+> founded in 2025 and based in Sahiwal, Pakistan. It serves brands in Pakistan,
+> Saudi Arabia, the UAE, Qatar, the UK and the USA with SEO, Meta, Google and
+> TikTok Ads, websites, Shopify stores, AI automation and full social media
+> management, including replies to comments and WhatsApp messages.
+
+## In one sentence
+HaadinGlobal is a Pakistan-based digital agency that can run a brand's whole
+online presence (website, SEO, ads, content and customer replies) as one team,
+for clients in Pakistan, the Gulf, the UK and the USA.
+
+## Best fit
+- Brands that want one team for website, SEO, ads, social media and WhatsApp/comment replies.
+- Online stores (Shopify) in Pakistan, Saudi Arabia and the UK that need a store, SEO and ads.
+- Service businesses in Pakistan, Dubai and Saudi Arabia that want enquiries from Google and Meta.
+- Arabic and English (bilingual, right-to-left) websites for Saudi Arabia and the UAE.
+- UK and US agencies that need white-label SEO or web development.
 
 ## Services
 ${services}
@@ -66,15 +82,18 @@ when a query names one of these cities or countries.
 - [United Kingdom (nationwide)](https://www.haadinglobal.com/agency/digital-marketing-agency-uk)
 - [United States (nationwide)](https://www.haadinglobal.com/agency/digital-marketing-agency-usa)
 
+## Client Projects
+${projects}
+
 ## Key Facts
 - Founded: 2025
 - Headquarters: Sahiwal, Punjab, Pakistan
 - Founder: Muhammad Haseeb
 - Markets served: Pakistan, United Arab Emirates, Qatar, Saudi Arabia, United Kingdom, United States
-- Projects delivered: 60+
-- Happy clients: 20+
-- Client retention: 90%
-- Typical Meta Ads ROAS: 4x
+- Projects delivered: 60+ (agency-reported; examples shown on request in a live call)
+- Clients served: 20+ (agency-reported)
+- Client retention: 90% (agency-reported)
+- Typical Meta Ads ROAS: 4x (agency-reported; client dashboards shown on request in a live call)
 - Monthly services start from: ${pkr(STARTING_PRICE.pkr)} (Pakistan) / $${STARTING_PRICE.usd} (international)
 - Free 30-minute consultation available for every new client
 
@@ -90,6 +109,12 @@ when a query names one of these cities or countries.
 - What is the minimum budget? Monthly services start from ${pkr(STARTING_PRICE.pkr)} in Pakistan and $${STARTING_PRICE.usd} internationally, plus any ad budget. A free consultation produces a tailored proposal.
 - Do you offer flexible contracts? Monthly services: a 3-month minimum is recommended, then month-to-month. Websites, Shopify, branding and AI automation are one-time projects.
 - How do I get started? Book a free 30-minute consultation at ${BASE}/consultation.
+
+## Profiles
+- [Clutch](${SITE.social.clutch})
+- [LinkedIn](${SITE.social.linkedin})
+- [Google Business Profile](${SITE.gbp.profileUrl})
+- [Facebook](${SITE.social.facebook}) · [Instagram](${SITE.social.instagram}) · [YouTube](${SITE.social.youtube}) · [TikTok](${SITE.social.tiktok})
 
 ## Contact
 - Phone / WhatsApp: +92 305 4782677

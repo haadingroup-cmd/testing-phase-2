@@ -19,8 +19,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const url = `/blog/${post.slug}`;
   const description = post.metaDescription ?? post.excerpt;
   return {
-    // Long headlines skip the " | HaadinGlobal" suffix so Google doesn't cut them off mid-title.
-    title: post.title.length > 50 ? { absolute: post.title } : post.title,
+    // <title> may be shorter than the on-page headline (seoTitle). Titles that would pass
+    // ~60 characters with " | HaadinGlobal" skip the suffix so Google doesn't cut them off.
+    title: (() => {
+      const t = ("seoTitle" in post && post.seoTitle) || post.title;
+      return t.length + " | HaadinGlobal".length > 60 ? { absolute: t } : t;
+    })(),
     description,
     alternates: { canonical: url },
     openGraph: {

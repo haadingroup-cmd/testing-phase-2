@@ -24,3 +24,16 @@
 | B5 | GSC exports received 2026-10-10 (3 months); the generative AI setting is Include. Second export received 2026-12-11 (Sep 10 – Dec 9). |
 | B6 | Keyword volumes: Semrush is available in Claude sessions (2026-12-11). See GSC-ANALYSIS-2026-12-11 §7. |
 | B7 | LinkedIn company page 135118415; address and hours confirmed (2026-10-11). Done in batch 2. |
+
+## Owner answers 2026-12-11
+- B8: indexing was requested in October. Google still has not crawled the money pages (authority problem, see GSC-ANALYSIS-2026-12-11).
+- B3: no native Arabic reviewer; Claude reviews the Arabic.
+- B4/B9: all services; all markets, including Pakistan and India.
+- B16: stats are real; proof is shown to prospects in live calls, not published.
+
+## New open items (2026-12-11)
+- B18: real month/year of each portfolio project (from chats or invoices). Dates will not be invented.
+- B19: names, website URLs and permission to name the two current clients (a celebrity, and Marshan Store, KSA).
+- B20: details of the 4 new team members: name, role, photo, short bio, LinkedIn.
+- B21: prices in SAR/AED/GBP, or keep USD for those markets.
+- B22: founder's LinkedIn URL and a domain email address.

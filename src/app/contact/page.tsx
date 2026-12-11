@@ -5,9 +5,9 @@ import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact Us",
+  title: "Contact Us: WhatsApp, Call or Email",
   description:
-    "Contact HaadinGlobal in Sahiwal, Pakistan: call or WhatsApp +92 305 4782677, email us, or book a free strategy call. We reply within 24 hours.",
+    "WhatsApp or call +92 305 4782677, email us or book a free strategy call. Office in Sahiwal; clients across the Gulf, UK and USA. We reply within 24 hours.",
   path: "/contact",
 });
 
