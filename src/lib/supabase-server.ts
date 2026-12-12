@@ -25,6 +25,17 @@ export function supabaseServer() {
 }
 
 /**
+ * Public client — anon key, no cookies. Use it on public pages (e.g. /team) so
+ * they can be statically cached (ISR) instead of rendered on every request.
+ * Sees exactly what a logged-out visitor sees under Row Level Security.
+ */
+export function supabasePublic() {
+  return createClient(URL, ANON, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
+
+/**
  * Admin client — bypasses Row Level Security. SERVER ONLY.
  * Throws if the secret key is missing so we fail loudly, never silently.
  */

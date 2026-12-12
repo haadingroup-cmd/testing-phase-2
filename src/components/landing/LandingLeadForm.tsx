@@ -5,6 +5,7 @@ import { Send, Loader2 } from "lucide-react";
 import { SITE } from "@/data/siteConfig";
 import { insertLead, SUPABASE_READY } from "@/lib/leads";
 import { trackLead } from "@/lib/trackLead";
+import { visitorCountryName, hasContactChannel } from "@/lib/leadCountry";
 
 /**
  * Compact lead-capture form. Saves straight into the CRM (Manage Leads) and
@@ -13,7 +14,7 @@ import { trackLead } from "@/lib/trackLead";
  */
 export default function LandingLeadForm({ source, city, priceNote, leadSource = "ads" }: { source: string; city: string; priceNote: string; leadSource?: string }) {
   const router = useRouter();
-  const [status, setStatus] = useState<"idle" | "sending" | "err">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "err" | "need-contact">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,7 +27,11 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
     const phone = String(fd.get("phone") || "").trim();
     const service = String(fd.get("service") || "").trim();
     const userMsg = String(fd.get("message") || "").trim();
-    const message = city ? `(${city} landing) ${userMsg}`.trim() : userMsg;
+    const country = visitorCountryName();
+    const message = [city && `(${city} landing)`, `Country: ${country}.`, userMsg].filter(Boolean).join(" ");
+
+    // One way to reply is enough: WhatsApp/phone or email.
+    if (!hasContactChannel(phone, email)) { setStatus("need-contact"); return; }
 
     setStatus("sending");
     let saved = false;
@@ -43,6 +48,7 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
     try {
       fd.append("_landing", source);
       fd.append("_city", city);
+      fd.append("country", country);
       const r = await fetch(`https://formspree.io/f/${SITE.formspree}`, {
         method: "POST", body: fd, headers: { Accept: "application/json" },
       });
@@ -50,7 +56,7 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
     } catch { /* ignore */ }
 
     if (saved) {
-      trackLead(leadSource);
+      trackLead(leadSource, country);
       router.push("/thank-you");
       return;
     }
@@ -63,8 +69,8 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
         className="hidden" aria-hidden="true" />
 
       <input name="name" required aria-label="Your name" placeholder="Your name" autoComplete="name" />
-      <input name="email" type="email" required aria-label="Email address" placeholder="Email address" autoComplete="email" />
-      <input name="phone" type="tel" required aria-label="Phone or WhatsApp number" placeholder="Phone / WhatsApp" autoComplete="tel" />
+      <input name="phone" type="tel" aria-label="WhatsApp or phone number" placeholder="WhatsApp / phone" autoComplete="tel" />
+      <input name="email" type="email" aria-label="Email address" placeholder="Email (or leave blank if you gave WhatsApp)" autoComplete="email" />
       <select name="service" defaultValue="" aria-label="What do you need help with">
         <option value="" disabled>What do you need help with?</option>
         <option>Meta Ads</option>
@@ -77,6 +83,11 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
       </select>
       <textarea name="message" rows={2} aria-label="About your business (optional)" placeholder="Tell us briefly about your business (optional)" />
 
+      {status === "need-contact" && (
+        <p role="alert" className="text-amber-300 text-sm bg-amber-500/10 px-3 py-2 rounded-lg">
+          Please add a WhatsApp number or an email so we can reply.
+        </p>
+      )}
       {status === "err" && (
         <p className="text-red-400 text-sm bg-red-500/10 px-3 py-2 rounded-lg">
           Something went wrong. Please WhatsApp us instead.

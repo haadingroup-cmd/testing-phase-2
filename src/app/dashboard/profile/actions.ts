@@ -46,5 +46,6 @@ export async function updateMyProfile(formData: FormData): Promise<Result> {
   revalidatePath("/dashboard/profile");
   revalidatePath("/team");
   revalidatePath(`/team/${me.id}`);
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }

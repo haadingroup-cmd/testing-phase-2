@@ -60,6 +60,7 @@ export async function createMember(formData: FormData): Promise<ActionResult> {
 
   revalidatePath("/dashboard/team");
   revalidatePath("/team");
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }
 
@@ -77,6 +78,7 @@ export async function removeMember(userId: string): Promise<ActionResult> {
 
   revalidatePath("/dashboard/team");
   revalidatePath("/team");
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }
 
@@ -104,6 +106,7 @@ export async function setLevel(userId: string, level: string): Promise<ActionRes
   if (error) return { ok: false, error: error.message };
   revalidatePath("/dashboard/team");
   revalidatePath("/team");
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }
 
@@ -118,6 +121,7 @@ export async function setStars(userId: string, stars: number): Promise<ActionRes
   if (error) return { ok: false, error: error.message };
   revalidatePath("/dashboard/team");
   revalidatePath("/team");
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }
 
@@ -131,6 +135,7 @@ export async function setPublic(userId: string, isPublic: boolean): Promise<Acti
   if (error) return { ok: false, error: error.message };
   revalidatePath("/dashboard/team");
   revalidatePath("/team");
+  revalidatePath("/team/[slug]", "page");
   return { ok: true };
 }
 
@@ -186,6 +191,7 @@ export async function importStaticTeam(): Promise<ActionResult & { created?: str
 
     revalidatePath("/dashboard/team");
     revalidatePath("/team");
+    revalidatePath("/team/[slug]", "page");
 
     if (created.length === 0 && failed.length > 0) {
       return { ok: false, error: "Import failed for: " + failed.join(" | "), created, skipped: [...existed, ...failed] };

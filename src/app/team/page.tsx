@@ -4,17 +4,19 @@ import Image from "next/image";
 import { Star } from "lucide-react";
 import { TEAM } from "@/data/team";
 import { CTASection } from "@/components/home/SiteSections";
-import { supabaseServer } from "@/lib/supabase-server";
+import { supabasePublic } from "@/lib/supabase-server";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Team",
+  title: "Meet Our Team: SEO, Ads, Web & Design",
   description:
-    "Meet the HaadinGlobal team: developers, SEO specialists, marketers and designers serving clients in Pakistan, the UAE, Saudi Arabia, the UK and the USA.",
+    "Meet the HaadinGlobal team: developers, SEO specialists, ad managers and designers working with clients in Pakistan, the Gulf, the UK and the USA.",
   path: "/team",
 });
 
-export const dynamic = "force-dynamic";
+// Cached and rebuilt in the background (ISR) so Google gets a fast, cached page.
+// Dashboard edits refresh it at once via revalidatePath; this is the fallback.
+export const revalidate = 600;
 
 interface DisplayMember {
   slug: string;
@@ -41,7 +43,7 @@ async function loadTeam(): Promise<DisplayMember[]> {
   if (!ready) return staticMembers;
 
   try {
-    const supabase = supabaseServer();
+    const supabase = supabasePublic();
     const { data } = await supabase
       .from("profiles")
       .select("id, full_name, title, level, photo_url, stars, is_public")

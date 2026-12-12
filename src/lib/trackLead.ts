@@ -12,11 +12,12 @@
  * To use this GA4 event as a "Key Event": in GA4 go to
  * Admin → Events → find "generate_lead" → toggle "Mark as key event".
  */
-export function trackLead(source: string) {
+export function trackLead(source: string, country?: string) {
   if (typeof window === "undefined") return;
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag !== "function") return;
-  w.gtag("event", "generate_lead", { lead_source: source });
+  // lead_country lets GA4 report leads per market (register it as a custom dimension).
+  w.gtag("event", "generate_lead", { lead_source: source, ...(country ? { lead_country: country } : {}) });
 }
 
 /**

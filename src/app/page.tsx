@@ -14,9 +14,9 @@ import ContactForm from "@/components/contact/ContactForm";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 
 export const metadata: Metadata = {
-  title: "HaadinGlobal — Results-Driven Digital Marketing Agency",
+  title: { absolute: "HaadinGlobal — Digital Marketing, SEO & Web Agency" },
   description:
-    "HaadinGlobal is a digital marketing agency in Sahiwal, Pakistan: Meta Ads, Google Ads, SEO, web and Shopify for businesses in Pakistan and the Gulf.",
+    "SEO, Meta & Google Ads, websites, Shopify stores and full social media management for brands in Pakistan, Saudi Arabia, the UAE, the UK and the USA.",
   alternates: { canonical: "https://www.haadinglobal.com" },
 };
 

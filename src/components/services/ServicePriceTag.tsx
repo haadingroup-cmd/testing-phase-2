@@ -22,9 +22,8 @@ interface Props {
  * hydration mismatch). Client hydration switches to USD for non-PK visitors.
  */
 export default function ServicePriceTag({ pricePkr, priceUsd, billing, size = "lg", prefix, terms }: Props) {
-  const { currency } = useCurrency();
-  const text =
-    currency === "PKR" ? `PKR ${pricePkr.toLocaleString()}` : `$${priceUsd.toLocaleString()}`;
+  const { local, money } = useCurrency();
+  const text = money(pricePkr, priceUsd);
   const suffix = billing === "monthly" ? "/mo" : " one-time";
 
   if (size === "card") {
@@ -52,7 +51,7 @@ export default function ServicePriceTag({ pricePkr, priceUsd, billing, size = "l
       <p className="text-5xl font-black gradient-text mb-1">
         {text}
         <span className="text-base text-slate-400 font-medium ml-1">
-          {currency === "USD" ? "USD " : ""}{billing === "monthly" ? "/ month" : "one-time"}
+          {local === "USD" ? "USD " : ""}{billing === "monthly" ? "/ month" : "one-time"}
         </span>
       </p>
       {terms && <p className="text-slate-500 text-xs mt-1">{terms}</p>}

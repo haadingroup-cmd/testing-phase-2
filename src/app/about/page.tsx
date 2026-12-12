@@ -8,9 +8,9 @@ import { TEAM as ROSTER } from "@/data/team";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Us — Digital Marketing Agency",
+  title: "About Us: Our Story & Team",
   description:
-    "HaadinGlobal is a Sahiwal-based digital agency founded in 2025, delivering SEO, web development and paid ads in Pakistan, the Gulf, the UK and the USA.",
+    "Sahiwal-based digital agency, founded in 2025, running SEO, web development, ads and full social media for brands in Pakistan, the Gulf, UK and USA.",
   path: "/about",
 });
 

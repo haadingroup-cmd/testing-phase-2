@@ -2,6 +2,7 @@ export const BLOG_POSTS = [
   {
     slug: "how-to-rank-in-ai-search-2026",
     title: "How to Show Up in AI Search (ChatGPT, Perplexity & Google AI) in 2026",
+    seoTitle: "How to Show Up in ChatGPT & Google AI Answers (2026)",
     excerpt: "AI answers now sit alongside search results. Learn how AEO and GEO work in 2026 — and the practical steps that make your business easier for ChatGPT, Perplexity, Gemini and Google's AI Overviews to find and cite.",
     // Shorter than the excerpt: search engines truncate descriptions past ~160 chars.
     metaDescription: "How AEO and GEO work in 2026, and practical steps that make your business easier for ChatGPT, Perplexity and Google AI Overviews to find and cite.",
@@ -163,6 +164,7 @@ export const BLOG_POSTS = [
   {
     slug: "digital-marketing-uk-small-business-2026",
     title: "Digital Marketing for UK Small Businesses: A 2026 Starter Guide",
+    seoTitle: "Digital Marketing for UK Small Businesses (2026)",
     excerpt: "A practical 2026 starter guide to digital marketing for UK small businesses — which channels to prioritise, realistic budgets, and how to get more local and online customers.",
     metaDescription: "A 2026 starter guide to digital marketing for UK small businesses: which channels to prioritise, realistic budgets and how to win more customers.",
     category: "Guides",
@@ -211,6 +213,7 @@ export const BLOG_POSTS = [
   {
     slug: "digital-marketing-cost-dubai-uae",
     title: "How Much Does Digital Marketing Cost in Dubai & the UAE? (2026 Guide)",
+    seoTitle: "Digital Marketing Cost in Dubai & the UAE (2026)",
     excerpt: "Real 2026 price ranges for SEO, Meta Ads, Google Ads and web development in Dubai and across the UAE — in AED and USD — plus how to budget so you get leads without overpaying.",
     metaDescription: "Real 2026 prices for SEO, Meta Ads, Google Ads and web development in Dubai and the UAE, in AED and USD, plus how to budget without overpaying.",
     category: "Guides",
@@ -281,6 +284,7 @@ export const BLOG_POSTS = [
   {
     slug: "meta-ads-vs-google-ads-2026",
     title: "Meta Ads vs Google Ads: Which Is Better for Your Business in 2026?",
+    seoTitle: "Meta Ads vs Google Ads: Which Is Better in 2026?",
     excerpt: "A no-hype comparison of Meta Ads and Google Ads in 2026 — how each one works, what they cost, who they're best for, and how to choose (or combine) them to get more leads and sales.",
     metaDescription: "Meta Ads vs Google Ads in 2026: how each works, what they cost, who they suit, and how to choose or combine them for more leads and sales.",
     category: "Paid Ads",
@@ -336,6 +340,7 @@ export const BLOG_POSTS = [
   {
     slug: "local-seo-google-business-profile-uae-2026",
     title: "Local SEO for UAE Businesses: The 2026 Google Business Profile Guide",
+    seoTitle: "Local SEO in the UAE: Google Business Profile Guide",
     excerpt: "How UAE businesses show up in Google Maps and 'near me' searches in 2026 — a practical Google Business Profile and local SEO guide to win more calls, direction requests and walk-ins.",
     metaDescription: "How UAE businesses rank in Google Maps and 'near me' searches in 2026: a Google Business Profile and local SEO guide for more calls and visits.",
     category: "SEO",
@@ -493,6 +498,7 @@ export const BLOG_POSTS = [
   {
     slug: "digital-marketing-cost-pakistan",
     title: "How Much Does Digital Marketing Cost in Pakistan? (2026 Guide)",
+    seoTitle: "Digital Marketing Cost in Pakistan (2026 Guide)",
     excerpt: "A clear, honest breakdown of what SEO, Meta Ads, Google Ads and web development actually cost in Pakistan in 2026 — plus how to budget so you don't overpay.",
     category: "Guides",
     author: "Muhammad Haseeb",
@@ -617,6 +623,7 @@ export const BLOG_POSTS = [
   {
     slug: "meta-ads-roas-case-study",
     title: "How to Achieve High ROAS with Meta Ads in 2026 (Strategy Guide)",
+    seoTitle: "How to Get High ROAS from Meta Ads in 2026",
     excerpt: "The Meta Ads playbook has changed. Here's the 2026 strategy — Advantage+, creative volume and clean data — that actually drives strong return on ad spend.",
     category: "Paid Ads",
     author: "Muhammad Haseeb",
@@ -721,6 +728,7 @@ export const BLOG_POSTS = [
   {
     slug: "youtube-automation-2025",
     title: "YouTube Automation in 2026: How Faceless Channels Really Work",
+    seoTitle: "YouTube Automation: How Faceless Channels Work",
     excerpt: "An honest, hype-free look at faceless YouTube channels in 2026 — how they work, what they cost, the risks, and whether they're still worth starting.",
     category: "YouTube",
     author: "Muhammad Haseeb",
@@ -806,6 +814,7 @@ export const BLOG_POSTS = [
   {
     slug: "shopify-vs-wordpress-pakistan-ecommerce",
     title: "Shopify vs WordPress for Pakistani eCommerce Businesses (2026)",
+    seoTitle: "Shopify vs WordPress for eCommerce in Pakistan",
     excerpt: "Starting an online store in Pakistan? Here's an honest comparison of Shopify and WordPress/WooCommerce — cost, ease of use, payment gateways and which fits your business.",
     metaDescription: "Shopify vs WordPress/WooCommerce for an online store in Pakistan: cost, ease of use, payment gateways and which one fits your business.",
     category: "eCommerce",
@@ -1138,6 +1147,7 @@ export const BLOG_POSTS = [
   {
     slug: "ai-automation-for-small-business-2026",
     title: "AI Automation for Small Business: What It Actually Means in 2026",
+    seoTitle: "AI Automation for Small Business (2026 Guide)",
     excerpt: "Past the buzzword — what AI automation actually looks like for a small or mid-size business in 2026, real use cases, realistic ROI, and where it still needs a human in the loop.",
     metaDescription: "What AI automation really looks like for small businesses in 2026: real use cases, realistic ROI, and where a human still needs to be involved.",
     category: "Growth",

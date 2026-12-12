@@ -7,9 +7,9 @@ import { TrendingUp, Search, ShoppingBag, Megaphone, ExternalLink, ArrowRight } 
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Work & Client Results",
+  title: "Portfolio: Websites, Shopify, SEO & Ads Work",
   description:
-    "Real projects HaadinGlobal has delivered — Shopify stores, web apps, SEO and Google/Meta Ads for clients in Pakistan, UAE and Saudi Arabia. See our results.",
+    "Live client projects in Pakistan, Dubai and Saudi Arabia: Shopify stores, business websites, web apps, SEO and Google Ads, with what we built for each one.",
   path: "/portfolio",
 });
 
@@ -81,7 +81,7 @@ export default function PortfolioPage() {
                 {/* Body */}
                 <div className="p-5 flex flex-col flex-1">
                   <h3 className="text-white font-bold text-[15px] leading-snug">{p.name}</h3>
-                  <p className="text-slate-500 text-xs mb-3">{p.location}</p>
+                  <p className="text-slate-500 text-xs mb-3">{p.location} · {p.ongoing ? `Ongoing since ${p.year}` : p.year}</p>
                   <p className="text-slate-300 text-sm leading-relaxed mb-3">{p.summary}</p>
                   {p.result && (
                     <p className="text-slate-400 text-xs leading-relaxed border-l-2 border-red-500/40 pl-3 mb-4">

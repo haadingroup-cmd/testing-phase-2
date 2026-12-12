@@ -91,6 +91,9 @@ const jsonLd = {
         "https://www.tiktok.com/@haadinglobal",
         "https://www.linkedin.com/company/135118415",
         "https://www.youtube.com/@haadinglobal",
+        // Third-party profiles that confirm the same entity (Google and AI answers cross-check these).
+        SITE.social.clutch,
+        ...(SITE.gbp.profileUrl ? [SITE.gbp.profileUrl] : []),
       ],
     },
     {
@@ -142,6 +145,7 @@ const jsonLd = {
         "https://www.tiktok.com/@haadinglobal",
         "https://www.linkedin.com/company/135118415",
         "https://www.youtube.com/@haadinglobal",
+        SITE.social.clutch,
         // Only the real profile link identifies the listing; a Maps search does not.
         ...(SITE.gbp.profileUrl ? [SITE.gbp.profileUrl] : []),
       ],

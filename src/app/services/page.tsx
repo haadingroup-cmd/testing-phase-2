@@ -8,9 +8,9 @@ import ServiceCardText from "@/components/services/ServiceCardText";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Digital Marketing Services",
+  title: "Digital Marketing Services & Starting Prices",
   description:
-    "SEO, web development, Shopify, Meta Ads, Google Ads and more from HaadinGlobal, with clear pricing for Pakistan (PKR) and international clients (USD).",
+    "12 services with starting prices: SEO, Meta & Google Ads, websites, Shopify, social media management and AI automation. PKR in Pakistan, USD worldwide.",
   path: "/services",
 });
 

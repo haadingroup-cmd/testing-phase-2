@@ -1,5 +1,29 @@
 # SEO changelog
 
+## 2026-12-12 — Batch 5 (named clients, team, local currency)
+**Changed**
+- Portfolio: Marshan Store and Celibery (KSA, full brand management, ongoing) added at the top; every project shows its start year (2026, owner-confirmed). Clients also named on the social-media service page and the EN/AR Saudi hubs; llms.txt lists them.
+- Team: 4 new members with profile pages (in the sitemap): Kashif Latif, Salman Ahmad, Kobsha Ashraf, Muhammad Umer Ayyan. Logo placeholder until photos arrive. Founder profile links to his LinkedIn.
+- Prices: shown in the visitor's currency from the `hg-country` cookie: PKR (Pakistan), SAR, AED, QAR (pegged, exact), GBP, EUR, INR (fixed approximate rates in `src/utils/pricing.ts`, labelled approximate), USD elsewhere. Price cards, calculator, budget options, quick answers and FAQs follow it.
+**Verified:** typecheck, 48 SEO tests, build; Playwright check of /pricing and /services/seo for SA, AE, GB, IN, US, PK; new team pages return 200.
+**Rollback:** revert the merge commit.
+
+## 2026-12-11 — Batch 4 (thin pages, snippets, funnel, AI visibility)
+**Evidence:** `seo/GSC-ANALYSIS-2026-12-11.md`: 18 URLs Discovered – not indexed (10 services, 5 team profiles), 9 thin service pages sharing 43–52% of text, KSA+UAE+UK+US 4 clicks from 798 impressions.
+**Changed**
+- 9 service pages (meta-ads, google-ads, social-media, tiktok-ads, youtube-channel-management, branding, ai-automation, content-writing, graphic-design): new unique 300–460-word bodies, extra service-specific FAQs, new titles and descriptions. Social media now states full management including comment and WhatsApp replies (owner-confirmed).
+- New titles/descriptions: homepage, /services, /pricing, /portfolio, /about, /team, /contact, /blog, /consultation, 12 city/market pages, 10 long blog titles (`seoTitle`, H1 unchanged; brand suffix dropped when it would pass 60 characters).
+- Saudi hubs (EN + AR): online store design and full social/WhatsApp management added; Arabic title/H1/description rewritten; Arabic reviewed by Claude (no native reviewer, B3).
+- AI visibility: `llms.txt` gains a one-line summary, best fit, client projects, profiles; stats labelled agency-reported. Organization schema `sameAs` gains Clutch and the Google Business Profile.
+- Funnel: consultation and city lead forms accept WhatsApp OR email (one required) and record the visitor country; country goes to the CRM note, Formspree and GA4 `generate_lead` (`lead_country`).
+- /team and /team/[slug]: cached ISR (revalidate 600 s, cookieless Supabase client) instead of force-dynamic; dashboard edits revalidate them immediately.
+
+**Deferred:** root `<html lang>` stays `en`; Arabic content is already in `<div lang="ar" dir="rtl">`. A per-route lang needs a root-layout split.
+**Not done on purpose:** project dates were not invented; real months are needed (B18).
+**Verified:** typecheck, 48 SEO tests, production build, rendered titles/descriptions/FAQ schema/llms.txt on a local server.
+**Owner action:** after deploy, request indexing for the 10 service URLs and /team.
+**Rollback:** revert the merge commit.
+
 ## 2026-10-11 — Batch 3 (money pages, niches, Arabic)
 **Evidence:** GSC shows 10 of 12 service pages "Discovered – currently not indexed". They come from one template, have ~600 words each and near-identical FAQs (GSC-ANALYSIS §4).
 **Changed**

@@ -291,6 +291,36 @@ const SERVICE_EXTRA_FAQS: Record<string, { q: string; a: string }[]> = {
     { q: "Do you work on existing Shopify stores?", a: "Yes. We review product pages, navigation, speed, apps and checkout, then fix what is stopping visitors from buying, and improve collection and product SEO." },
     { q: "Who pays for the Shopify plan, theme and apps?", a: "You do, directly to Shopify or the app provider, so the store stays fully in your name. Our fee covers the design, setup and build work." },
   ],
+  "meta-ads": [
+    { q: "Is the ad budget included in your fee?", a: "No. Ad spend is paid directly to Meta from your own ad account, so you see every rupee or dollar spent. Our fee covers strategy, setup, creatives, testing and reporting." },
+    { q: "Can you also reply to the WhatsApp messages our ads bring?", a: "Yes, as part of full account management. We reply to comments, DMs and WhatsApp enquiries using answers and prices you approve, and pass serious buyers to you." },
+  ],
+  "google-ads": [
+    { q: "How much should I spend on Google Ads?", a: "It depends on click prices in your market and how many enquiries you need. Before you commit, we estimate costs from Google's own keyword data for your city or country and recommend a test budget." },
+    { q: "Can you run Google Ads in Arabic for Saudi Arabia or the UAE?", a: "Yes. We run Arabic and English campaigns separately, each with its own keywords, ads and landing page, so every searcher sees ads in the language they searched in." },
+  ],
+  "social-media": [
+    { q: "Do you reply to comments and WhatsApp messages for us?", a: "Yes, if it is part of your plan. We agree a reply guide with your prices, delivery details and common answers, reply during agreed hours, and hand any complaint or sensitive chat to you straight away." },
+    { q: "Do we approve posts before they go live?", a: "Yes. You get the monthly content calendar in advance and approve it before anything is published. Urgent posts, such as offers or announcements, can be added at any time." },
+  ],
+  "tiktok-ads": [
+    { q: "Do we have to make the videos ourselves?", a: "Not entirely. We write the hooks, scripts and shot lists, and edit the footage you or your team film on a phone. Professional shoots or creators can be arranged and are quoted separately." },
+  ],
+  "youtube-channel-management": [
+    { q: "Do you film the videos?", a: "Filming is usually done by you or your team using our scripts and shot lists, because real faces and real work build the most trust. We handle editing, thumbnails, titles, SEO and publishing." },
+  ],
+  branding: [
+    { q: "Do I own the logo and brand files?", a: "Yes. Once the project is paid, the final logo, brand guide and design files are yours to use anywhere. Trademark registration is a separate legal step and is not included." },
+  ],
+  "ai-automation": [
+    { q: "Can the chatbot reply in Arabic or Urdu?", a: "Yes. Assistants can reply in English, Urdu or Arabic, using only the information you approve. We test every language on real customer questions before launch." },
+  ],
+  "content-writing": [
+    { q: "Will you publish the content on our website?", a: "Yes, if you give us access. We add the title, meta description, headings, images and internal links, then publish and check that the page can be indexed by Google." },
+  ],
+  "graphic-design": [
+    { q: "What do you need from us to start?", a: "Your logo, brand colours or guide if you have one, product photos and the offers you want to promote this month. If you have no brand guide yet, we can create one first." },
+  ],
 };
 
 /** Honest, service-type-specific timing answer (no guaranteed dates). */
