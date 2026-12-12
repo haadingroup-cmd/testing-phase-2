@@ -44,3 +44,4 @@
 - B20: DONE (text). Kashif Latif, Salman Ahmad, Kobsha Ashraf, Muhammad Umer Ayyan added. Open: photos (logo placeholder now), spelling "Salman Ahmad" (owner typed "Ahmand"), level, LinkedIn links.
 - B21: DONE. Prices shown in the visitor's currency by location.
 - B22: founder LinkedIn is linkedin.com/in/haadinglobal. Open: domain email.
+- B20 update 2026-12-12: photos added for Kashif Latif, Salman Ahmad and Muhammad Umer Ayyan. Kobsha Ashraf uses a branded "KA" initials avatar (owner's choice). The image first sent was 236 px (Pinterest thumbnail size) and likely not her own photo, so it was not used.

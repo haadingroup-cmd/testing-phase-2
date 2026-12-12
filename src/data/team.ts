@@ -17,7 +17,7 @@
  * 8. Salman Ahmad
  * 9. Kobsha Ashraf
  * 10. Muhammad Umer Ayyan
- * (Kobsha Ashraf uses the logo as a placeholder until a photo is confirmed.)
+ * (Kobsha Ashraf uses a branded initials avatar instead of a photo, by choice.)
  */
 export type TeamLevel = "Junior" | "Mid" | "Senior" | "Lead";
 
@@ -274,7 +274,7 @@ export const TEAM: TeamMember[] = [
     title: "Social Media Manager & Developer",
     level: "Mid",
     bio: "Kobsha Ashraf runs day-to-day social media for client brands and also works on their websites. On the social side that means planning and publishing content, keeping the brand voice consistent and replying to comments, direct messages and WhatsApp enquiries so no customer is left waiting. On the development side, Kobsha updates and builds pages so that what is promoted on social media matches what customers find on the site. This combination helps HaadinGlobal manage a brand's full online presence with one team.",
-    photo_url: "/logo-small.png",
+    photo_url: "/team/kobsha-ashraf.jpg",
     tagline: "Keeps client brands active, consistent and responsive on every channel.",
     skills: ["Social Media Management", "Community Management", "Content Planning", "WhatsApp Business", "Web Development", "Instagram", "Facebook", "TikTok"],
     expertise: [
