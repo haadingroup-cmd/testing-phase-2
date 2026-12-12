@@ -1,5 +1,13 @@
 # SEO changelog
 
+## 2026-12-12 — Batch 6 (footer, mobile conversion)
+**Changed**
+- Footer rebuilt: closing CTA (strategy call + WhatsApp), international positioning, icon social links (Clutch included), "Work with us" terms already stated elsewhere on the site, and locations grouped as International (Saudi Arabia, Dubai, Qatar, UK, US, plus the two Arabic hubs) and Pakistan (11 cities). City links kept: they are the only site-wide internal links to those pages. Removed "Built with ❤️ in Pakistan" and the flag chips.
+- Mobile: sticky bar now Call / WhatsApp / Free Quote with safe-area padding (email instead of quote on /consultation); mobile menu opens with Call and WhatsApp, then all services, then pages. GA4 `contact_click` now records phone and email.
+- Homepage hero: market line (Pakistan · Saudi Arabia · UAE · UK · USA); "24hr Support" (contradicted "not a 24-hour call centre") → "Reply Within 24 Hours"; proof chips hidden on small screens so the CTAs sit higher.
+**Verified:** typecheck, 48 SEO tests, build, mobile (iPhone 13) and desktop screenshots.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-12 — Batch 5 (named clients, team, local currency)
 **Changed**
 - Portfolio: Marshan Store and Celibery (KSA, full brand management, ongoing) added at the top; every project shows its start year (2026, owner-confirmed). Clients also named on the social-media service page and the EN/AR Saudi hubs; llms.txt lists them.
