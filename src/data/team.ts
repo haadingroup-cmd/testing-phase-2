@@ -112,7 +112,7 @@ export const TEAM: TeamMember[] = [
     slug: "rohab-abdullah",
     full_name: "Rohab Abdullah",
     title: "Digital Marketing & Lead Generation Expert",
-    level: "Senior",
+    level: "Mid",
     bio: "Rohab Abdullah is a digital entrepreneur and the CEO of Ragoods.store, specialising in digital marketing, lead generation, brand growth and eCommerce. He helps businesses attract high-quality leads, increase sales, and build a strong online presence through data-driven marketing strategies. His work spans Meta Ads, social media and performance marketing, Shopify and WordPress development, sales-funnel optimisation and brand strategy — all pointed at one outcome: helping businesses grow faster, generate consistent revenue, and build brands that stand out in a crowded digital marketplace.",
     photo_url: "/team/rohab-abdullah.jpeg",
     photo_position: "center",
