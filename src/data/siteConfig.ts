@@ -52,12 +52,14 @@ export const NAV_SERVICES = [
 ];
 
 export const FOOTER_COMPANY = [
+  { label: "About Us",       href: "/about" },
+  { label: "Our Team",       href: "/team" },
+  { label: "Case Studies",   href: "/portfolio" },
+  { label: "Pricing",        href: "/pricing" },
+  { label: "Blog",           href: "/blog" },
+  { label: "Careers",        href: "/careers" },
   { label: "Free SEO Audit", href: "/free-seo-audit" },
-  { label: "About Us",     href: "/about" },
-  { label: "Careers",      href: "/careers" },
-  { label: "Case Studies", href: "/portfolio" },
-  { label: "Blog",         href: "/blog" },
-  { label: "Contact",      href: "/contact" },
+  { label: "Contact",        href: "/contact" },
 ];
 
 export const FOOTER_SERVICES = [
@@ -67,7 +69,9 @@ export const FOOTER_SERVICES = [
   { label: "Social Media",       href: "/services/social-media" },
   { label: "YouTube Channel Mgmt", href: "/services/youtube-channel-management" },
   { label: "Web Development",    href: "/services/web-development" },
-  { label: "Shopify Store",      href: "/services/shopify" },
+  { label: "Shopify Stores",     href: "/services/shopify" },
+  { label: "TikTok Ads",         href: "/services/tiktok-ads" },
+  { label: "Branding & Design",  href: "/services/branding" },
   { label: "AI Automation",      href: "/services/ai-automation" },
 ];
 
@@ -76,21 +80,27 @@ export const FOOTER_SERVICES = [
 // "Discovered – currently not indexed". Kept as a small label+href list rather
 // than importing LANDINGS, because the footer ships in the client bundle.
 // Add a row here whenever a new landing is added to src/data/landings.ts.
-export const FOOTER_AREAS = [
-  { label: "Sahiwal", href: "/agency/digital-marketing-agency-sahiwal" },
-  { label: "Multan", href: "/agency/digital-marketing-agency-multan" },
-  { label: "Jhang", href: "/agency/digital-marketing-agency-jhang" },
-  { label: "Okara", href: "/agency/digital-marketing-agency-okara" },
-  { label: "Lahore", href: "/agency/digital-marketing-agency-lahore" },
-  { label: "Faisalabad", href: "/agency/digital-marketing-agency-faisalabad" },
-  { label: "Sargodha", href: "/agency/digital-marketing-agency-sargodha" },
-  { label: "Pakpattan", href: "/agency/digital-marketing-agency-pakpattan" },
-  { label: "Karachi", href: "/agency/digital-marketing-agency-karachi" },
-  { label: "Islamabad", href: "/agency/digital-marketing-agency-islamabad" },
-  { label: "Rawalpindi", href: "/agency/digital-marketing-agency-rawalpindi" },
-  { label: "Dubai", href: "/agency/digital-marketing-agency-dubai" },
-  { label: "Qatar", href: "/agency/digital-marketing-agency-qatar" },
-  { label: "Saudi Arabia", href: "/agency/digital-marketing-agency-saudi-arabia" },
-  { label: "UK", href: "/agency/digital-marketing-agency-uk" },
-  { label: "USA", href: "/agency/digital-marketing-agency-usa" },
-];
+export const FOOTER_AREAS = {
+  international: [
+    { label: "Saudi Arabia", href: "/agency/digital-marketing-agency-saudi-arabia" },
+    { label: "Dubai, UAE", href: "/agency/digital-marketing-agency-dubai" },
+    { label: "Qatar", href: "/agency/digital-marketing-agency-qatar" },
+    { label: "United Kingdom", href: "/agency/digital-marketing-agency-uk" },
+    { label: "United States", href: "/agency/digital-marketing-agency-usa" },
+    { label: "السعودية", href: "/ar/agency/digital-marketing-agency-saudi-arabia", lang: "ar" },
+    { label: "دبي", href: "/ar/agency/digital-marketing-agency-dubai", lang: "ar" },
+  ],
+  pakistan: [
+    { label: "Lahore", href: "/agency/digital-marketing-agency-lahore" },
+    { label: "Karachi", href: "/agency/digital-marketing-agency-karachi" },
+    { label: "Islamabad", href: "/agency/digital-marketing-agency-islamabad" },
+    { label: "Rawalpindi", href: "/agency/digital-marketing-agency-rawalpindi" },
+    { label: "Faisalabad", href: "/agency/digital-marketing-agency-faisalabad" },
+    { label: "Multan", href: "/agency/digital-marketing-agency-multan" },
+    { label: "Sahiwal", href: "/agency/digital-marketing-agency-sahiwal" },
+    { label: "Sargodha", href: "/agency/digital-marketing-agency-sargodha" },
+    { label: "Okara", href: "/agency/digital-marketing-agency-okara" },
+    { label: "Jhang", href: "/agency/digital-marketing-agency-jhang" },
+    { label: "Pakpattan", href: "/agency/digital-marketing-agency-pakpattan" },
+  ],
+} as const;

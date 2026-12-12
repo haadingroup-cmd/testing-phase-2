@@ -242,12 +242,12 @@ export default function HeroSection() {
             {/* Proof chips */}
             <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap gap-2 mb-8"
+              className="hidden sm:flex flex-wrap gap-2 mb-8"
             >
               {[
                 { icon:<CheckCircle size={13}/>, text:"ROI-Focused Reporting" },
-                { icon:<CheckCircle size={13}/>, text:"24hr Support" },
-                { icon:<Users size={13}/>,        text:"Real Results" },
+                { icon:<CheckCircle size={13}/>, text:"Reply Within 24 Hours" },
+                { icon:<Users size={13}/>,        text:"English, Urdu & Arabic" },
                 { icon:<TrendingUp size={13}/>,    text:"6 Markets" },
               ].map((b,i) => (
                 <motion.div

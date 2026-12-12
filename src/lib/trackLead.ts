@@ -29,5 +29,5 @@ export function trackContactClick(source: string) {
   if (typeof window === "undefined") return;
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag !== "function") return;
-  w.gtag("event", "contact_click", { contact_method: source.startsWith("whatsapp") ? "whatsapp" : "other", contact_source: source });
+  w.gtag("event", "contact_click", { contact_method: source.startsWith("whatsapp") ? "whatsapp" : source.startsWith("call") ? "phone" : source.startsWith("email") ? "email" : "other", contact_source: source });
 }

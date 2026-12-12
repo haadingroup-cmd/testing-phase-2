@@ -161,36 +161,49 @@ export default function Navbar() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div id="mobile-navigation" className="fixed inset-0 z-40 xl:hidden pt-16 lg:pt-20 bg-[#020205]/98 backdrop-blur-2xl overflow-y-auto">
-          <div className="container py-6 space-y-1">
-            {navLinks.map(item => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-4 py-3 rounded-xl font-semibold text-base transition-colors ${pathname === item.href ? "bg-red-500/10 text-red-300 border border-red-500/20" : "text-slate-200 hover:bg-white/5"}`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="pt-4 pb-2 flex items-center gap-3">
-              <LangSwitcher />
-              <ThemeToggle />
+          <div className="container pt-8 space-y-5 pb-28">
+            {/* Quick contact first: one tap to talk to us */}
+            <div className="grid grid-cols-2 gap-2">
+              <a href={`tel:${SITE.phoneClean}`} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold text-sm">
+                <Phone size={16} /> Call Us
+              </a>
+              <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#25D366] text-white font-semibold text-sm">
+                WhatsApp
+              </a>
             </div>
-            <div className="border-t border-white/8 pt-4">
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 px-4">All Services</p>
-              <div className="grid grid-cols-2 gap-1">
+
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 px-1">Services</p>
+              <div className="grid grid-cols-2 gap-1.5">
                 {NAV_SERVICES.map(s => (
-                  <Link key={s.href} href={s.href} className="flex items-center gap-2 p-3 rounded-xl hover:bg-white/5">
-                    <span className="text-lg">{s.icon}</span>
-                    <span className="text-slate-300 text-xs font-medium">{s.label}</span>
+                  <Link key={s.href} href={s.href} onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2 p-3 rounded-xl border ${pathname === s.href ? "bg-red-500/10 border-red-500/20" : "bg-white/[0.03] border-white/5 hover:bg-white/5"}`}>
+                    <span className="text-base">{s.icon}</span>
+                    <span className="text-slate-200 text-xs font-semibold leading-tight">{s.label}</span>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pt-4 space-y-3">
-              <Link href="/consultation" className="btn-primary w-full justify-center">{t("nav_cta")}</Link>
+
+            <div className="border-t border-white/8 pt-3 space-y-0.5">
+              {navLinks.filter(item => item.href !== "/services").map(item => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block px-4 py-3 rounded-xl font-semibold text-base transition-colors ${pathname === item.href ? "bg-red-500/10 text-red-300 border border-red-500/20" : "text-slate-200 hover:bg-white/5"}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
+
+            <div className="flex items-center gap-3 px-1">
+              <LangSwitcher />
+              <ThemeToggle />
+            </div>
+            <Link href="/consultation" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center">{t("nav_cta")}</Link>
           </div>
         </div>
       )}
