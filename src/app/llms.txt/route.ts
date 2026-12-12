@@ -18,7 +18,7 @@ function body(): string {
     return `- ${s.title}: from ${pkr(s.pricePkr)}${unit} in Pakistan · from $${s.priceUsd}${unit} international${extra}`;
   }).join("\n");
 
-  const projects = PROJECTS.map((p) => `- ${p.name} (${p.location}): ${p.summary}${p.liveUrl ? ` ${p.liveUrl}` : ""}`).join("\n");
+  const projects = PROJECTS.map((p) => `- ${p.name} (${p.location}, ${p.ongoing ? `ongoing since ${p.year}` : p.year}): ${p.summary}${p.ongoing ? ` ${p.result}` : ""}${p.liveUrl ? ` ${p.liveUrl}` : ""}`).join("\n");
 
   return `# HaadinGlobal
 

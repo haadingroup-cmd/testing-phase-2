@@ -54,7 +54,7 @@ export default function PricingCalculator() {
   const [budget, setBudget] = useState("");
   const [timeline, setTimeline] = useState("");
   const [shown, setShown] = useState(false);
-  const { currency, ready } = useCurrency();
+  const { currency, ready, money, format } = useCurrency();
   const geoLoading = !ready;
 
   const toggle = (id: string) => {
@@ -81,6 +81,9 @@ export default function PricingCalculator() {
     const one = Math.round(sum("one-time") * bm * disc);
     return { min: mo, max: Math.round(mo * 1.2), oneMin: one, oneMax: Math.round(one * 1.2) };
   }, [selected, budget, timeline, currency]);
+
+  // Estimates are summed in PKR or USD, then shown in the visitor's currency.
+  const show = (n: number) => (currency === "PKR" ? format(n) : money(0, n));
 
   const roadmapItems = selected.slice(0, 3).flatMap(id => (ROADMAP[id] || []).slice(0, 2));
 
@@ -120,7 +123,7 @@ export default function PricingCalculator() {
                       <span className="text-xl block mb-1">{s.icon}</span>
                       <span className="text-white text-xs font-semibold leading-tight block">{s.label}</span>
                       <span className="block mt-1 text-slate-400 text-[11px] font-semibold tabular-nums">
-                        {geoLoading ? "Loading..." : `from ${currency === "PKR" ? `PKR ${s.pkr.toLocaleString()}` : `$${s.usd.toLocaleString()}`}${s.billing === "monthly" ? "/mo" : " one-time"}`}
+                        {geoLoading ? "Loading..." : `from ${money(s.pkr, s.usd)}${s.billing === "monthly" ? "/mo" : " one-time"}`}
                       </span>
                     </button>
                   ))}
@@ -185,10 +188,10 @@ export default function PricingCalculator() {
                       <>
                         <p className="text-slate-400 text-xs mb-1">{t("calc_monthly_inv")}</p>
                         <p className="text-4xl font-black gradient-text">
-                          {currency === "PKR" ? `PKR ${est.min.toLocaleString()}` : `$${est.min.toLocaleString()}`}
+                          {show(est.min)}
                         </p>
                         <p className="text-slate-500 text-xs mt-1">
-                          – {currency === "PKR" ? `PKR ${est.max.toLocaleString()}` : `$${est.max.toLocaleString()}`}/month
+                          – {show(est.max)}/month
                         </p>
                       </>
                     )}
@@ -196,10 +199,10 @@ export default function PricingCalculator() {
                       <div className={est.min > 0 ? "mt-4 pt-4 border-t border-red-500/20" : ""}>
                         <p className="text-slate-400 text-xs mb-1">One-time project</p>
                         <p className={est.min > 0 ? "text-2xl font-black text-white" : "text-4xl font-black gradient-text"}>
-                          {currency === "PKR" ? `PKR ${est.oneMin.toLocaleString()}` : `$${est.oneMin.toLocaleString()}`}
+                          {show(est.oneMin)}
                         </p>
                         <p className="text-slate-500 text-xs mt-1">
-                          – {currency === "PKR" ? `PKR ${est.oneMax.toLocaleString()}` : `$${est.oneMax.toLocaleString()}`} one-time
+                          – {show(est.oneMax)} one-time
                         </p>
                       </div>
                     )}

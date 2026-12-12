@@ -13,6 +13,11 @@
  * 4. Malaika Farooq
  * 5. Arooba Shafique
  * 6. Nafia Aziz
+ * 7. Kashif Latif
+ * 8. Salman Ahmad
+ * 9. Kobsha Ashraf
+ * 10. Muhammad Umer Ayyan
+ * (7–10 use the logo as a placeholder photo until their photos arrive.)
  */
 export type TeamLevel = "Junior" | "Mid" | "Senior" | "Lead";
 
@@ -54,6 +59,7 @@ export const TEAM: TeamMember[] = [
     location: "Sahiwal, Pakistan",
     experience: "8+ years (Agency since 2025)",
     email: "haadinglobal@gmail.com",
+    linkedin: "https://www.linkedin.com/in/haadinglobal/",
     skills: ["Growth Strategy", "Paid Ads", "Team Leadership", "Client Success", "Meta Ads", "Google Ads"],
     stats: [
       { label: "Businesses Served", value: "20+" },
@@ -220,6 +226,78 @@ export const TEAM: TeamMember[] = [
     projects: ["Royal Painters Dubai — website delivery", "ISP management systems", "Business catalogues & eCommerce sites"],
     quote: "Every project carries my name too — so it ships only when it's something I'd be proud of.",
     languages: ["English", "Urdu"],
+    stars: 5,
+    is_public: true,
+  },
+  /* ──────────────────────── 7. KASHIF ──────────────────────── */
+  {
+    slug: "kashif-latif",
+    full_name: "Kashif Latif",
+    title: "Web Developer & SEO/AEO/GEO Specialist",
+    level: "Mid",
+    bio: "Kashif Latif builds websites and makes sure people can find them, on Google and in AI assistants such as ChatGPT, Gemini and Perplexity. Because he works on both the code and the search side, technical SEO is part of the build rather than an afterthought: fast pages, clean structure, structured data, crawlable content and answers written the way people actually ask. At HaadinGlobal he works on client websites and online stores and on SEO, AEO and GEO for brands in Pakistan, Saudi Arabia, the UAE, the UK and the USA.",
+    photo_url: "/logo-small.png",
+    tagline: "Builds websites that rank on Google and get cited by AI answers.",
+    skills: ["Web Development", "Technical SEO", "AEO", "GEO", "Schema Markup", "Core Web Vitals", "Next.js", "Shopify"],
+    expertise: [
+      { title: "Search-Ready Development", detail: "Builds fast, well-structured sites with clean URLs, internal links and schema, so search engines understand every page." },
+      { title: "SEO, AEO & GEO", detail: "Keyword and question research, on-page optimisation and answer-first content that helps a brand appear in Google results, AI Overviews and AI assistants." },
+      { title: "Technical Audits", detail: "Finds and fixes indexing, speed and crawl problems that stop good pages from ranking." },
+    ],
+    stars: 5,
+    is_public: true,
+  },
+  /* ──────────────────────── 8. SALMAN ──────────────────────── */
+  {
+    slug: "salman-ahmad",
+    full_name: "Salman Ahmad",
+    title: "Meta & TikTok Ads Specialist",
+    level: "Mid",
+    bio: "Salman Ahmad plans and manages paid social campaigns on Meta (Facebook and Instagram) and TikTok, with a focus on Saudi Arabia and experience in the UAE, UK and US markets. He sets up tracking properly before spending, tests creatives and audiences in a structured way and scales the ad sets that bring in sales and leads at a sensible cost. He knows the Gulf buyer: Arabic creatives, local payment options such as Tabby and Tamara, and seasonal peaks like Ramadan, White Friday and the national holidays.",
+    photo_url: "/logo-small.png",
+    tagline: "Runs Meta and TikTok ads that sell in Saudi Arabia, the UAE, the UK and the US.",
+    skills: ["Meta Ads", "TikTok Ads", "Saudi Market", "Pixel & Conversions API", "Creative Testing", "E-commerce Ads", "Lead Generation"],
+    expertise: [
+      { title: "Saudi & Gulf Campaigns", detail: "Arabic-first campaigns built around Gulf buying habits, seasons and payment options." },
+      { title: "Meta Ads", detail: "Full-funnel Facebook and Instagram campaigns with Pixel and Conversions API tracking, from first view to purchase." },
+      { title: "TikTok Ads", detail: "Short-form video campaigns and Spark Ads that turn TikTok attention into orders and enquiries." },
+    ],
+    stars: 5,
+    is_public: true,
+  },
+  /* ──────────────────────── 9. KOBSHA ──────────────────────── */
+  {
+    slug: "kobsha-ashraf",
+    full_name: "Kobsha Ashraf",
+    title: "Social Media Manager & Developer",
+    level: "Mid",
+    bio: "Kobsha Ashraf runs day-to-day social media for client brands and also works on their websites. On the social side that means planning and publishing content, keeping the brand voice consistent and replying to comments, direct messages and WhatsApp enquiries so no customer is left waiting. On the development side, Kobsha updates and builds pages so that what is promoted on social media matches what customers find on the site. This combination helps HaadinGlobal manage a brand's full online presence with one team.",
+    photo_url: "/logo-small.png",
+    tagline: "Keeps client brands active, consistent and responsive on every channel.",
+    skills: ["Social Media Management", "Community Management", "Content Planning", "WhatsApp Business", "Web Development", "Instagram", "Facebook", "TikTok"],
+    expertise: [
+      { title: "Social Media Management", detail: "Monthly content calendars, publishing and brand-consistent captions across Instagram, Facebook and TikTok." },
+      { title: "Community & Customer Replies", detail: "Answers comments, DMs and WhatsApp messages with approved replies, and hands sales-ready chats to the client." },
+      { title: "Website Updates", detail: "Builds and updates pages so offers, products and campaigns are live on the site when they go out on social." },
+    ],
+    stars: 5,
+    is_public: true,
+  },
+  /* ──────────────────────── 10. UMER ──────────────────────── */
+  {
+    slug: "muhammad-umer-ayyan",
+    full_name: "Muhammad Umer Ayyan",
+    title: "Graphic Designer & Video Editor",
+    level: "Mid",
+    bio: "Muhammad Umer Ayyan designs the visuals and edits the videos behind HaadinGlobal's campaigns: social media posts, ad creatives, brand assets and short-form video for Reels, TikTok and YouTube. He works across Adobe Photoshop, CorelDRAW, After Effects, Premiere Pro and CapCut, which means he can take an idea from a static design to motion graphics and a finished, platform-ready edit. His focus is on creatives that stop the scroll and are built for performance, not only for looks.",
+    photo_url: "/logo-small.png",
+    tagline: "Designs scroll-stopping creatives and edits videos built to perform.",
+    skills: ["Graphic Design", "Video Editing", "Adobe Photoshop", "CorelDRAW", "After Effects", "Premiere Pro", "CapCut", "Motion Graphics"],
+    expertise: [
+      { title: "Ad & Social Creatives", detail: "Post designs, carousels and ad creatives sized and designed for each platform." },
+      { title: "Video Editing", detail: "Short-form edits for Reels, TikTok and YouTube Shorts, plus longer YouTube videos, with captions and pacing for retention." },
+      { title: "Motion Graphics & Branding", detail: "Animated logos, text animations and brand assets in After Effects, Photoshop and CorelDRAW." },
+    ],
     stars: 5,
     is_public: true,
   },

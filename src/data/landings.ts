@@ -697,7 +697,7 @@ export const LANDINGS: Landing[] = [
       { name: "Online Store Design", desc: "Shopify stores in Arabic and English with clear product pages, payment and shipping set up for Saudi customers." },
       { name: "Google Ads (Search)", desc: "Capture high-intent searches across Riyadh, Jeddah and the Kingdom." },
       { name: "Meta Ads (Facebook & Instagram)", desc: "Campaigns in Arabic and English for Saudi audiences." },
-      { name: "Full Social Media & WhatsApp Management", desc: "Content, posting, ads and replies to comments and WhatsApp messages, run by one team, as we do for a current online-store client in Saudi Arabia." },
+      { name: "Full Social Media & WhatsApp Management", desc: "Content, posting, ads and replies to comments and WhatsApp messages, run by one team, as we do for Marshan Store and Celibery, two Saudi online stores." },
       { name: "Branding & Creative", desc: "Identity and creative built for the Saudi market." },
     ],
     faqs: [

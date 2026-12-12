@@ -4,13 +4,14 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { CheckCircle, Star, Sparkles } from "lucide-react";
 import { useCurrency } from "@/utils/useCurrency";
+import { PEGGED } from "@/utils/pricing";
 import { PLANS } from "@/data/plans";
 
 
 export function PricingCards() {
   const [yearly, setYearly] = useState(false);
-  const { currency } = useCurrency();
-  const isPkr = currency === "PKR";
+  const { local, money } = useCurrency();
+  const isPkr = local === "PKR";
 
   return (
     <div>
@@ -35,16 +36,13 @@ export function PricingCards() {
         {PLANS.map((plan, i) => {
           const popular = plan.badge === "Most Popular";
 
-          const rawPrice = isPkr ? (yearly ? plan.pkrYr : plan.pkrMo) : (yearly ? plan.yr : plan.mo);
-          const priceNum = rawPrice;
+          const pkrP = (yearly ? plan.pkrYr : plan.pkrMo) ?? 0;
+          const usdP = (yearly ? plan.yr : plan.mo) ?? 0;
+          const priceDisplay = money(pkrP, usdP);
 
-          const priceDisplay = isPkr
-            ? `PKR ${priceNum?.toLocaleString()}`
-            : `$${priceNum?.toLocaleString()}`;
-
-          const savingYear = isPkr
-            ? (plan.pkrMo && plan.pkrYr ? `Rs ${((plan.pkrMo - plan.pkrYr) * 12).toLocaleString()}` : null)
-            : (plan.mo && plan.yr ? `$${((plan.mo - plan.yr) * 12).toLocaleString()}` : null);
+          const savingYear = plan.pkrMo && plan.pkrYr && plan.mo && plan.yr
+            ? money((plan.pkrMo - plan.pkrYr) * 12, (plan.mo - plan.yr) * 12)
+            : null;
 
           return (
             <motion.div
@@ -125,7 +123,13 @@ export function PricingCards() {
 
       <p className="text-center text-slate-400 text-xs mt-8">
         💡 No setup fees · Month-to-month · Cancel with 30 days&apos; notice
-        {!isPkr && <span className="block mt-1 text-slate-400">Prices shown in USD for international clients.</span>}
+        {!isPkr && (
+          <span className="block mt-1 text-slate-400">
+            {local === "USD"
+              ? "Prices shown in USD for international clients."
+              : `Prices shown in ${local}, converted from our USD prices${PEGGED.includes(local) ? "" : " (approximate)"}. Invoices in ${local} or USD.`}
+          </span>
+        )}
       </p>
     </div>
   );

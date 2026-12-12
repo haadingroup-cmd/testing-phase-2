@@ -1,5 +1,13 @@
 # SEO changelog
 
+## 2026-12-12 — Batch 5 (named clients, team, local currency)
+**Changed**
+- Portfolio: Marshan Store and Celibery (KSA, full brand management, ongoing) added at the top; every project shows its start year (2026, owner-confirmed). Clients also named on the social-media service page and the EN/AR Saudi hubs; llms.txt lists them.
+- Team: 4 new members with profile pages (in the sitemap): Kashif Latif, Salman Ahmad, Kobsha Ashraf, Muhammad Umer Ayyan. Logo placeholder until photos arrive. Founder profile links to his LinkedIn.
+- Prices: shown in the visitor's currency from the `hg-country` cookie: PKR (Pakistan), SAR, AED, QAR (pegged, exact), GBP, EUR, INR (fixed approximate rates in `src/utils/pricing.ts`, labelled approximate), USD elsewhere. Price cards, calculator, budget options, quick answers and FAQs follow it.
+**Verified:** typecheck, 48 SEO tests, build; Playwright check of /pricing and /services/seo for SA, AE, GB, IN, US, PK; new team pages return 200.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-11 — Batch 4 (thin pages, snippets, funnel, AI visibility)
 **Evidence:** `seo/GSC-ANALYSIS-2026-12-11.md`: 18 URLs Discovered – not indexed (10 services, 5 team profiles), 9 thin service pages sharing 43–52% of text, KSA+UAE+UK+US 4 clicks from 798 impressions.
 **Changed**

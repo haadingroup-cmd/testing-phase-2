@@ -33,7 +33,14 @@
 
 ## New open items (2026-12-11)
 - B18: real month/year of each portfolio project (from chats or invoices). Dates will not be invented.
-- B19: names, website URLs and permission to name the two current clients (a celebrity, and Marshan Store, KSA).
+- B19: names, website URLs and permission to name the two current clients (Celibery and Marshan Store, KSA).
 - B20: details of the 4 new team members: name, role, photo, short bio, LinkedIn.
 - B21: prices in SAR/AED/GBP, or keep USD for those markets.
 - B22: founder's LinkedIn URL and a domain email address.
+
+## Owner answers 2026-12-12
+- B18: all projects started in 2026. Shown as the year only (no months were given, none invented).
+- B19: DONE. Marshan Store (marshanstore.com/en) and Celibery (celibery.international); permission to name both given.
+- B20: DONE (text). Kashif Latif, Salman Ahmad, Kobsha Ashraf, Muhammad Umer Ayyan added. Open: photos (logo placeholder now), spelling "Salman Ahmad" (owner typed "Ahmand"), level, LinkedIn links.
+- B21: DONE. Prices shown in the visitor's currency by location.
+- B22: founder LinkedIn is linkedin.com/in/haadinglobal. Open: domain email.
