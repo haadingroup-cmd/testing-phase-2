@@ -17,7 +17,7 @@
  * 8. Salman Ahmad
  * 9. Kobsha Ashraf
  * 10. Muhammad Umer Ayyan
- * (7–10 use the logo as a placeholder photo until their photos arrive.)
+ * (Kobsha Ashraf uses the logo as a placeholder until a photo is confirmed.)
  */
 export type TeamLevel = "Junior" | "Mid" | "Senior" | "Lead";
 
@@ -236,7 +236,8 @@ export const TEAM: TeamMember[] = [
     title: "Web Developer & SEO/AEO/GEO Specialist",
     level: "Mid",
     bio: "Kashif Latif builds websites and makes sure people can find them, on Google and in AI assistants such as ChatGPT, Gemini and Perplexity. Because he works on both the code and the search side, technical SEO is part of the build rather than an afterthought: fast pages, clean structure, structured data, crawlable content and answers written the way people actually ask. At HaadinGlobal he works on client websites and online stores and on SEO, AEO and GEO for brands in Pakistan, Saudi Arabia, the UAE, the UK and the USA.",
-    photo_url: "/logo-small.png",
+    photo_url: "/team/kashif-latif.jpg",
+    photo_position: "top",
     tagline: "Builds websites that rank on Google and get cited by AI answers.",
     skills: ["Web Development", "Technical SEO", "AEO", "GEO", "Schema Markup", "Core Web Vitals", "Next.js", "Shopify"],
     expertise: [
@@ -254,7 +255,8 @@ export const TEAM: TeamMember[] = [
     title: "Meta & TikTok Ads Specialist",
     level: "Mid",
     bio: "Salman Ahmad plans and manages paid social campaigns on Meta (Facebook and Instagram) and TikTok, with a focus on Saudi Arabia and experience in the UAE, UK and US markets. He sets up tracking properly before spending, tests creatives and audiences in a structured way and scales the ad sets that bring in sales and leads at a sensible cost. He knows the Gulf buyer: Arabic creatives, local payment options such as Tabby and Tamara, and seasonal peaks like Ramadan, White Friday and the national holidays.",
-    photo_url: "/logo-small.png",
+    photo_url: "/team/salman-ahmad.jpg",
+    photo_position: "top",
     tagline: "Runs Meta and TikTok ads that sell in Saudi Arabia, the UAE, the UK and the US.",
     skills: ["Meta Ads", "TikTok Ads", "Saudi Market", "Pixel & Conversions API", "Creative Testing", "E-commerce Ads", "Lead Generation"],
     expertise: [
@@ -290,7 +292,8 @@ export const TEAM: TeamMember[] = [
     title: "Graphic Designer & Video Editor",
     level: "Mid",
     bio: "Muhammad Umer Ayyan designs the visuals and edits the videos behind HaadinGlobal's campaigns: social media posts, ad creatives, brand assets and short-form video for Reels, TikTok and YouTube. He works across Adobe Photoshop, CorelDRAW, After Effects, Premiere Pro and CapCut, which means he can take an idea from a static design to motion graphics and a finished, platform-ready edit. His focus is on creatives that stop the scroll and are built for performance, not only for looks.",
-    photo_url: "/logo-small.png",
+    photo_url: "/team/muhammad-umer-ayyan.jpg",
+    photo_position: "top",
     tagline: "Designs scroll-stopping creatives and edits videos built to perform.",
     skills: ["Graphic Design", "Video Editing", "Adobe Photoshop", "CorelDRAW", "After Effects", "Premiere Pro", "CapCut", "Motion Graphics"],
     expertise: [
