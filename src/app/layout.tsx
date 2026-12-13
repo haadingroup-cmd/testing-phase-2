@@ -60,8 +60,17 @@ const jsonLd = {
       logo: "https://www.haadinglobal.com/logo.png",
       image: "https://www.haadinglobal.com/logo.png",
       foundingDate: "2025",
+      founder: {
+        "@type": "Person",
+        "@id": "https://www.haadinglobal.com/team/muhammad-haseeb#person",
+        name: "Muhammad Haseeb",
+        url: "https://www.haadinglobal.com/team/muhammad-haseeb",
+        sameAs: ["https://www.linkedin.com/in/haadinglobal/"],
+      },
+      numberOfEmployees: { "@type": "QuantitativeValue", value: 10 },
+      knowsLanguage: ["en", "ur", "ar"],
       slogan: "Results-driven digital marketing that turns ad spend into real revenue.",
-      description: "Results-driven digital marketing agency offering Meta Ads, Google Ads, SEO, social media marketing, Shopify & web development, YouTube channel management and AI automation for businesses in Pakistan and worldwide.",
+      description: "Digital marketing and web development agency founded in 2025 in Sahiwal, Pakistan, offering SEO (including AEO and GEO), Meta, Google and TikTok Ads, social media management, websites, Shopify stores and AI automation for businesses in Pakistan, Saudi Arabia, the UAE, Qatar, the UK and the USA.",
       knowsAbout: [
         "Meta Ads", "Facebook Advertising", "Google Ads", "Search Engine Optimization",
         "Local SEO", "Social Media Marketing", "Shopify Development", "Web Development",

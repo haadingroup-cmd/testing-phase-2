@@ -75,6 +75,8 @@ export const FOOTER_SERVICES = [
   { label: "TikTok Ads",         href: "/services/tiktok-ads" },
   { label: "Branding & Design",  href: "/services/branding" },
   { label: "AI Automation",      href: "/services/ai-automation" },
+  { label: "Content Writing",    href: "/services/content-writing" },
+  { label: "Graphic Design",     href: "/services/graphic-design" },
 ];
 
 // City/country landing pages linked site-wide from the footer. Without these

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CTASection } from "@/components/home/SiteSections";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
@@ -71,7 +70,6 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
-      <CTASection />
     </>
   );
 }

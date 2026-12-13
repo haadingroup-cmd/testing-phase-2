@@ -4,7 +4,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Star, Mail, Linkedin, ArrowLeft, MapPin, Briefcase, Quote, CheckCircle2, Globe, FileText } from "lucide-react";
 import { TEAM, getMember, type TeamMember } from "@/data/team";
-import { CTASection } from "@/components/home/SiteSections";
 import { supabasePublic } from "@/lib/supabase-server";
 
 // Cached and rebuilt in the background (ISR) so Google gets a fast, cached page.
@@ -151,10 +150,12 @@ export default async function MemberPage({ params }: { params: { slug: string } 
     "@graph": [
       {
         "@type": "Person",
+        "@id": `https://www.haadinglobal.com/team/${params.slug}#person`,
+        url: `https://www.haadinglobal.com/team/${params.slug}`,
         name: m.full_name,
         jobTitle: m.title,
         ...(m.tagline ? { description: m.tagline } : {}),
-        worksFor: { "@type": "Organization", name: "HaadinGlobal", url: "https://www.haadinglobal.com" },
+        worksFor: { "@id": "https://www.haadinglobal.com/#org" },
         ...(m.location ? { homeLocation: { "@type": "Place", name: m.location } } : {}),
         ...(m.skills?.length ? { knowsAbout: m.skills } : {}),
         image: m.photo_url.startsWith("http") ? m.photo_url : `https://www.haadinglobal.com${m.photo_url}`,
@@ -378,7 +379,6 @@ export default async function MemberPage({ params }: { params: { slug: string } 
         </section>
       )}
 
-      <CTASection />
     </>
   );
 }

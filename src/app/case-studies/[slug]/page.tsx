@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle, ExternalLink, Lock } from "lucide-react";
 import { CASE_STUDIES, getCaseStudy } from "@/data/caseStudies";
-import { CTASection } from "@/components/home/SiteSections";
 
 const BASE = "https://www.haadinglobal.com";
 
@@ -202,7 +201,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
 
-      <CTASection />
     </>
   );
 }

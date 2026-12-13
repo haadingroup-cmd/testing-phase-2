@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
+import { TEAM as STATIC_TEAM } from "@/data/team";
 import Link from "next/link";
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { TEAM } from "@/data/team";
-import { CTASection } from "@/components/home/SiteSections";
 import { supabasePublic } from "@/lib/supabase-server";
 import { pageMeta } from "@/lib/pageMeta";
+
+const ORG = [
+  { area: "Meta, TikTok & Google Ads", service: "/services/meta-ads", what: "Campaign strategy, creative testing, audiences, tracking and scaling.", people: ["salman-ahmad", "rohab-abdullah", "muhammad-haseeb"] },
+  { area: "SEO, AEO & GEO", service: "/services/seo", what: "Technical SEO, keyword and question research, content and AI-search visibility.", people: ["kashif-latif"] },
+  { area: "Websites, Shopify & software", service: "/services/web-development", what: "Business websites, online stores, web apps and integrations.", people: ["arooba-shafique", "nafia-aziz", "kashif-latif"] },
+  { area: "Social media & content", service: "/services/social-media", what: "Content calendars, posting, replies to comments, DMs and WhatsApp.", people: ["kobsha-ashraf"] },
+  { area: "Design & video", service: "/services/graphic-design", what: "Ad creatives, Reels, video editing and brand design.", people: ["muhammad-umer-ayyan"] },
+  { area: "Client management & operations", service: "/faq#working-together", what: "Onboarding, reporting, review calls and keeping projects on schedule.", people: ["malaika-farooq", "mirza-shahzad-saleem"] },
+];
 
 export const metadata: Metadata = pageMeta({
   title: "Meet Our Team: SEO, Ads, Web & Design",
@@ -112,7 +121,41 @@ export default async function TeamPage() {
           </div>
         </div>
       </section>
-      <CTASection />
+
+      {/* HOW THE TEAM IS ORGANISED — who does what, linked to profiles and services */}
+      <section className="py-16">
+        <div className="container max-w-5xl">
+          <div className="text-center mb-10">
+            <div className="label mb-4">Who Does What</div>
+            <h2 className="font-display font-black text-white">How the Team Runs <span className="gradient-text">Your Account</span></h2>
+            <p className="text-slate-400 mt-3 max-w-2xl mx-auto">Every client has one account manager. Behind them, specialists handle each channel, so ads, SEO, content and development are planned together.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            {ORG.map((g) => (
+              <div key={g.area} className="card p-5">
+                <p className="text-white font-semibold mb-1">
+                  <Link href={g.service} className="hover:text-red-300">{g.area}</Link>
+                </p>
+                <p className="text-slate-400 text-sm mb-2">{g.what}</p>
+                <p className="text-sm">
+                  {g.people.map((slug, i) => {
+                    const m = STATIC_TEAM.find((t) => t.slug === slug);
+                    return m ? (
+                      <span key={slug}>
+                        {i > 0 && ", "}
+                        <Link href={`/team/${slug}`} className="text-red-400 hover:underline">{m.full_name}</Link>
+                      </span>
+                    ) : null;
+                  })}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-slate-400 text-sm mt-10">
+            Want this team on your business? <Link href="/consultation" className="text-red-400 font-semibold hover:underline">Book a free consultation</Link> or see our <Link href="/careers" className="text-red-400 font-semibold hover:underline">open roles</Link>.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

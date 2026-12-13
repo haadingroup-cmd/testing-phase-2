@@ -2,8 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Plus, Minus, CheckCircle, MessageCircle, Phone, Zap, Video, BarChart3, ShieldCheck, Eye } from "lucide-react";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import { ArrowRight, Plus, Minus, MessageCircle, Video, BarChart3, ShieldCheck, Eye } from "lucide-react";
 import { SITE } from "@/data/siteConfig";
 import { FAQS } from "@/data/faqs";
 import RegionalText from "@/components/common/RegionalText";
@@ -31,7 +30,7 @@ export function FAQSection() {
           <div className="lg:col-span-2">
             <div className="label mb-5">FAQ</div>
             <h2 className="font-display font-black text-white mb-5">Frequently Asked <span className="gradient-text">Questions</span></h2>
-            <p className="text-slate-400 leading-relaxed mb-8">Have more questions? Our team responds within 24 hours.</p>
+            <p className="text-slate-400 leading-relaxed mb-8">More answers on results, offers, budgets and contracts are on our <Link href="/faq" className="text-red-400 font-semibold hover:underline">client FAQ page</Link>. Our team replies within 24 hours.</p>
             <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("whatsapp-faq")} className="btn-primary inline-flex">Chat on WhatsApp</a>
           </div>
           <div className="lg:col-span-3 space-y-3">
@@ -85,7 +84,7 @@ export function ProofCallSection() {
             Don&apos;t Just Take Our Word — <span className="gradient-text">We&apos;ll Show You Live</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed">
-            Anyone can put big numbers on a website. On a free video call, we&apos;ll screen-share real client results — live dashboards, real ad accounts, real ROI — so you can see exactly what we deliver before you ever pay a rupee.
+            Anyone can put big numbers on a website. On a free video call, we&apos;ll screen-share real client results — live dashboards, real ad accounts, real ROI — so you can see exactly what we deliver before you pay anything.
           </p>
         </div>
 
@@ -109,56 +108,6 @@ export function ProofCallSection() {
             <MessageCircle size={17} className="text-green-300" /> Ask on WhatsApp
           </a>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function CTASection() {
-  const { t } = useLanguage();
-  return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#020205] via-[#080212] to-[#020205]" />
-      <div className="absolute inset-0 opacity-12 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-red-500 blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-red-600 blur-[120px]" />
-      </div>
-      <div className="container relative z-10">
-        <motion.div initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/8 border border-white/15 text-white text-sm font-medium mb-8">
-            <Zap size={13} className="text-amber-400" /> Free strategy call, no obligation
-          </div>
-          <h2 className="font-display font-black text-white mb-6">
-            Grow Your Business<br /><span className="gradient-text">Starting Today</span>
-          </h2>
-          <p className="text-slate-300 text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
-            Businesses across six countries have started their digital journey with HaadinGlobal. When will you start?
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 mb-10">
-            {["Free consultation, no payment", "24hr response guaranteed", "ROI-focused strategy", "Global market expertise"].map(g => (
-              <div key={g} className="flex items-center gap-2 text-sm text-slate-300">
-                <CheckCircle size={13} className="text-green-300 flex-shrink-0" /> {g}
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link href="/consultation" className="btn-primary text-base py-4 px-10 inline-flex justify-center shadow-[0_0_30px_rgba(239,68,68,0.4)]">
-              {t("cta_book_free")} <ArrowRight size={17} />
-            </Link>
-            <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("whatsapp-cta-section")} className="btn-ghost text-base py-4 px-8 justify-center inline-flex">
-              <MessageCircle size={17} className="text-green-300" /> WhatsApp Us
-            </a>
-          </div>
-          <div className="flex flex-wrap justify-center gap-6 text-slate-400 text-sm">
-            <a href={`tel:${SITE.phoneClean}`} aria-label="Call HaadinGlobal" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone size={14} /> {SITE.phone}
-            </a>
-            <span>📧 {SITE.email}</span>
-            <span>📍 {SITE.address}</span>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

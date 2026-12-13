@@ -378,7 +378,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
             <WhatsAppCTA source={`agency-${l.slug}`} className="btn-primary text-base py-4 px-10 inline-flex justify-center">
               Chat on WhatsApp <ArrowRight size={17} />
             </WhatsAppCTA>
-            <a href={`tel:${SITE.phoneClean}`} aria-label="Call HaadinGlobal" className="btn-ghost text-base py-4 px-8 inline-flex justify-center">
+            <a href={`tel:${SITE.phoneClean}`} className="btn-ghost text-base py-4 px-8 inline-flex justify-center">
               Call {SITE.phone}
             </a>
           </div>

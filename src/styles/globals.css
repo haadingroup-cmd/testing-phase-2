@@ -266,10 +266,13 @@ select option { background: var(--bg-card); color: var(--text); }
 [data-theme="light"] .text-slate-200 { color: #1e293b !important; }
 [data-theme="light"] .text-slate-300 { color: #334155 !important; }
 [data-theme="light"] .text-slate-400 { color: #475569 !important; }
-[data-theme="light"] .text-slate-500 { color: #64748b !important; }
+[data-theme="light"] .text-slate-500 { color: #556070 !important; } /* #64748b failed WCAG AA (4.45:1) on the light background */
 
 [data-theme="light"] .text-red-300,
-[data-theme="light"] .text-red-400 { color: #dc2626 !important; }
+[data-theme="light"] .text-red-400 { color: #b91c1c !important; } /* #dc2626 was 3.9:1 on tinted chips */
+/* Solid red buttons keep white text in light mode (the .text-white remap made it dark: 3.9:1). */
+[data-theme="light"] .bg-red-600.text-white,
+[data-theme="light"] .bg-red-600 .text-white { color: #ffffff !important; }
 [data-theme="light"] .text-green-400 { color: #16a34a !important; }
 [data-theme="light"] .text-green-300 { color: #15803d !important; }
 [data-theme="light"] .text-amber-400 { color: #d97706 !important; }

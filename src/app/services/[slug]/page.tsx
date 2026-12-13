@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle, ArrowRight, MessageCircle } from "lucide-react";
 import { SERVICES, serviceFaqs, serviceQuickAnswer, priceTerms } from "@/data/services";
-import { CTASection } from "@/components/home/SiteSections";
 import LandingLeadForm from "@/components/landing/LandingLeadForm";
 import ServicePriceTag from "@/components/services/ServicePriceTag";
 import ServiceDetailHero from "@/components/services/ServiceDetailHero";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 import RegionalText from "@/components/common/RegionalText";
 import { BLOG_POSTS } from "@/data/blog";
+import { TEAM } from "@/data/team";
+import Image from "next/image";
 
 // Keyword-optimized SEO titles & meta descriptions per service (Phase 2).
 const SEO_TITLES: Record<string, string> = {
@@ -92,6 +93,22 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 // Hand-picked guides per service: gives each blog post links from the service it
 // supports (not just from /blog) and gives buyers a next step to read.
+// Who on the team works on each service (E-E-A-T: named, linked specialists).
+const SERVICE_TEAM: Record<string, string[]> = {
+  "meta-ads": ["salman-ahmad", "rohab-abdullah", "muhammad-haseeb"],
+  "tiktok-ads": ["salman-ahmad", "rohab-abdullah"],
+  "google-ads": ["muhammad-haseeb", "rohab-abdullah"],
+  "seo": ["kashif-latif", "muhammad-haseeb"],
+  "content-writing": ["kashif-latif", "kobsha-ashraf"],
+  "social-media": ["kobsha-ashraf", "muhammad-umer-ayyan", "salman-ahmad"],
+  "web-development": ["arooba-shafique", "nafia-aziz", "kashif-latif"],
+  "shopify": ["rohab-abdullah", "mirza-shahzad-saleem", "kobsha-ashraf"],
+  "ai-automation": ["arooba-shafique", "mirza-shahzad-saleem"],
+  "youtube-channel-management": ["muhammad-umer-ayyan", "kobsha-ashraf"],
+  "branding": ["muhammad-umer-ayyan"],
+  "graphic-design": ["muhammad-umer-ayyan"],
+};
+
 const SERVICE_GUIDES: Record<string, string[]> = {
   "seo": ["how-long-does-seo-take-to-show-results", "how-to-choose-an-seo-agency-pakistan", "local-seo-guide-small-business-pakistan"],
   "web-development": ["website-development-cost-pakistan-2026", "why-your-website-isnt-getting-leads", "shopify-vs-wordpress-pakistan-ecommerce"],
@@ -112,6 +129,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   if (!svc) notFound();
 
   const faqs = serviceFaqs(svc);
+  const specialists = (SERVICE_TEAM[svc.id] ?? []).map((slug) => TEAM.find((m) => m.slug === slug && m.is_public)).filter((m): m is (typeof TEAM)[number] => Boolean(m));
   const guides = (SERVICE_GUIDES[svc.id] ?? []).map((slug) => BLOG_POSTS.find((p) => p.slug === slug)).filter((p): p is (typeof BLOG_POSTS)[number] => Boolean(p));
   const url = `https://www.haadinglobal.com/services/${svc.id}`;
 
@@ -125,7 +143,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         "@type": "Service",
         name: svc.title,
         description: svc.shortDesc,
-        provider: { "@type": "Organization", name: "HaadinGlobal", url: "https://www.haadinglobal.com" },
+        provider: { "@id": "https://www.haadinglobal.com/#org" },
         areaServed: ["PK", "AE", "GB", "US", "SA", "QA"],
         category: svc.category,
         // One offer per market: PKR for Pakistan, USD everywhere else. Both are
@@ -284,6 +302,31 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
+      {/* SPECIALISTS — the named people who do this work (E-E-A-T, links to profiles) */}
+      {specialists.length > 0 && (
+        <section className="py-14 border-t border-white/8">
+          <div className="container max-w-5xl mx-auto">
+            <h2 className="font-display font-black text-white text-2xl mb-2 text-center">
+              Who Works on Your <span className="gradient-text">{svc.title}</span>
+            </h2>
+            <p className="text-slate-400 text-sm text-center mb-6">The specialists on our team who plan and run this service.</p>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {specialists.map((m) => (
+                <Link key={m.slug} href={`/team/${m.slug}`} className="card p-4 flex items-center gap-3 hover:border-red-500/30 transition-colors">
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-white/5">
+                    <Image src={m.photo_url} alt={`${m.full_name}, ${m.title} at HaadinGlobal`} fill sizes="48px" className="object-cover" style={{ objectPosition: m.photo_position ?? "top" }} />
+                  </div>
+                  <div>
+                    <p className="text-white font-semibold text-sm">{m.full_name}</p>
+                    <p className="text-slate-400 text-xs">{m.title}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* RELATED GUIDES — contextual links to the blog posts that support this service */}
       {guides.length > 0 && (
         <section className="py-14 bg-[#030306] border-t border-white/8">
@@ -321,7 +364,6 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
-      <CTASection />
     </>
   );
 }

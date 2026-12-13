@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProofCallSection, CTASection } from "@/components/home/SiteSections";
+import { ProofCallSection } from "@/components/home/SiteSections";
 import ResultsGallery from "@/components/portfolio/ResultsGallery";
 import { PROJECTS } from "@/data/portfolio";
 import { CASE_STUDIES } from "@/data/caseStudies";
@@ -152,7 +152,6 @@ export default function PortfolioPage() {
       </section>
 
       <ProofCallSection />
-      <CTASection />
     </>
   );
 }

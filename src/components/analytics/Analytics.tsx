@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import Script from "next/script";
 
 // IDs come from Vercel env vars (NEXT_PUBLIC_*), set under
@@ -11,6 +12,71 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 // Not sensitive (it's visible in the public script tag anyway), so it's
 // safe to keep as a plain constant rather than an env var.
 const CLARITY_ID = "yg8kuvv42v";
+
+/**
+ * Meta Pixel and Clarity (~190 KB of JS, ~550 ms of main-thread time on a
+ * mid-range phone in Lighthouse) start on the visitor's first interaction
+ * (scroll, tap, key) or 3.5 s after the page has loaded, whichever comes
+ * first. Until then the page stays responsive for the first tap. Neither is
+ * used for lead events (those go to GA4), so nothing is lost but the
+ * PageView of a visitor who leaves within the first seconds.
+ */
+function loadDeferredTrackers() {
+  const w = window as unknown as Record<string, unknown>;
+  if (w.__hgTrackersLoaded) return;
+  w.__hgTrackersLoaded = true;
+
+  if (PIXEL_ID) {
+    /* eslint-disable */
+    (function (f: any, b: Document, e: string, v: string) {
+      if (f.fbq) return;
+      const n: any = (f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      });
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      const t = b.createElement(e) as HTMLScriptElement;
+      t.async = true; t.src = v;
+      b.head.appendChild(t);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    /* eslint-enable */
+    const fbq = (window as unknown as { fbq: (...a: unknown[]) => void }).fbq;
+    fbq("init", PIXEL_ID);
+    fbq("track", "PageView");
+  }
+
+  const c = window as unknown as { clarity?: { q?: unknown[] } & ((...a: unknown[]) => void) };
+  if (!c.clarity) {
+    const stub = function (...args: unknown[]) { (stub.q = stub.q || []).push(args); } as ((...a: unknown[]) => void) & { q?: unknown[] };
+    (window as unknown as { clarity: typeof stub }).clarity = stub;
+  }
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.appendChild(t);
+}
+
+function DeferredTrackers() {
+  useEffect(() => {
+    const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const run = () => {
+      cleanup();
+      loadDeferredTrackers();
+    };
+    const cleanup = () => {
+      events.forEach((e) => window.removeEventListener(e, run));
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("load", startTimer);
+    };
+    const startTimer = () => { timer = setTimeout(run, 3500); };
+    events.forEach((e) => window.addEventListener(e, run, { once: true, passive: true }));
+    if (document.readyState === "complete") startTimer();
+    else window.addEventListener("load", startTimer, { once: true });
+    return cleanup;
+  }, []);
+  return null;
+}
 
 export default function Analytics() {
   return (
@@ -26,31 +92,7 @@ export default function Analytics() {
           </Script>
         </>
       ) : null}
-
-      {PIXEL_ID ? (
-        // Pixel and Clarity load after the page has finished loading
-        // (lazyOnload) so their ~180 KB of JS doesn't compete with first render;
-        // PageSpeed measured ~380 ms of main-thread time from these two.
-        // GA4 stays afterInteractive so lead events are never missed.
-        <Script id="meta-pixel" strategy="lazyOnload">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-            s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${PIXEL_ID}');
-            fbq('track', 'PageView');`}
-        </Script>
-      ) : null}
-
-      <Script id="ms-clarity" strategy="lazyOnload">
-        {`(function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "${CLARITY_ID}");`}
-      </Script>
+      <DeferredTrackers />
     </>
   );
 }

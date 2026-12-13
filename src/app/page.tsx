@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import TrustBadges from "@/components/home/TrustBadges";
 import ServicesSection from "@/components/home/ServicesSection";
-import StatsSection from "@/components/home/StatsSection";
 import AboutSection from "@/components/home/AboutSection";
 import LatestPosts from "@/components/home/LatestPosts";
 import LeadMagnet from "@/components/home/LeadMagnet";
-import { FAQSection, CTASection, ProofCallSection } from "@/components/home/SiteSections";
+import { FAQSection, ProofCallSection } from "@/components/home/SiteSections";
+import FeaturedWork from "@/components/home/FeaturedWork";
+import Link from "next/link";
+import { SITE } from "@/data/siteConfig";
 import { faqJsonLd } from "@/data/faqs";
 import { PricingCards } from "@/components/pricing/PricingCards";
-import PricingCalculator from "@/components/pricing/PricingCalculator";
 import ContactForm from "@/components/contact/ContactForm";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 
@@ -30,7 +31,7 @@ export default function HomePage() {
       <HeroSection />
       <TrustBadges />
       <ServicesSection />
-      <StatsSection />
+      <FeaturedWork />
       <AboutSection />
       <ProofCallSection />
       <LeadMagnet />
@@ -41,13 +42,17 @@ export default function HomePage() {
           <div className="text-center mb-12">
             <div className="label mb-4">Pricing Plans</div>
             <h2 className="font-display font-black text-white mb-4">Simple, Transparent Pricing</h2>
-            <p className="text-slate-400 max-w-xl mx-auto">No hidden fees. No contracts. Choose the plan that fits your growth.</p>
+            <p className="text-slate-400 max-w-xl mx-auto">No hidden fees. Month to month, 30 days&apos; notice to cancel. Choose the plan that fits your growth.</p>
           </div>
           <PricingCards />
+          <p className="text-center mt-8">
+            <Link href="/pricing#calculator" className="text-sm font-semibold text-red-400 hover:underline">
+              Build your own package with the price calculator →
+            </Link>
+          </p>
         </div>
       </section>
 
-      <PricingCalculator />
       <LatestPosts />
       <FAQSection />
 
@@ -67,8 +72,8 @@ export default function HomePage() {
                 {[
                   { icon:"📞", t:"Phone & WhatsApp", v:"+92 305 4782677", href:"https://wa.me/923054782677", whatsapp: true },
                   { icon:"📧", t:"Email", v:"haadinglobal@gmail.com", href:"mailto:haadinglobal@gmail.com", whatsapp: false },
-                  { icon:"📍", t:"Office", v:"Sahiwal, Punjab, Pakistan", href:"#", whatsapp: false },
-                  { icon:"🕐", t:"Response Time", v:"Within 2–4 hours", href:"#", whatsapp: false },
+                  { icon:"📍", t:"Office", v:"Canal View Town, Sahiwal, Pakistan", href:SITE.gbp.profileUrl || "/contact", whatsapp: false },
+                  { icon:"🕐", t:"Response Time", v:"Within 24 hours (Mon–Sat)", href:"/contact", whatsapp: false },
                 ].map(c => {
                   const cardClass = "flex items-center gap-4 card px-5 py-4 border border-transparent hover:border-red-500/25 transition-all";
                   const inner = (
@@ -94,8 +99,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <CTASection />
     </>
   );
 }
