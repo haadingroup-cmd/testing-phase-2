@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProofCallSection, CTASection } from "@/components/home/SiteSections";
 import ResultsGallery from "@/components/portfolio/ResultsGallery";
 import { PROJECTS } from "@/data/portfolio";
+import { CASE_STUDIES } from "@/data/caseStudies";
 import { TrendingUp, Search, ShoppingBag, Megaphone, ExternalLink, ArrowRight } from "lucide-react";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -88,7 +89,15 @@ export default function PortfolioPage() {
                       {p.result}
                     </p>
                   )}
-                  <div className="mt-auto pt-2">
+                  <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {CASE_STUDIES.some((c) => c.projectSlug === p.slug) && (
+                      <Link
+                        href={`/case-studies/${CASE_STUDIES.find((c) => c.projectSlug === p.slug)!.slug}`}
+                        className="inline-flex items-center gap-1.5 text-white text-sm font-semibold hover:text-red-300 transition-colors"
+                      >
+                        Read case study <ArrowRight size={14} />
+                      </Link>
+                    )}
                     {p.liveUrl ? (
                       <a
                         href={p.liveUrl}

@@ -9,18 +9,18 @@ import { STARTING_PRICE } from "./services";
  * client component into a server component was producing an empty {}.)
  */
 export const FAQS = [
-  { q: "How quickly can I see results?", a: "Paid ads (Meta/Google) show measurable results in 2–4 weeks. SEO builds significantly in 3–6 months. Web development is delivered in 4–8 weeks." },
-  { q: "Do you work with international clients?", a: "Yes. We serve clients across Pakistan, UAE, Qatar, Saudi Arabia, the UK and the USA, working seamlessly across time zones." },
-  { q: "What makes HaadinGlobal different?", a: "International-level expertise with ROI-focused execution. Every strategy is data-backed and every campaign is optimized for real business growth." },
+  { q: "How quickly can I see results?", a: "Paid ads usually bring first leads or sales in the first one to two weeks and stabilise after 2–4 weeks of testing. SEO usually shows early movement within about 3 months and steady traffic in 4–6 months. Website timelines are fixed in your proposal and depend on the pages and features." },
+  { q: "Do you work with international clients?", a: "Yes. We work with businesses in Pakistan, Saudi Arabia, the UAE, Qatar, the UK and the USA, with calls scheduled in your time zone. In Saudi Arabia we currently run the full online presence for two online stores, Marshan Store and Celibery." },
+  { q: "What makes HaadinGlobal different?", a: "One team for ads, SEO, content, design and development, so nothing falls between agencies. Tracking is set up before money is spent, results are reported against business numbers such as leads and sales, and your ad accounts, website and data stay in your name." },
   // Price answer: `a` is shown in Pakistan, `aUsd` everywhere else.
   {
     q: "What is the minimum budget?",
     a: `Monthly services start from PKR ${STARTING_PRICE.pkr.toLocaleString("en-US")}, plus any ad budget. Website, Shopify, branding and AI automation are one-time projects. Book a free consultation for a tailored quote.`,
     aUsd: `Monthly services start from $${STARTING_PRICE.usd}, plus any ad budget. Website, Shopify, branding and AI automation are one-time projects. Book a free consultation for a tailored quote.`,
   },
-  { q: "Do you offer flexible contracts?", a: "We recommend a 3-month minimum engagement for best results but offer month-to-month flexibility. Most clients stay long-term by choice." },
+  { q: "Do you offer flexible contracts?", a: "Yes. Monthly services run month to month with 30 days' notice to cancel. We suggest giving SEO at least three months, because that is how long it usually takes to show its value." },
   { q: "How do I get started?", a: "Book a free 30-minute consultation. We analyze your digital presence and present a custom strategy — no pressure, no obligation." },
-  { q: "What reports do you provide?", a: "All clients receive a dedicated analytics dashboard and regular reports (weekly or monthly) tracking the KPIs that matter to your business." },
+  { q: "What reports do you provide?", a: "A monthly report on spend and results against the targets we agree with you, plus regular review calls. Your ad accounts stay in your name, so you can see live numbers at any time. More answers are on our client FAQ page." },
 ];
 
 export const faqJsonLd = {

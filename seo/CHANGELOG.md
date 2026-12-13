@@ -1,5 +1,18 @@
 # SEO changelog
 
+## 2026-12-13 — Batch 7 (case studies, unique city pages, client FAQ)
+**Evidence:** GSC export to 2026-12-13: Qatar hub 260 impressions at position 69.6 with 0 clicks; Multan 147 at 16.8; Islamabad 92 at 49; "latest aeo trends 2025" 61 impressions at 48.7. Semrush (PK, QA): "seo services in lahore" 3,600/mo, "seo services in islamabad" 1,300, "digital marketing agency in karachi" 1,300, "seo company in qatar" 1,900 (KD 7), "social media agency qatar" 1,000 (KD 16).
+**Changed**
+- New `/case-studies/marshan-store` and `/case-studies/celibery`: client, market, start year, services, challenge, scope, the 5-step working process, live channel links, FAQ; Article + FAQPage + BreadcrumbList schema. No prices, contract terms or metrics (agreement §8 confidentiality); results described as shown live with permission. Linked from the portfolio, the Saudi hub FAQ, the social-media service page, city pages for SA/AE/QA, /faq and llms.txt.
+- City pages: the 11 Pakistan cities and Qatar rewritten in `src/data/landings-pk.ts`, each with its own local-market section, industries, areas, pain points, services and FAQs targeting the Semrush keywords. Only Sahiwal claims an office. Template adds the local section, City areaServed schema, "Month-to-month plans" / "Reply within 24 hours" (matching /terms), and a proof strip.
+- New `/faq` client FAQ hub (27 questions in 5 groups: results and timelines, improving performance, offers and creative, working together, pricing and contracts) with FAQPage schema; price answer follows the visitor's currency and is left out of schema. Removed the old `/faq` → `/#faq` redirect. Footer "Case Studies" link renamed "Portfolio"; "Client FAQ" added.
+- Homepage FAQ aligned with /terms (30 days' notice, no fixed web-dev timeline, no "dashboard" claim).
+- GoodFirms profile added to Organization sameAs and llms.txt; llms.txt lists case studies and the current FAQ.
+- Blog "seo-trends-2025": retitled "Latest SEO & AEO Trends for 2026", answer-first "AEO trends at a glance" section, corrected the Search Console AI-reporting sentence; updated date.
+- Sitemap: /faq added; lastmod set for pages actually edited in batches 4–7.
+**Verified:** typecheck, 48 SEO tests, build; local server: new pages 200, schema parses, no horizontal overflow at 390 px; desktop and mobile screenshots.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-12 — Batch 6 (footer, mobile conversion)
 **Changed**
 - Footer rebuilt: closing CTA (strategy call + WhatsApp), international positioning, icon social links (Clutch included), "Work with us" terms already stated elsewhere on the site, and locations grouped as International (Saudi Arabia, Dubai, Qatar, UK, US, plus the two Arabic hubs) and Pakistan (11 cities). City links kept: they are the only site-wide internal links to those pages. Removed "Built with ❤️ in Pakistan" and the flag chips.
