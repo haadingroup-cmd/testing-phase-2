@@ -21,7 +21,7 @@ export const T: Record<Lang, Record<string, string>> = {
     hero_badge: "Pakistan · Saudi Arabia · UAE · UK · USA",
     hero_h1a: "Pakistan's Results-Driven",
     hero_h1b: "Digital Marketing Agency",
-    hero_sub: "HaadinGlobal is a digital marketing agency in Pakistan helping businesses grow with Meta Ads, Google Ads, SEO, Shopify and web development — with real, measurable ROI, locally and worldwide.",
+    hero_sub: "HaadinGlobal is a digital marketing agency in Pakistan for brands in Pakistan, Saudi Arabia, the UAE, the UK and the USA: SEO for Google and AI search, Meta, Google and TikTok Ads, websites and Shopify stores, reported on real leads and sales.",
     hero_cta1: "Book Free Consultation",
     hero_cta2: "WhatsApp Us",
     // Sections

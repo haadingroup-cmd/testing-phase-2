@@ -25,7 +25,7 @@ export const LANDINGS_AR: LandingAr[] = [
   {
     slug: "digital-marketing-agency-saudi-arabia",
     locale: "ar_SA",
-    metaTitle: "شركة تصميم مواقع ومتاجر إلكترونية وسيو في السعودية | HaadinGlobal",
+    metaTitle: "تصميم مواقع ومتاجر إلكترونية وسيو في السعودية | HaadinGlobal",
     metaDescription:
       "تصميم مواقع ومتاجر إلكترونية وتحسين محركات البحث (SEO) بالعربية والإنجليزية في السعودية، مع إعلانات Google وMeta وإدارة كاملة لحساباتك. مراجعة مجانية.",
     badge: "نخدم المملكة العربية السعودية",

@@ -30,7 +30,7 @@ export default function BlogPage() {
                 className="card-plain rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all"
               >
                 <div className="relative h-48 w-full">
-                  <Image src={post.image} alt={post.title} fill className="object-cover"/>
+                  <Image src={post.image} alt={post.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover"/>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"/>
                   <span className="absolute top-4 left-4 text-xs font-bold text-white bg-red-600 px-2.5 py-1 rounded-full">{post.category}</span>
                 </div>

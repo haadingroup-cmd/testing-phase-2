@@ -4,7 +4,26 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS } from "@/data/blog";
 import { TEAM } from "@/data/team";
-import { CTASection } from "@/components/home/SiteSections";
+import { SERVICES } from "@/data/services";
+import WhatsAppCTA from "@/components/common/WhatsAppCTA";
+
+// The service a reader of this post most likely needs: links each article to
+// its money page (internal linking) and gives the reader a next step.
+const SERVICE_RULES: [RegExp, string][] = [
+  [/shopify|ecommerce|e-commerce|store/, "shopify"],
+  [/tiktok/, "tiktok-ads"],
+  [/meta ads|facebook|instagram|roas/, "meta-ads"],
+  [/google ads|ppc|paid ads/, "google-ads"],
+  [/youtube/, "youtube-channel-management"],
+  [/ai automation|ai agents|chatbot/, "ai-automation"],
+  [/website|web development|wordpress|leads/, "web-development"],
+  [/seo|aeo|geo|ai search|google business/, "seo"],
+];
+function serviceForPost(post: { slug: string; tags: string[]; category: string; title: string }) {
+  const hay = [post.slug.replace(/-/g, " "), post.title, post.category, ...post.tags].join(" ").toLowerCase();
+  const hit = SERVICE_RULES.find(([re]) => re.test(hay));
+  return SERVICES.find((s) => s.id === (hit ? hit[1] : "seo"))!;
+}
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map(p => ({ slug: p.slug }));
@@ -108,7 +127,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <section className="py-12 bg-[#030306]">
         <div className="container max-w-3xl mx-auto">
           <div className="relative h-64 w-full rounded-2xl overflow-hidden mb-10">
-            <Image src={post.image} alt={post.title} fill className="object-cover"/>
+            <Image src={post.image} alt={post.title} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover"/>
           </div>
           <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed blog-body">
             {"content" in post && (post as { content?: string }).content ? (
@@ -128,6 +147,24 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               <span key={tag} className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400"># {tag}</span>
             ))}
           </div>
+
+          {/* Next step: the matching service (internal link to the money page) + direct contact */}
+          {(() => {
+            const svc = serviceForPost(post);
+            return (
+              <aside className="mt-12 card p-6 md:p-8" aria-label="Get help with this">
+                <p className="label mb-3">Need help with this?</p>
+                <h2 className="font-display font-black text-white text-2xl mb-3">Let our team do it for you</h2>
+                <p className="text-slate-400 text-sm leading-relaxed mb-5">
+                  Our <Link href={`/services/${svc.id}`} className="text-red-400 font-semibold hover:underline">{svc.title}</Link> service puts this guide into practice for businesses in Pakistan, Saudi Arabia, the UAE, the UK and the USA. Tell us about your business and we&apos;ll reply within 24 hours with a plan.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/consultation" className="btn-primary inline-flex justify-center">Book a free consultation</Link>
+                  <WhatsAppCTA source={`blog-${post.slug}`} className="btn-ghost inline-flex justify-center">Ask on WhatsApp</WhatsAppCTA>
+                </div>
+              </aside>
+            );
+          })()}
         </div>
       </section>
 
@@ -158,7 +195,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      <CTASection />
     </>
   );
 }

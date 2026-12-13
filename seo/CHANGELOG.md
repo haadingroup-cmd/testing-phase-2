@@ -1,5 +1,18 @@
 # SEO changelog
 
+## 2026-12-13 — Batch 8 (full audit: speed, duplicates, internal links, entity)
+**Evidence:** `seo/AUDIT-2026-12-13.md`. Lighthouse mobile (live) Performance 65–74, TBT 850–1,250 ms; real throttled LCP 1.2–1.8 s; 12 page types showed two closing CTAs; stats repeated 3–4 times on the homepage; team profiles and some services had 2 inbound links; /about, /services and /team were thin; Ahrefs DR 0.
+**Changed**
+- Speed: Meta Pixel and Clarity load on first interaction or 3.5 s after load; homepage lost the price calculator, duplicate CTA, stats section and an unused scroll hook; blog hero image is priority with sizes. Home Lighthouse 75 → 84, TBT 640 → 450 ms (local build).
+- Removed `CTASection` site-wide (the footer already carries the same closing CTA); homepage gets a Client Work section (case studies + projects) after services.
+- Internal links: specialists block on every service page (linked team profiles), matching-service CTA on every blog post, footer adds Content Writing and Graphic Design.
+- Content: /about rewritten (facts list, honest story, principles, AboutPage schema); /services hub gets an answer-first intro, goal → service guide and market links; /team gets "how the team runs your account".
+- Schema: Organization founder (Person @id), numberOfEmployees, knowsLanguage, factual description; Person @id + worksFor #org; Service provider #org.
+- Accessibility: light-theme contrast fixes; aria-label mismatches fixed.
+- Copy aligned with /terms: no "no contracts", 24-hour reply, no "real-time dashboards".
+**Verified:** typecheck, 48 SEO tests, build, Lighthouse before/after, crawl of all sitemap URLs, mobile screenshots.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-13 — Batch 7 (case studies, unique city pages, client FAQ)
 **Evidence:** GSC export to 2026-12-13: Qatar hub 260 impressions at position 69.6 with 0 clicks; Multan 147 at 16.8; Islamabad 92 at 49; "latest aeo trends 2025" 61 impressions at 48.7. Semrush (PK, QA): "seo services in lahore" 3,600/mo, "seo services in islamabad" 1,300, "digital marketing agency in karachi" 1,300, "seo company in qatar" 1,900 (KD 7), "social media agency qatar" 1,000 (KD 16).
 **Changed**

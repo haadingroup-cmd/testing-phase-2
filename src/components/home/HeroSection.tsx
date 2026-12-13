@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, CheckCircle, TrendingUp, Users, Zap, Star } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -191,13 +191,9 @@ function FloatCard({ children, className, delay = 0 }: { children: React.ReactNo
 /* ── HERO ── */
 export default function HeroSection() {
   const { t } = useLanguage();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref });
-  const yText  = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const opText = useTransform(scrollYProgress, [0, 1], [1, 1]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-[100svh] flex items-center pt-20 overflow-hidden">
       {/* BG */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#020205] via-[#090215] to-[#020205]" />
       <div className="absolute top-0 left-1/4 w-[600px] h-[500px] bg-red-600/10 rounded-full blur-[130px] pointer-events-none" />
@@ -213,7 +209,7 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* ── LEFT ── */}
-          <motion.div style={{ y: yText, }}>
+          <div>
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
@@ -223,21 +219,15 @@ export default function HeroSection() {
             </motion.div>
 
             {/* H1 — no opacity fade so it paints instantly (best LCP) */}
-            <motion.h1
-              initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.4 }}
-              className="font-display font-black text-white mb-5"
-            >
+            <h1 className="font-display font-black text-white mb-5">
               <span className="block">{t("hero_h1a")}</span>
               <span className="block gradient-text">{t("hero_h1b")}</span>
-            </motion.h1>
+            </h1>
 
             {/* Subtitle — renders immediately (LCP candidate) */}
-            <motion.p
-              initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.4 }}
-              className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl"
-            >
+            <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">
               {t("hero_sub")}
-            </motion.p>
+            </p>
 
             {/* Proof chips */}
             <motion.div
@@ -287,7 +277,7 @@ export default function HeroSection() {
                 <p className="text-slate-400 text-xs">Trusted by businesses across Pakistan &amp; the Gulf</p>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
 
           {/* ── RIGHT: Globe + Cards ── */}
           <motion.div

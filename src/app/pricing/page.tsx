@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PricingCards } from "@/components/pricing/PricingCards";
 import PricingCalculator from "@/components/pricing/PricingCalculator";
-import { CTASection } from "@/components/home/SiteSections";
 import LandingLeadForm from "@/components/landing/LandingLeadForm";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -53,7 +52,6 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <CTASection />
     </>
   );
 }

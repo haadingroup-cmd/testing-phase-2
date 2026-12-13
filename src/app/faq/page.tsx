@@ -4,10 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { pageMeta } from "@/lib/pageMeta";
 import { CLIENT_FAQ_GROUPS, ALL_CLIENT_FAQS } from "@/data/clientFaqs";
 import RegionalText from "@/components/common/RegionalText";
-import { CTASection } from "@/components/home/SiteSections";
 
 export const metadata: Metadata = pageMeta({
-  title: "Client FAQ: Results, Offers, Budgets & Pricing",
+  title: "Client FAQ: Results, Offers & Pricing",
   description:
     "When will I see results? How do you increase sales and build offers? How much ad budget do I need? Straight answers from HaadinGlobal before you hire us.",
   path: "/faq",
@@ -103,7 +102,6 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <CTASection />
     </>
   );
 }

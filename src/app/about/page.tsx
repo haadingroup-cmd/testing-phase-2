@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle, ArrowRight } from "lucide-react";
-import StatsSection from "@/components/home/StatsSection";
-import { CTASection } from "@/components/home/SiteSections";
+import { SITE } from "@/data/siteConfig";
 import { TEAM as ROSTER } from "@/data/team";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -16,12 +15,47 @@ export const metadata: Metadata = pageMeta({
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
-    { "@type": "ListItem", position: 2, name: "About", item: "https://www.haadinglobal.com/about" },
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.haadinglobal.com/about#page",
+      url: "https://www.haadinglobal.com/about",
+      name: "About HaadinGlobal",
+      mainEntity: { "@id": "https://www.haadinglobal.com/#org" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
+        { "@type": "ListItem", position: 2, name: "About", item: "https://www.haadinglobal.com/about" },
+      ],
+    },
   ],
 };
+
+// Plain facts in one place: what search engines and AI assistants quote
+// when someone asks "who is HaadinGlobal?". Keep in sync with /llms.txt.
+const FACTS: { k: string; v: React.ReactNode }[] = [
+  { k: "What we are", v: "A digital marketing and web development agency" },
+  { k: "Founded", v: "2025" },
+  { k: "Headquarters", v: SITE.address },
+  { k: "Founder", v: <Link href="/team/muhammad-haseeb" className="text-red-400 hover:underline">Muhammad Haseeb</Link> },
+  { k: "Team", v: <Link href="/team" className="text-red-400 hover:underline">10 people: ads, SEO, design, development and client management</Link> },
+  { k: "Markets", v: "Pakistan, Saudi Arabia, the UAE, Qatar, the UK and the USA" },
+  { k: "Services", v: <Link href="/services" className="text-red-400 hover:underline">SEO, AEO & GEO, Meta, Google & TikTok Ads, social media, websites, Shopify, branding, AI automation</Link> },
+  { k: "Languages", v: "English, Urdu and Arabic" },
+  { k: "Current clients include", v: <><Link href="/case-studies/marshan-store" className="text-red-400 hover:underline">Marshan Store</Link> and <Link href="/case-studies/celibery" className="text-red-400 hover:underline">Celibery</Link> (Saudi Arabia), <Link href="/portfolio" className="text-red-400 hover:underline">Royal International School System</Link> (Multan)</> },
+  { k: "Working hours", v: SITE.hours },
+];
+
+const PRINCIPLES = [
+  { t: "Tracking before spending", d: "Pixel, Conversions API, GA4 and lead events are checked before a single rupee, riyal or dollar goes into ads." },
+  { t: "Business numbers, not likes", d: "We agree the few numbers that matter (leads, cost per lead, orders, return on ad spend) and report against them every month." },
+  { t: "You own everything", d: "Ad accounts, pages, pixels, analytics and your website stay in your name. We work through partner access." },
+  { t: "Honest timelines", d: "Ads can bring enquiries in weeks; SEO takes months. We say so up front, and we never promise a #1 ranking." },
+  { t: "No shortcuts that get sites penalised", d: "No bought links, private blog networks, fake reviews or keyword stuffing." },
+  { t: "One team, one point of contact", d: "Ads, SEO, content, design and development under one roof, coordinated by your account manager." },
+];
 
 // The real, named team — same source of truth as /team, so this page never
 // drifts out of sync and shows people who don't actually exist.
@@ -41,8 +75,8 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-[#020205] via-[#0a0215] to-[#020205]"/>
         <div className="container relative z-10 text-center">
           <div className="label mb-5">Our Story</div>
-          <h1 className="font-display font-black text-white mb-6">Built for Businesses That <span className="gradient-text">Refuse to Settle</span></h1>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">HaadinGlobal was founded on a simple belief: every business deserves access to world-class digital marketing.</p>
+          <h1 className="font-display font-black text-white mb-6">About <span className="gradient-text">HaadinGlobal</span></h1>
+          <p className="text-slate-400 max-w-2xl mx-auto text-lg">HaadinGlobal is a digital marketing and web development agency founded in 2025 in Sahiwal, Pakistan. Our 10-person team runs SEO, paid ads, social media, websites and Shopify stores for businesses in Pakistan, Saudi Arabia, the UAE, Qatar, the UK and the USA.</p>
         </div>
       </section>
 
@@ -52,12 +86,12 @@ export default function AboutPage() {
             <div>
               <h2 className="font-display font-black text-white mb-5">From Sahiwal to the <span className="gradient-text">World Stage</span></h2>
               <div className="space-y-4 text-slate-400 leading-relaxed">
-                <p>Founded in 2025, HaadinGlobal started with a mission: bring international-quality digital marketing to businesses of all sizes across Pakistan and beyond.</p>
-                <p>What began as a small passionate team has grown into a full-service digital agency serving clients in Pakistan, UAE, the UK, the USA, and Saudi Arabia — managing meaningful ad spend and delivering successful projects for our clients.</p>
-                <p>Today, HaadinGlobal is recognized as one of the most trusted and results-driven digital agencies in the region, with a strong client retention rate and a focus on measurable, verifiable results.</p>
+                <p>Muhammad Haseeb founded HaadinGlobal in 2025 to give businesses in Pakistan and abroad one accountable team for their whole online presence, instead of a designer, a media buyer and a web developer who never talk to each other.</p>
+                <p>The first clients were local: schools, colleges and shops in Sahiwal and Multan that needed to be found on Google and to get enquiries from Facebook and WhatsApp. Websites and software followed, including a school management system for Royal International School System in Multan and lead-focused websites for businesses in Dubai and Sialkot.</p>
+                <p>In 2026 we started running the complete online presence of two Saudi online stores, Marshan Store and Celibery: social platforms built from zero, Arabic and English content, paid campaigns, SEO and the WhatsApp order chats. Today the team works from Sahiwal with clients across Pakistan, the Gulf, the UK and the USA, in English, Urdu and Arabic.</p>
               </div>
               <div className="mt-8 grid grid-cols-2 gap-4">
-                {[{v:"60+",l:"Projects"},{v:"90%",l:"Client Retention"},{v:"20+",l:"Happy Clients"},{v:"6",l:"Markets"}].map(s => (
+                {[{v:"60+",l:"Projects (agency-reported)"},{v:"90%",l:"Client retention (agency-reported)"},{v:"20+",l:"Clients served"},{v:"6",l:"Markets"}].map(s => (
                   <div key={s.l} className="card px-5 py-4">
                     <p className="text-2xl font-black gradient-text">{s.v}</p>
                     <p className="text-sm text-slate-500">{s.l}</p>
@@ -86,7 +120,46 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <StatsSection />
+      <section className="py-20">
+        <div className="container grid lg:grid-cols-2 gap-12">
+          <div>
+            <div className="label mb-4">At a Glance</div>
+            <h2 className="font-display font-black text-white mb-6">HaadinGlobal in <span className="gradient-text">10 Facts</span></h2>
+            <dl className="card divide-y divide-white/8">
+              {FACTS.map((f) => (
+                <div key={f.k} className="grid grid-cols-3 gap-4 px-5 py-3 text-sm">
+                  <dt className="text-slate-500 font-semibold">{f.k}</dt>
+                  <dd className="col-span-2 text-slate-300">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-slate-500 text-xs mt-4">
+              Profiles: <a href={SITE.social.clutch} target="_blank" rel="noopener noreferrer" className="hover:underline">Clutch</a> ·{" "}
+              <a href={SITE.social.goodfirms} target="_blank" rel="noopener noreferrer" className="hover:underline">GoodFirms</a> ·{" "}
+              <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a> ·{" "}
+              <a href={SITE.gbp.profileUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Google Business Profile</a>
+            </p>
+          </div>
+          <div>
+            <div className="label mb-4">How We Work</div>
+            <h2 className="font-display font-black text-white mb-6">Six Rules We <span className="gradient-text">Don&apos;t Break</span></h2>
+            <ul className="space-y-4">
+              {PRINCIPLES.map((p) => (
+                <li key={p.t} className="flex gap-3">
+                  <CheckCircle size={18} className="text-red-400 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-white font-semibold">{p.t}</p>
+                    <p className="text-slate-400 text-sm leading-relaxed">{p.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-slate-400">
+              Questions about results, offers or contracts? See the <Link href="/faq" className="text-red-400 font-semibold hover:underline">client FAQ</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="py-20 bg-[#030306]">
         <div className="container">
@@ -109,7 +182,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CTASection />
     </>
   );
 }

@@ -2,13 +2,13 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle, ArrowRight, Globe, TrendingUp, Target, Award } from "lucide-react";
+import { CheckCircle, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const WHY = [
   { text: "Data-driven strategies — never guesswork", route: "/services/seo" },
   { text: "Dedicated account manager per client", route: "/contact" },
-  { text: "Full transparency — real-time dashboards", route: "/services" },
+  { text: "Your ad accounts and data stay in your name", route: "/faq#working-together" },
   { text: "International expertise (UAE, UK, USA, PK, KSA)", route: "/portfolio" },
   { text: "All services under one roof", route: "/services" },
   { text: "AI-powered tools and automation", route: "/services/ai-automation" },
@@ -37,7 +37,7 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <p className="font-black text-white text-base group-hover:text-red-400 transition-colors">HaadinGlobal</p>
-                  <p className="text-xs text-slate-500">Premium Digital Agency</p>
+                  <p className="text-xs text-slate-500">Digital Marketing & Web Agency</p>
                 </div>
                 <span className="ml-auto text-xs font-semibold px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400">Est. 2025</span>
               </Link>
@@ -54,34 +54,26 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              {/* Mini stats (Every Stat box is now Clickable) */}
+              {/* Proof links (the stats themselves are shown once, in the hero) */}
               <div className="grid grid-cols-2 gap-3">
-                {[
-                  { icon:<TrendingUp size={15} className="text-red-400"/>,  v:"60+",  l:"Projects", route:"/portfolio" },
-                  { icon:<Target size={15} className="text-amber-400"/>,     v:"90%",   l:"Retention", route:"/about" },
-                  { icon:<Globe size={15} className="text-green-300"/>,      v:"6",     l:"Countries", route:"/portfolio" },
-                  { icon:<Award size={15} className="text-blue-400"/>,       v:"24h",   l:"Avg Reply", route:"/contact" },
-                ].map(m => (
-                  <Link 
-                    href={m.route} 
-                    key={m.l} 
-                    className="bg-white/5 border border-white/8 rounded-xl p-3 flex items-center gap-2.5 hover:bg-white/10 hover:border-red-500/30 transition-all duration-300"
-                  >
-                    {m.icon}
-                    <div>
-                      <p className="font-black text-white text-lg leading-none">{m.v}</p>
-                      <p className="text-[11px] text-slate-500">{m.l}</p>
-                    </div>
-                  </Link>
-                ))}
+                <Link href="/case-studies/marshan-store" className="bg-white/5 border border-white/8 rounded-xl p-3 hover:border-red-500/30 transition-colors">
+                  <p className="font-bold text-white text-sm">Marshan Store</p>
+                  <p className="text-[11px] text-slate-500">Saudi case study</p>
+                </Link>
+                <Link href="/case-studies/celibery" className="bg-white/5 border border-white/8 rounded-xl p-3 hover:border-red-500/30 transition-colors">
+                  <p className="font-bold text-white text-sm">Celibery</p>
+                  <p className="text-[11px] text-slate-500">Saudi case study</p>
+                </Link>
+                <Link href="/team" className="bg-white/5 border border-white/8 rounded-xl p-3 hover:border-red-500/30 transition-colors">
+                  <p className="font-bold text-white text-sm">10-person team</p>
+                  <p className="text-[11px] text-slate-500">Meet the specialists</p>
+                </Link>
+                <Link href="/about" className="bg-white/5 border border-white/8 rounded-xl p-3 hover:border-red-500/30 transition-colors">
+                  <p className="font-bold text-white text-sm">Est. 2025, Sahiwal</p>
+                  <p className="text-[11px] text-slate-500">Our story</p>
+                </Link>
               </div>
             </div>
-
-            {/* Floating badge (Clickable link to pricing or case studies) */}
-            <Link href="/portfolio" className="absolute -bottom-5 -right-4 card px-5 py-4 shadow-[0_0_30px_rgba(239,68,68,0.2)] hover:scale-105 transition-transform duration-300">
-              <p className="text-2xl font-black gradient-text">60+</p>
-              <p className="text-xs text-slate-500">Projects Delivered</p>
-            </Link>
           </motion.div>
 
           {/* ── Right: copy ── */}
@@ -92,12 +84,13 @@ export default function AboutSection() {
             <div className="label mb-5">About HaadinGlobal</div>
             <h2 className="font-display font-black text-white mb-5">{t("about_title")}</h2>
             <p className="text-slate-400 leading-relaxed mb-4">
-              HaadinGlobal is a premium international digital marketing agency founded on one principle:
-              <strong className="text-white"> every client deserves measurable, real-world results</strong>.
+              HaadinGlobal is a digital marketing and web development agency founded in 2025 in Sahiwal, Pakistan.
+              <strong className="text-white"> One 10-person team runs SEO, paid ads, social media, websites and Shopify stores</strong> for
+              businesses in Pakistan, Saudi Arabia, the UAE, Qatar, the UK and the USA.
             </p>
             <p className="text-slate-400 leading-relaxed mb-8">
-              We combine cutting-edge technology, creative excellence, and data intelligence to build digital systems
-              that generate leads, drive revenue, and scale businesses across Pakistan, UAE, the UK, and beyond.
+              We set up tracking before spending, report on leads and sales rather than likes, and keep your ad accounts,
+              website and data in your name. In Saudi Arabia we run the full online presence of two online stores, from content and ads to WhatsApp order chats.
             </p>
             
             {/* Features List (Now each point links directly to a relevant sub-page) */}

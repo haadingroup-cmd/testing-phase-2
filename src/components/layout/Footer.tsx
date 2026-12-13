@@ -65,7 +65,7 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 mb-6">
               <li>
-                <a href={`tel:${SITE.phoneClean}`} aria-label="Call HaadinGlobal" className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors text-sm">
+                <a href={`tel:${SITE.phoneClean}`} className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors text-sm">
                   <Phone size={14} className="text-red-400 shrink-0" />{SITE.phone}
                 </a>
               </li>
@@ -75,7 +75,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={GBP_MAPS_URL} target="_blank" rel="noopener noreferrer" aria-label="HaadinGlobal on Google Maps" className="flex items-start gap-2.5 text-slate-400 hover:text-white transition-colors text-sm">
+                <a href={GBP_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 text-slate-400 hover:text-white transition-colors text-sm">
                   <MapPin size={14} className="text-red-400 shrink-0 mt-0.5" />
                   <span>Headquarters: {SITE.address}</span>
                 </a>
