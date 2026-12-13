@@ -45,3 +45,13 @@
 - B21: DONE. Prices shown in the visitor's currency by location.
 - B22: founder LinkedIn is linkedin.com/in/haadinglobal. Open: domain email.
 - B20 update 2026-12-12: photos added for Kashif Latif, Salman Ahmad and Muhammad Umer Ayyan. Kobsha Ashraf uses a branded "KA" initials avatar (owner's choice). The image first sent was 236 px (Pinterest thumbnail size) and likely not her own photo, so it was not used.
+
+## Owner answers 2026-12-13
+- Retainer agreements with Celibery and Marshan Store received (same terms). Used only for the working process and scope. Prices, bank details, IDs, legal entity names and contacts are confidential and are not in the repo.
+- Both clients' social platforms were started from zero; HaadinGlobal also handles their WhatsApp chats and orders. Shown on the case studies.
+- Agreement §9 requires the client's prior **written** consent to reference them. The owner says permission was given; recommended: keep it in writing (an email or WhatsApp message from each client).
+
+## New open items (2026-12-13)
+- B23: did HaadinGlobal build marshanstore.com? If yes, the case study can say so.
+- B24: can any client result numbers be published (with written consent), e.g. follower growth or orders handled? Until then the case studies show no metrics.
+- B25: publish the agreement's satisfaction terms on the site, or keep them private? (B1 removed the earlier money-back guarantee; nothing published.)

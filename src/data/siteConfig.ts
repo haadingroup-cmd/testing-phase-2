@@ -16,6 +16,7 @@ export const SITE = {
     instagram: "https://www.instagram.com/haadinglobal/",
     youtube:   "https://www.youtube.com/@haadinglobal",
     clutch:    "https://clutch.co/profile/haadinglobal",
+    goodfirms: "https://www.goodfirms.co/company/haadinglobal",
   },
   // Same wording everywhere (footer, contact page, schema, GBP, Clutch) so the NAP matches.
   address: "Canal View Town, near Pakpattan Chowk Flyover, Sahiwal 57000, Punjab, Pakistan",
@@ -54,8 +55,9 @@ export const NAV_SERVICES = [
 export const FOOTER_COMPANY = [
   { label: "About Us",       href: "/about" },
   { label: "Our Team",       href: "/team" },
-  { label: "Case Studies",   href: "/portfolio" },
+  { label: "Portfolio",      href: "/portfolio" },
   { label: "Pricing",        href: "/pricing" },
+  { label: "Client FAQ",     href: "/faq" },
   { label: "Blog",           href: "/blog" },
   { label: "Careers",        href: "/careers" },
   { label: "Free SEO Audit", href: "/free-seo-audit" },

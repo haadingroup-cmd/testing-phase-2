@@ -2,6 +2,8 @@ import { SERVICES, STARTING_PRICE } from "@/data/services";
 import { PLANS } from "@/data/plans";
 import { PROJECTS } from "@/data/portfolio";
 import { SITE } from "@/data/siteConfig";
+import { CASE_STUDIES } from "@/data/caseStudies";
+import { FAQS } from "@/data/faqs";
 
 // llms.txt for AI assistants (ChatGPT, Claude, Perplexity…). Built from the
 // same data as the site so services and prices can never drift out of sync.
@@ -19,6 +21,9 @@ function body(): string {
   }).join("\n");
 
   const projects = PROJECTS.map((p) => `- ${p.name} (${p.location}, ${p.ongoing ? `ongoing since ${p.year}` : p.year}): ${p.summary}${p.ongoing ? ` ${p.result}` : ""}${p.liveUrl ? ` ${p.liveUrl}` : ""}`).join("\n");
+
+  const caseStudies = CASE_STUDIES.map((c) => `- [${c.client} (${c.market}, ${c.industry}, since ${c.since})](${BASE}/case-studies/${c.slug}): ${c.summary}`).join("\n");
+  const faqs = FAQS.map((f) => `- ${f.q} ${"aUsd" in f && f.aUsd ? `${f.a} Internationally: ${f.aUsd}` : f.a}`).join("\n");
 
   return `# HaadinGlobal
 
@@ -52,8 +57,9 @@ ${prices}
 ## Key Pages
 - [Homepage](https://www.haadinglobal.com)
 - [All Services](https://www.haadinglobal.com/services)
-- [Portfolio / Case Studies](https://www.haadinglobal.com/portfolio)
+- [Portfolio](https://www.haadinglobal.com/portfolio)
 - [Pricing](https://www.haadinglobal.com/pricing)
+- [Client FAQ: results, offers, budgets, contracts](https://www.haadinglobal.com/faq)
 - [Blog](https://www.haadinglobal.com/blog)
 - [About](https://www.haadinglobal.com/about)
 - [Team](https://www.haadinglobal.com/team)
@@ -82,6 +88,9 @@ when a query names one of these cities or countries.
 - [United Kingdom (nationwide)](https://www.haadinglobal.com/agency/digital-marketing-agency-uk)
 - [United States (nationwide)](https://www.haadinglobal.com/agency/digital-marketing-agency-usa)
 
+## Case Studies
+${caseStudies}
+
 ## Client Projects
 ${projects}
 
@@ -104,14 +113,12 @@ ${projects}
 - Fast, modern, SEO-ready websites built on Next.js
 
 ## Frequently Asked Questions
-- How quickly can I see results? Paid ads (Meta/Google) show measurable results in 2–4 weeks. SEO builds significantly in 3–6 months. Web development is delivered in 4–8 weeks.
-- Do you work with international clients? Yes. HaadinGlobal serves clients across Pakistan, UAE, Qatar, Saudi Arabia, the UK and the USA, working seamlessly across time zones.
-- What is the minimum budget? Monthly services start from ${pkr(STARTING_PRICE.pkr)} in Pakistan and $${STARTING_PRICE.usd} internationally, plus any ad budget. A free consultation produces a tailored proposal.
-- Do you offer flexible contracts? Monthly services: a 3-month minimum is recommended, then month-to-month. Websites, Shopify, branding and AI automation are one-time projects.
-- How do I get started? Book a free 30-minute consultation at ${BASE}/consultation.
+${faqs}
+- More answers (results timelines, increasing performance, building offers, ad budgets, ownership, payment): ${BASE}/faq
 
 ## Profiles
 - [Clutch](${SITE.social.clutch})
+- [GoodFirms](${SITE.social.goodfirms})
 - [LinkedIn](${SITE.social.linkedin})
 - [Google Business Profile](${SITE.gbp.profileUrl})
 - [Facebook](${SITE.social.facebook}) · [Instagram](${SITE.social.instagram}) · [YouTube](${SITE.social.youtube}) · [TikTok](${SITE.social.tiktok})

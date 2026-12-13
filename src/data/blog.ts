@@ -565,20 +565,32 @@ export const BLOG_POSTS = [
   },
   {
     slug: "seo-trends-2025",
-    title: "10 SEO Trends That Will Dominate 2026: AI Search, AEO & GEO",
+    title: "Latest SEO & AEO Trends for 2026: AI Search, AEO and GEO",
     excerpt: "AI Overviews, zero-click search and answer engines are rewriting the rules. Here are the 10 shifts every business must prepare for in 2026 to stay visible.",
     category: "SEO",
     author: "Muhammad Haseeb",
     date: "Jul 31, 2026",
-    updated: "Oct 10, 2026",
-    readTime: "7 min",
+    updated: "Dec 13, 2026",
+    readTime: "8 min",
     image: "/images/blog-seo-trends-2025.png",
     tags: ["SEO","AEO","GEO","AI"],
     content: `
 <p>Search changed more between 2024 and 2026 than in the entire decade before it. AI Overviews, chatbots and answer engines now sit between your business and your customers. If you still think of SEO as simply "rank #1 on Google," you're optimising for a world that is disappearing. Here are the 10 trends defining SEO in 2026 — and what to do about each.</p>
 
+<h2>Latest AEO trends from 2025 to 2026, at a glance</h2>
+<p><strong>Short answer:</strong> answer engine optimisation (AEO) moved from "win the featured snippet" to "be the source AI answers quote and recommend". The trends that matter most:</p>
+<ul>
+<li><strong>AI answers on more searches:</strong> Google's AI Overviews and AI Mode now answer many questions directly, so fewer, better-qualified clicks reach websites.</li>
+<li><strong>Fewer sources per answer:</strong> an AI answer cites a handful of pages, so being one of them matters more than ranking tenth.</li>
+<li><strong>Answer-first writing:</strong> pages that open with a clear, quotable answer and then explain are easier for engines to lift.</li>
+<li><strong>Entity clarity:</strong> consistent business name, address, profiles and structured data (Organization, FAQPage, Service, Article) help engines know exactly who you are.</li>
+<li><strong>Brand mentions beyond your site:</strong> reviews, directory profiles, forums and press mentions shape which brands assistants such as ChatGPT, Gemini and Perplexity recommend.</li>
+<li><strong>Measuring AI visibility:</strong> Search Console's Performance report includes traffic from Google's AI features, and businesses now also track how often assistants mention them for their key questions.</li>
+</ul>
+<p>The ten trends below explain each shift and what to do about it.</p>
+
 <h2>1. AI Overviews and zero-click search</h2>
-<p>For many simple questions, people now get an answer on the results page — from an AI Overview, a featured snippet or a knowledge panel — without clicking. Clicks still matter, but the goal also includes being a trustworthy source that these summaries link to. Track both: Search Console shows impressions, clicks and a Generative AI performance report for Google's AI features.</p>
+<p>For many simple questions, people now get an answer on the results page — from an AI Overview, a featured snippet or a knowledge panel — without clicking. Clicks still matter, but the goal also includes being a trustworthy source that these summaries link to. Track both: Search Console's Performance report includes impressions and clicks from Google's AI features, such as AI Overviews and AI Mode.</p>
 
 <h2>2. AEO — Answer Engine Optimization</h2>
 <p>AEO means structuring content so engines like Google AI Overviews, ChatGPT and Perplexity can lift a clear, direct answer from it. Lead with the answer, then explain. Use question-based headings and short, quotable summaries near the top of each page.</p>

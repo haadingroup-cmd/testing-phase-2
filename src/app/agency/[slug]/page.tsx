@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle, ArrowRight, Shield, Clock, Globe } from "lucide-react";
+import { CheckCircle, ArrowRight, Shield, Clock, Globe, MapPin, Briefcase } from "lucide-react";
 import { LANDINGS, getLanding } from "@/data/landings";
 import { getLandingAr } from "@/data/landings-ar";
 import { SITE } from "@/data/siteConfig";
+import { CASE_STUDIES } from "@/data/caseStudies";
 import LandingLeadForm from "@/components/landing/LandingLeadForm";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 
@@ -65,6 +66,10 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
   const place = l.city.replace(/^the /, "");
   const headlineCut = l.headline.includes(l.city) ? l.headline.lastIndexOf(l.city) : -1;
   const nearby = LANDINGS.filter((o) => o.slug !== l.slug && o.countryCode === l.countryCode).slice(0, 6);
+  const countryName = SCHEMA_COUNTRY[l.country] ?? l.country;
+  const isCity = l.city !== l.country && !l.city.startsWith("the ");
+  // Gulf visitors care most about Gulf proof: link the Saudi case studies.
+  const showCaseStudies = ["SA", "AE", "QA"].includes(l.countryCode);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,7 +82,9 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         description: l.metaDescription,
         url: `https://www.haadinglobal.com/agency/${l.slug}`,
         provider: { "@id": "https://www.haadinglobal.com/#org" },
-        areaServed: { "@type": "Country", name: SCHEMA_COUNTRY[l.country] ?? l.country },
+        areaServed: isCity
+          ? { "@type": "City", name: l.city, containedInPlace: { "@type": "Country", name: countryName } }
+          : { "@type": "Country", name: countryName },
       },
       {
         "@type": "FAQPage",
@@ -131,8 +138,8 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-5 text-slate-400 text-sm">
-                <span className="flex items-center gap-1.5"><Shield size={14} className="text-red-400" /> No lock-in contracts</span>
-                <span className="flex items-center gap-1.5"><Clock size={14} className="text-red-400" /> 24hr response</span>
+                <span className="flex items-center gap-1.5"><Shield size={14} className="text-red-400" /> Month-to-month plans</span>
+                <span className="flex items-center gap-1.5"><Clock size={14} className="text-red-400" /> Reply within 24 hours</span>
               </div>
             </div>
 
@@ -164,6 +171,54 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
+
+      {/* Local market — unique per city: what works here, industries, areas */}
+      {l.local && (
+        <section className="section-pad">
+          <div className="container">
+            <div className="grid lg:grid-cols-5 gap-10">
+              <div className="lg:col-span-3">
+                <div className="label mb-4">Local Market</div>
+                <h2 className="font-display font-black text-white text-3xl mb-6">{l.local.heading}</h2>
+                <div className="space-y-4">
+                  {l.local.paragraphs.map((para) => (
+                    <p key={para.slice(0, 40)} className="text-slate-300 leading-relaxed">{para}</p>
+                  ))}
+                </div>
+                {l.areas && l.areas.length > 0 && (
+                  <div className="mt-8">
+                    <h3 className="flex items-center gap-2 text-white font-bold mb-3">
+                      <MapPin size={16} className="text-red-400" /> Areas we cover in {place}
+                    </h3>
+                    <ul className="flex flex-wrap gap-2">
+                      {l.areas.map((a) => (
+                        <li key={a} className="text-sm text-slate-300 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">{a}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+              {l.industries && l.industries.length > 0 && (
+                <div className="lg:col-span-2">
+                  <div className="card p-6">
+                    <h3 className="flex items-center gap-2 text-white font-bold mb-4">
+                      <Briefcase size={16} className="text-red-400" /> Industries we market in {place}
+                    </h3>
+                    <ul className="space-y-4">
+                      {l.industries.map((ind) => (
+                        <li key={ind.name}>
+                          <p className="text-white font-semibold text-sm">{ind.name}</p>
+                          <p className="text-slate-400 text-sm leading-relaxed">{ind.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Services */}
       <section className="section-pad">
@@ -276,6 +331,37 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                 {sv.name}
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Proof — real client work */}
+      <section className="py-12 border-t border-white/8">
+        <div className="container max-w-4xl mx-auto text-center">
+          <p className="text-slate-500 text-xs uppercase tracking-widest font-semibold mb-5">See Our Work</p>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {showCaseStudies &&
+              CASE_STUDIES.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/case-studies/${c.slug}`}
+                  className="text-sm text-slate-300 hover:text-white px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-red-500/30 transition-colors"
+                >
+                  {c.client} case study
+                </Link>
+              ))}
+            <Link
+              href="/portfolio"
+              className="text-sm text-slate-300 hover:text-white px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-red-500/30 transition-colors"
+            >
+              Full portfolio
+            </Link>
+            <Link
+              href="/faq"
+              className="text-sm text-slate-300 hover:text-white px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-red-500/30 transition-colors"
+            >
+              Client FAQ: results, offers & pricing
+            </Link>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { LANDINGS } from '@/data/landings'
 import { BLOG_POSTS } from '@/data/blog'
 import { TEAM } from '@/data/team'
 import { LANDINGS_AR } from '@/data/landings-ar'
+import { CASE_STUDIES } from '@/data/caseStudies'
 
 const base = 'https://www.haadinglobal.com'
 
@@ -12,10 +13,34 @@ const EDITED: Record<string, string> = {
   '/services/seo': '2026-10-11',
   '/services/web-development': '2026-10-11',
   '/services/shopify': '2026-10-11',
+  '/services/meta-ads': '2026-12-11',
+  '/services/google-ads': '2026-12-11',
+  '/services/social-media': '2026-12-11',
+  '/services/youtube-channel-management': '2026-12-11',
+  '/services/branding': '2026-12-11',
+  '/services/ai-automation': '2026-12-11',
+  '/services/content-writing': '2026-12-11',
+  '/services/tiktok-ads': '2026-12-11',
+  '/services/graphic-design': '2026-12-11',
+  '/team': '2026-12-12',
+  '/portfolio': '2026-12-13',
+  '/faq': '2026-12-13',
   '/agency/digital-marketing-agency-dubai': '2026-10-11',
   '/agency/digital-marketing-agency-saudi-arabia': '2026-10-11',
   '/agency/digital-marketing-agency-uk': '2026-10-11',
   '/agency/digital-marketing-agency-usa': '2026-10-11',
+  '/agency/digital-marketing-agency-sahiwal': '2026-12-13',
+  '/agency/digital-marketing-agency-lahore': '2026-12-13',
+  '/agency/digital-marketing-agency-karachi': '2026-12-13',
+  '/agency/digital-marketing-agency-islamabad': '2026-12-13',
+  '/agency/digital-marketing-agency-rawalpindi': '2026-12-13',
+  '/agency/digital-marketing-agency-faisalabad': '2026-12-13',
+  '/agency/digital-marketing-agency-multan': '2026-12-13',
+  '/agency/digital-marketing-agency-sargodha': '2026-12-13',
+  '/agency/digital-marketing-agency-okara': '2026-12-13',
+  '/agency/digital-marketing-agency-jhang': '2026-12-13',
+  '/agency/digital-marketing-agency-pakpattan': '2026-12-13',
+  '/agency/digital-marketing-agency-qatar': '2026-12-13',
 }
 const edited = (path: string) => (EDITED[path] ? { lastModified: new Date(`${EDITED[path]}T00:00:00Z`) } : {})
 
@@ -38,6 +63,7 @@ const pages = [
   { url: '/portfolio', pri: 0.8, chg: 'weekly' as const },
   { url: '/team', pri: 0.7, chg: 'monthly' as const },
   { url: '/pricing', pri: 0.8, chg: 'monthly' as const },
+  { url: '/faq', pri: 0.7, chg: 'monthly' as const },
   { url: '/about', pri: 0.7, chg: 'monthly' as const },
   { url: '/blog', pri: 0.8, chg: 'weekly' as const },
   { url: '/contact', pri: 0.8, chg: 'monthly' as const },
@@ -89,6 +115,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }))
 
+  const caseStudyPages = CASE_STUDIES.map((c) => ({
+    url: `${base}/case-studies/${c.slug}`,
+    lastModified: new Date('2026-12-13T00:00:00Z'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
   const staticPages = pages.map(p => ({
     url: `${base}${p.url}`,
     ...edited(p.url),
@@ -96,5 +129,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p.pri,
   }))
 
-  return [...staticPages, ...cityPages, ...arabicPages, ...blogPages, ...teamPages]
+  return [...staticPages, ...caseStudyPages, ...cityPages, ...arabicPages, ...blogPages, ...teamPages]
 }

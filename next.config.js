@@ -59,7 +59,6 @@ const nextConfig = {
       { source: "/audit/:path*", destination: "/free-seo-audit", permanent: true },
       { source: "/results", destination: "/portfolio", permanent: true },
       { source: "/results/:path*", destination: "/portfolio", permanent: true },
-      { source: "/faq", destination: "/#faq", permanent: true },
       { source: "/refund-policy", destination: "/terms", permanent: true },
       { source: "/security", destination: "/privacy-policy", permanent: true },
       // City pages Google declined to index (no unique local proof); their country hubs cover the same intent.
