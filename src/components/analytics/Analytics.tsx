@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 
 // IDs come from Vercel env vars (NEXT_PUBLIC_*), set under
 // Settings -> Environment Variables. If a var isn't set yet, that
@@ -12,6 +13,10 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 // Not sensitive (it's visible in the public script tag anyway), so it's
 // safe to keep as a plain constant rather than an env var.
 const CLARITY_ID = "yg8kuvv42v";
+
+// OpenAI Ads pixel (conversion tracking for ChatGPT ads). Public like the
+// Clarity ID: it is visible in the script tag on every page.
+const OPENAI_PIXEL_ID = "TjjJ9CmnYRLgtXDwQyHhiY";
 
 /**
  * Meta Pixel and Clarity (~190 KB of JS, ~550 ms of main-thread time on a
@@ -78,6 +83,37 @@ function DeferredTrackers() {
   return null;
 }
 
+/**
+ * OpenAI Ads pixel: the setup code from the OpenAI Ads dashboard, run once
+ * after hydration, then a "page_viewed" event on every route change (the App
+ * Router does not reload the page, so the SDK cannot see client-side
+ * navigation on its own). Lead events are sent from src/lib/trackLead.ts.
+ * It is not deferred like Meta and Clarity: the ad click ID is read from the
+ * landing URL, which is gone once the visitor moves to another page.
+ */
+function OpenAIPixel() {
+  const pathname = usePathname();
+  useEffect(() => {
+    /* eslint-disable */
+    // Setup code from the OpenAI Ads dashboard ("Set up your data source").
+    (function (w: any, d: Document, s: string, u: string) {
+      if (w.oaiq) return;
+      const q: any = function () { q.q.push(arguments); };
+      q.q = []; w.oaiq = q;
+      const j = d.createElement(s) as HTMLScriptElement; j.async = true; j.src = u;
+      const f = d.getElementsByTagName(s)[0];
+      if (f && f.parentNode) f.parentNode.insertBefore(j, f); else d.head.appendChild(j);
+      w.oaiq("init", { pixelId: OPENAI_PIXEL_ID, debug: true });
+    })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    /* eslint-enable */
+  }, []);
+  useEffect(() => {
+    const w = window as unknown as { oaiq?: (...a: unknown[]) => void };
+    w.oaiq?.("measure", "page_viewed", { type: "contents" });
+  }, [pathname]);
+  return null;
+}
+
 export default function Analytics() {
   return (
     <>
@@ -92,6 +128,7 @@ export default function Analytics() {
           </Script>
         </>
       ) : null}
+      <OpenAIPixel />
       <DeferredTrackers />
     </>
   );
