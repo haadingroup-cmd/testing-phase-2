@@ -87,7 +87,8 @@ function DeferredTrackers() {
  * OpenAI Ads pixel: the setup code from the OpenAI Ads dashboard, run once
  * after hydration, then a "page_viewed" event on every route change (the App
  * Router does not reload the page, so the SDK cannot see client-side
- * navigation on its own). Lead events are sent from src/lib/trackLead.ts.
+ * navigation on its own), and "registration-content-view" when a lead form
+ * comes into view. Lead events are sent from src/lib/trackLead.ts.
  * It is not deferred like Meta and Clarity: the ad click ID is read from the
  * landing URL, which is gone once the visitor moves to another page.
  */
@@ -110,6 +111,31 @@ function OpenAIPixel() {
   useEffect(() => {
     const w = window as unknown as { oaiq?: (...a: unknown[]) => void };
     w.oaiq?.("measure", "page_viewed", { type: "contents" });
+  }, [pathname]);
+  // Conversion "registration-content-view": a lead form (any element with
+  // data-lead-form) comes into view. Sent at most once per page view.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    let fired = false;
+    const watched = new WeakSet<Element>();
+    const io = new IntersectionObserver((entries) => {
+      if (fired || !entries.some((e) => e.isIntersecting)) return;
+      fired = true;
+      stop();
+      const w = window as unknown as { oaiq?: (...a: unknown[]) => void };
+      w.oaiq?.("measure", "custom", { type: "custom" }, { custom_event_name: "registration-content-view" });
+    }, { threshold: 0.25 });
+    const scan = () => {
+      document.querySelectorAll("[data-lead-form]").forEach((el) => {
+        if (!watched.has(el)) { watched.add(el); io.observe(el); }
+      });
+    };
+    // Forms can mount later (step changes, client navigation), so keep looking.
+    const mo = new MutationObserver(scan);
+    function stop() { io.disconnect(); mo.disconnect(); }
+    scan();
+    mo.observe(document.body, { childList: true, subtree: true });
+    return stop;
   }, [pathname]);
   return null;
 }

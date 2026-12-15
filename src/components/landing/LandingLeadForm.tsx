@@ -64,7 +64,7 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit} className="space-y-3" data-lead-form="landing">
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off"
         className="hidden" aria-hidden="true" />
 
