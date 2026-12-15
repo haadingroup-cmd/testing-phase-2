@@ -111,7 +111,7 @@ export default function ConsultationPage() {
                       <h2 className="text-white font-black text-xl">Book Your Free Session</h2>
                       <span className="text-xs text-green-300 px-2 py-1 rounded-full bg-green-500/10 border border-green-500/20 font-bold">FREE</span>
                     </div>
-                    <form onSubmit={submit} className="space-y-4">
+                    <form onSubmit={submit} className="space-y-4" data-lead-form="consultation">
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label htmlFor="consult-name">Your Name *</label>

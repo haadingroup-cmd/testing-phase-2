@@ -110,7 +110,7 @@ export default function LeadMagnet() {
                 </a>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-3">
+              <form onSubmit={onSubmit} className="space-y-3" data-lead-form="lead-magnet">
                 <h3 className="text-white font-bold text-lg mb-1">Get it free — instant download</h3>
                 <p className="text-slate-500 text-sm mb-3">Enter your details and the PDF is yours right away.</p>
 

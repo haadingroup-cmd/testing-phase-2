@@ -61,7 +61,7 @@ export default function ContactForm() {
   return (
     <div className="card p-6 md:p-8">
       <h3 className="text-xl font-black text-white mb-6">Get Free Consultation</h3>
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4" data-lead-form="contact">
         <input type="hidden" name="_subject" value="New Lead — HaadinGlobal Website"/>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
