@@ -12,9 +12,16 @@
  * To use this GA4 event as a "Key Event": in GA4 go to
  * Admin → Events → find "generate_lead" → toggle "Mark as key event".
  */
+type TrackWindow = {
+  gtag?: (...args: unknown[]) => void;
+  oaiq?: (...args: unknown[]) => void;
+};
+
 export function trackLead(source: string, country?: string) {
   if (typeof window === "undefined") return;
-  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  const w = window as unknown as TrackWindow;
+  // OpenAI Ads pixel: a submitted form is its standard "lead_created" event.
+  w.oaiq?.("measure", "lead_created", { type: "customer_action" });
   if (typeof w.gtag !== "function") return;
   // lead_country lets GA4 report leads per market (register it as a custom dimension).
   w.gtag("event", "generate_lead", { lead_source: source, ...(country ? { lead_country: country } : {}) });
@@ -27,7 +34,9 @@ export function trackLead(source: string, country?: string) {
  */
 export function trackContactClick(source: string) {
   if (typeof window === "undefined") return;
-  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  const w = window as unknown as TrackWindow;
+  // OpenAI Ads pixel: a custom event, kept apart from "lead_created".
+  w.oaiq?.("measure", "custom", { type: "custom" }, { custom_event_name: "contact_click" });
   if (typeof w.gtag !== "function") return;
   w.gtag("event", "contact_click", { contact_method: source.startsWith("whatsapp") ? "whatsapp" : source.startsWith("call") ? "phone" : source.startsWith("email") ? "email" : "other", contact_source: source });
 }

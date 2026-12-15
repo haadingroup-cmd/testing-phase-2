@@ -18,11 +18,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://analytics.ahrefs.com https://www.clarity.ms https://scripts.clarity.ms",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://analytics.ahrefs.com https://www.clarity.ms https://scripts.clarity.ms https://bzrcdn.openai.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.supabase.co https://formspree.io https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://analytics.ahrefs.com https://www.clarity.ms https://*.clarity.ms",
+      "connect-src 'self' https://*.supabase.co https://formspree.io https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://analytics.ahrefs.com https://www.clarity.ms https://*.clarity.ms https://bzr.openai.com https://bzrcdn.openai.com",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self' https://formspree.io",
