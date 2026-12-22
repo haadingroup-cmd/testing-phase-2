@@ -81,6 +81,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(({ p }) => p);
+  // Optional per-post FAQs: shown under the article and marked up as FAQPage.
+  const faqs: { q: string; a: string }[] =
+    "faqs" in post && Array.isArray((post as { faqs?: unknown }).faqs) ? (post as { faqs: { q: string; a: string }[] }).faqs : [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -109,6 +112,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           { "@type": "ListItem", position: 3, name: post.title, item: `https://www.haadinglobal.com/blog/${post.slug}` },
         ],
       },
+      ...(faqs.length
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }]
+        : []),
     ],
   };
   return (
@@ -142,6 +151,19 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               </>
             )}
           </div>
+          {faqs.length > 0 && (
+            <section className="mt-12" aria-labelledby="post-faq-heading">
+              <h2 id="post-faq-heading" className="font-display font-black text-white text-2xl mb-5">Frequently Asked Questions</h2>
+              <div className="space-y-4">
+                {faqs.map((f) => (
+                  <div key={f.q} className="card-plain p-5">
+                    <h3 className="text-white font-bold mb-2">{f.q}</h3>
+                    <p className="text-slate-300 text-sm leading-relaxed">{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="mt-12 flex flex-wrap gap-2">
             {post.tags.map(tag => (
               <span key={tag} className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400"># {tag}</span>

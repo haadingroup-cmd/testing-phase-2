@@ -969,47 +969,103 @@ export const BLOG_POSTS = [
   {
     slug: "how-long-does-seo-take-to-show-results",
     title: "How Long Does SEO Take to Show Results? (An Honest Timeline)",
-    excerpt: "SEO doesn't work overnight — here's a realistic, month-by-month timeline of what to actually expect, and why anyone promising results in days is lying to you.",
+    seoTitle: "How Long Does SEO Take? A Realistic Timeline",
+    excerpt: "Most sites see real SEO movement in 3 to 6 months. A month-by-month timeline, typical times for local, national, e-commerce and AI search, and how to check SEO is working before the leads arrive.",
     category: "SEO",
     author: "HaadinGlobal Team",
     date: "Sep 11, 2026",
-    readTime: "6 min",
+    updated: "Dec 22, 2026",
+    readTime: "9 min",
     image: "/images/seo-guide.png",
-    tags: ["SEO", "Timeline", "Expectations"],
+    tags: ["SEO", "Timeline", "Expectations", "Local SEO", "AI Search"],
     content: `
-<p>"How long until my website ranks on Google?" is one of the most common questions we get — and one of the most commonly misanswered by agencies chasing a quick sale. Here's the honest, realistic timeline.</p>
+<p><strong>Short answer:</strong> most websites see the first real SEO movement in <strong>3 to 6 months</strong>, and results keep compounding from month 6 to 12. A Google Business Profile in a smaller city can start bringing calls within <strong>1 to 3 months</strong>. A brand-new domain chasing competitive national keywords can take <strong>6 to 12 months or more</strong>. Anyone promising page-one rankings in days is describing paid ads, not SEO.</p>
 
-<h2>The short answer</h2>
-<p>Most websites start seeing meaningful movement in <strong>3-6 months</strong>, with significant results typically compounding between <strong>6-12 months</strong>. Anyone promising first-page rankings in days or weeks is either describing paid ads (not SEO) or setting you up for disappointment — or worse, using tactics that risk a future penalty.</p>
+<p>"How long until my website ranks on Google?" is one of the most common questions we get, and one of the most often misanswered by agencies chasing a quick sale. Below is the honest timeline, what changes it, and how to check that SEO is working long before the leads arrive.</p>
 
-<h2>Month 1: Foundation and technical fixes</h2>
-<p>The first month is mostly invisible work — fixing technical issues (site speed, mobile-friendliness, crawlability), setting up proper tracking, and doing keyword research. You typically won't see ranking movement yet, but this groundwork is what everything else depends on.</p>
+<h2>SEO timeline at a glance</h2>
+<table>
+<thead><tr><th>Stage</th><th>When</th><th>What you should see</th></tr></thead>
+<tbody>
+<tr><td>Indexing and technical fixes</td><td>Weeks 1–4</td><td>Pages indexed in Google Search Console, errors fixed, first impressions</td></tr>
+<tr><td>Early movement</td><td>Months 2–3</td><td>Impressions rising, long-tail keywords on pages 2 to 5</td></tr>
+<tr><td>Traction</td><td>Months 3–6</td><td>Page-one rankings for low-competition keywords, first organic leads</td></tr>
+<tr><td>Compounding growth</td><td>Months 6–12</td><td>Competitive keywords move up, traffic grows without more spend</td></tr>
+</tbody>
+</table>
 
-<h2>Month 2-3: Content and on-page optimization</h2>
-<p>This is when new or optimized content starts going live, and Google begins re-crawling and re-indexing your pages. You may start seeing early movement for low-competition, longer-tail keywords during this window — a good early signal that the strategy is working, even if your main target keywords haven't moved yet.</p>
+<h2>How long SEO takes in your situation</h2>
+<p>These are typical ranges from our work with businesses in Pakistan, the Gulf, the UK and the USA. Your competition and starting point move them up or down.</p>
+<table>
+<thead><tr><th>Situation</th><th>Typical time to first results</th></tr></thead>
+<tbody>
+<tr><td>Google Maps (Business Profile) in a smaller city such as Sahiwal, Okara or Sargodha</td><td>1–3 months, with a complete profile and steady reviews</td></tr>
+<tr><td>Local website SEO in a big city such as Lahore, Karachi, Dubai or Riyadh</td><td>4–8 months</td></tr>
+<tr><td>A brand-new domain targeting national keywords</td><td>6–12 months or more</td></tr>
+<tr><td>E-commerce product and category pages</td><td>3–6 months for long-tail products, longer for broad categories</td></tr>
+<tr><td>Being mentioned in AI answers (ChatGPT, Google AI Overviews)</td><td>Usually follows your Google and Bing rankings and mentions on other sites, often 2–6 months after your pages rank</td></tr>
+</tbody>
+</table>
 
-<h2>Month 3-6: Real traction begins</h2>
-<p>This is typically when clients start noticing organic traffic actually increasing in their analytics. Rankings for moderately competitive keywords start improving, and backlinks built earlier begin to pass authority. This is also when local SEO (Google Business Profile, citations) tends to show its clearest results.</p>
-
-<h2>Month 6-12: Compounding growth</h2>
-<p>SEO's biggest advantage over paid ads shows up here — the traffic keeps growing without a proportional increase in spend. Content published months earlier continues ranking and gaining traffic, and domain authority built through consistent work makes new content rank faster than it would have at month one.</p>
-
-<h2>Why timelines vary so much</h2>
+<h2>A real example: our own website</h2>
+<p>HaadinGlobal is a young agency (we started in 2025), so our own domain goes through the same timeline as a new client's site, and we track it the same way. In Google Search Console, from late September to mid-December 2026:</p>
 <ul>
-<li><strong>Competition level</strong> — a niche local service ranks faster than a saturated national keyword.</li>
-<li><strong>Domain age and history</strong> — a brand-new domain takes longer to earn trust than an established one, even with identical content quality.</li>
-<li><strong>Content and backlink volume</strong> — more consistent output generally compounds faster, up to a point of diminishing returns.</li>
-<li><strong>Technical starting point</strong> — a site with serious technical issues needs those fixed before content work can show its full effect.</li>
+<li>the <strong>average position</strong> of our pages improved from about 50 to about 22;</li>
+<li><strong>weekly impressions</strong> grew from roughly 120 to roughly 300;</li>
+<li><strong>indexed pages</strong> rose from 43 to 58.</li>
+</ul>
+<p>Clicks came later than impressions, and the first ones were people searching our brand name and local searches in Sahiwal. That is the normal order: <strong>indexing → impressions → rankings → clicks → leads</strong>. Some of our newer pages also sat in "Discovered – currently not indexed" for weeks: Google had found them but not crawled them yet. On a young site that is common, and internal links from pages that already rank plus a "Request indexing" in Search Console fix most of it.</p>
+
+<h2>Month by month: what actually happens</h2>
+<h3>Month 1: foundation and technical fixes</h3>
+<p>Mostly invisible work: fixing technical issues (speed, mobile, crawlability), making sure every important page is indexed, setting up tracking for calls, forms and WhatsApp clicks, and keyword research. Rankings rarely move yet, but everything later depends on it.</p>
+<h3>Months 2–3: content and on-page optimisation</h3>
+<p>New and improved pages go live and Google re-crawls them. Expect early movement for longer, low-competition keywords, a good sign the strategy works even if your main keywords haven't moved.</p>
+<h3>Months 3–6: real traction</h3>
+<p>Organic traffic starts rising in your analytics. Moderately competitive keywords improve, links and mentions earned earlier begin to count, and local SEO (Google Business Profile, citations, reviews) shows its clearest results.</p>
+<h3>Months 6–12: compounding growth</h3>
+<p>This is where SEO beats paid ads: traffic keeps growing without a matching rise in spend. Older pages keep ranking, and the trust your site has built makes new pages rank faster than they did in month one.</p>
+
+<h2>What speeds SEO up</h2>
+<ul>
+<li><strong>Low competition:</strong> a niche service in one city ranks far faster than a national keyword.</li>
+<li><strong>A clean technical base:</strong> fast, mobile-friendly pages that Google can crawl and index.</li>
+<li><strong>Internal links:</strong> linking new pages from pages that already rank gets them crawled sooner.</li>
+<li><strong>A complete Google Business Profile with reviews</strong> for local searches.</li>
+<li><strong>Mentions on other sites:</strong> directory profiles, client credits and press that name your business.</li>
+<li><strong>Consistent publishing</strong> instead of bursts followed by silence.</li>
 </ul>
 
+<h2>What slows it down</h2>
+<ul>
+<li><strong>A brand-new domain</strong> with no history or links.</li>
+<li><strong>Thin or copied pages</strong>, such as city pages that only swap the city name. Google often crawls these and decides not to index them.</li>
+<li><strong>Technical problems:</strong> slow pages, blocked resources, wrong canonical tags or noindex tags left on by mistake.</li>
+<li><strong>Targeting only the hardest keywords</strong> instead of starting with winnable ones.</li>
+</ul>
+
+<h2>How to check SEO is working before the leads arrive</h2>
+<ol>
+<li><strong>Indexed pages:</strong> in Search Console's Pages report, your important pages should be indexed.</li>
+<li><strong>Impressions:</strong> the first number to rise. If impressions grow, Google is showing your pages more often.</li>
+<li><strong>Average position</strong> for your target keywords, week by week.</li>
+<li><strong>Clicks and click-through rate</strong>, which follow once pages reach the first two pages of results.</li>
+<li><strong>Leads:</strong> form submissions, calls and WhatsApp clicks tracked in Google Analytics, the number that matters in the end.</li>
+</ol>
+
 <h2>Red flags to watch for</h2>
-<p>Be cautious of any agency promising "guaranteed #1 ranking" or "results in 2 weeks." Real SEO doesn't work that fast, and tactics that promise instant results (keyword stuffing, spammy link schemes, cloaking) risk a Google penalty that can take far longer to recover from than the time it would have taken to rank properly.</p>
+<p>Be cautious of any agency promising a "guaranteed #1 ranking" or "results in 2 weeks." Real SEO doesn't work that fast, and tactics that promise instant results (keyword stuffing, paid link schemes, cloaking) risk a Google penalty that takes far longer to recover from than ranking properly would have.</p>
 
-<h2>What you can do to see faster movement</h2>
-<p>While the overall timeline is fairly fixed, you can accelerate visible progress by fixing technical issues immediately, publishing consistently rather than in bursts, and combining SEO with a parallel paid ads campaign — so you're generating leads while SEO compounds in the background.</p>
-
-<p>Want a realistic, honest timeline for your specific website and industry? <a href="/consultation">Book a free consultation</a> and we'll assess your starting point before making any promises.</p>
+<h2>Need leads while SEO builds up?</h2>
+<p>Run <a href="/services/google-ads">Google Ads</a> or <a href="/services/meta-ads">Meta Ads</a> alongside SEO, so you get enquiries this month while organic traffic compounds in the background. See how our <a href="/services/seo">SEO service</a> works, get a <a href="/free-seo-audit">free SEO audit</a> of your site, or <a href="/consultation">book a free consultation</a> for an honest timeline for your website and market.</p>
 `,
+    faqs: [
+      { q: "Can SEO work in one month?", a: "In one month you can fix technical issues, get your important pages indexed and complete your Google Business Profile, and the profile can start appearing in Google Maps. Real ranking gains on your website usually take three months or more. If you need leads this month, run Google or Meta Ads alongside SEO." },
+      { q: "How long does local SEO take?", a: "In a smaller city, a complete Google Business Profile with steady reviews usually starts bringing calls within 1 to 3 months. In competitive cities such as Lahore, Karachi, Dubai or Riyadh, expect 3 to 6 months for Maps and 4 to 8 months for website rankings." },
+      { q: "Why is my page not showing on Google at all?", a: "Open the Pages report in Google Search Console. \"Discovered – currently not indexed\" means Google found the URL but has not crawled it yet: add internal links from pages that already rank and request indexing. \"Crawled – currently not indexed\" means Google read the page and chose not to index it, often because it is thin or too similar to another page: improve the content, then request indexing again." },
+      { q: "How long before ChatGPT or Google AI mentions my business?", a: "AI answers draw on pages that are already indexed and on mentions of your business on other sites, such as directory profiles, reviews and client credits. It usually follows your Google and Bing rankings, often 2 to 6 months after your pages rank. Being indexed in Bing helps, because ChatGPT search uses Bing results among its sources." },
+      { q: "When should I worry that SEO isn't working?", a: "If after six months your important pages are still not indexed and impressions in Search Console have not grown, something is wrong: technical problems, the wrong keywords or thin content. Ask your agency to show you the Search Console data, not just a ranking report." },
+    ],
   },
   {
     slug: "best-digital-marketing-agencies-pakistan-2026",

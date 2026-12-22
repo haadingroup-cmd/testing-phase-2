@@ -8,6 +8,7 @@ import { SITE } from "@/data/siteConfig";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import LandingLeadForm from "@/components/landing/LandingLeadForm";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
+import OfficeMap from "@/components/common/OfficeMap";
 
 export function generateStaticParams() {
   return LANDINGS.map((l) => ({ slug: l.slug }));
@@ -57,6 +58,31 @@ const SCHEMA_COUNTRY: Record<string, string> = {
   "the USA": "United States",
   "the United States": "United States",
 };
+
+/**
+ * The service page that a city page's service card is about, so each card
+ * links to it with its own descriptive name (a body link from an indexed
+ * city page helps Google find and rank the service page). First match wins;
+ * a card that matches nothing (white-label, lead-generation) stays plain.
+ */
+const SERVICE_CARD_RULES: [RegExp, string][] = [
+  [/youtube/i, "youtube-channel-management"],
+  [/meta|facebook|instagram/i, "meta-ads"],
+  [/tiktok/i, "tiktok-ads"],
+  [/google ads/i, "google-ads"],
+  [/shopify/i, "shopify"],
+  [/white-label/i, ""],
+  [/seo|aeo|geo|google maps/i, "seo"],
+  [/social media|linkedin/i, "social-media"],
+  [/whatsapp|automation/i, "ai-automation"],
+  [/website|web development|software|b2b/i, "web-development"],
+  [/e-?commerce|online store/i, "shopify"],
+  [/brand|design|creative/i, "branding"],
+];
+function serviceCardHref(name: string): string | null {
+  for (const [re, slug] of SERVICE_CARD_RULES) if (re.test(name)) return slug ? `/services/${slug}` : null;
+  return null;
+}
 
 export default function LandingPage({ params }: { params: { slug: string } }) {
   const l = getLanding(params.slug);
@@ -220,6 +246,9 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
+      {/* Office map on the home-city page (the Business Profile's city) */}
+      {l.slug === "digital-marketing-agency-sahiwal" && <OfficeMap heading="Our Office in Sahiwal" />}
+
       {/* Services */}
       <section className="section-pad">
         <div className="container">
@@ -228,12 +257,24 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
             <h2 className="font-display font-black text-white text-3xl">Everything to Grow Your Business</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {l.services.map((s) => (
-              <div key={s.name} className="card p-6">
-                <h3 className="font-bold text-white mb-2">{s.name}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
+            {l.services.map((s) => {
+              const href = serviceCardHref(s.name);
+              return (
+                <div key={s.name} className="card p-6">
+                  <h3 className="font-bold text-white mb-2">
+                    {href ? (
+                      <Link href={href} className="hover:text-red-400 transition-colors">{s.name}</Link>
+                    ) : s.name}
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{s.desc}</p>
+                  {href && (
+                    <Link href={href} className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-red-400 hover:text-red-300">
+                      Learn more <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

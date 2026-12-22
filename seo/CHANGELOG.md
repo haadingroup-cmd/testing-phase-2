@@ -1,5 +1,36 @@
 # SEO changelog
 
+## 2026-12-22 — Batch 9 (Search Console + Business Profile fixes)
+**Evidence:** `seo/GSC-GBP-2026-12-22.md`.
+- Search Console, 3 months to 2026-12-20:
+  - weekly average position about 50 → about 22, impressions about 120 → about 300;
+  - 15 URLs "Discovered – currently not indexed", including 11 service pages never crawled;
+  - 9 URLs "Crawled – currently not indexed", including the Lahore, Faisalabad and Pakpattan pages last crawled in August.
+- Business Profile: pin at plus code M439+5P4, about 1.4 km from the schema geo.
+
+**Changed**
+- City pages: every service card links to its service page (94 cards on 16 city pages; white-label and lead-generation cards stay plain).
+- NAP: address order and wording match the Business Profile.
+  - `SITE.geo` holds the profile pin and plus code.
+  - Schema geo uses it.
+  - Sahiwal FAQ gives the full address and hours.
+- New `OfficeMap` component (address, plus code, hours, directions, profile and review links, lazy Google Maps embed) on /contact and the Sahiwal page. CSP gains `frame-src` for google.com and maps.google.com.
+- Blog "how-long-does-seo-take-to-show-results":
+  - rewritten (about 1,000 words) with an answer-first summary;
+  - two timeline tables;
+  - the site's own Search Console trend as a first-hand example;
+  - five FAQs.
+- Blog template: optional per-post `faqs` rendered under the article with FAQPage schema; table and ordered-list styles.
+- Default meta description and careers intro rewritten.
+- Sitemap lastmod 2026-12-22 for all city pages, /contact and /careers.
+
+**Verified:**
+- typecheck, 48 SEO tests, build;
+- local: service links present, FAQPage and geo in the HTML, map iframe loads with no CSP errors, no horizontal overflow at 390 px;
+- Lighthouse mobile: /contact 86, Sahiwal 92, TBT 90 ms.
+
+**Rollback:** revert the merge commit.
+
 ## 2026-12-13 — Batch 8 (full audit: speed, duplicates, internal links, entity)
 **Evidence:** `seo/AUDIT-2026-12-13.md`. Lighthouse mobile (live) Performance 65–74, TBT 850–1,250 ms; real throttled LCP 1.2–1.8 s; 12 page types showed two closing CTAs; stats repeated 3–4 times on the homepage; team profiles and some services had 2 inbound links; /about, /services and /team were thin; Ahrefs DR 0.
 **Changed**
