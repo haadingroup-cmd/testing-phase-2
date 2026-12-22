@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import { SITE, GBP_MAPS_URL, GBP_REVIEW_URL } from "@/data/siteConfig";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
+import OfficeMap from "@/components/common/OfficeMap";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata: Metadata = pageMeta({
@@ -57,6 +58,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <OfficeMap />
     </>
   );
 }

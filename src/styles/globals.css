@@ -359,6 +359,13 @@ html:not([data-theme="light"]) p { color: #dbe4f1; }
 .blog-body p { margin: 0.7rem 0; }
 .blog-body ul { list-style: disc; padding-left: 1.3rem; margin: 0.7rem 0; }
 .blog-body li { margin: 0.35rem 0; }
+.blog-body ol { list-style: decimal; padding-left: 1.3rem; margin: 0.7rem 0; }
+.blog-body table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.92rem; line-height: 1.45; }
+.blog-body th, .blog-body td { padding: 0.6rem 0.7rem; text-align: left; vertical-align: top; border: 1px solid rgba(148,163,184,0.28); }
+.blog-body th { font-weight: 700; }
+html:not([data-theme="light"]) .blog-body th { color: #ffffff; background: rgba(255,255,255,0.05); }
+[data-theme="light"] .blog-body th { color: #0b1020; background: #f1f5f9; }
+[data-theme="light"] .blog-body th, [data-theme="light"] .blog-body td { border-color: #dbe2ea; }
 .blog-body a { color: #ef4444; text-decoration: underline; }
 html:not([data-theme="light"]) .blog-body { color: #dbe4f1; }
 html:not([data-theme="light"]) .blog-body h2,

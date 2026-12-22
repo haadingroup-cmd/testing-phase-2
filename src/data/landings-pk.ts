@@ -50,7 +50,7 @@ export const PK_LANDINGS: Landing[] = [
       { name: "Branding & Design", desc: "Logo, signboard-ready artwork and ad creatives that make a local business look established." },
     ],
     faqs: [
-      { q: "Where is HaadinGlobal's office in Sahiwal?", a: "Our office is in Canal View Town, near Pakpattan Chowk Flyover and New Bulbul Hotel, Sahiwal 57000. You can visit us or talk on WhatsApp at +92 305 4782677." },
+      { q: "Where is HaadinGlobal's office in Sahiwal?", a: "Our office is at Pakpattan Chowk Flyover, near New Bulbul Hotel, Canal View Town, Sahiwal 57000 (Google plus code M439+5P4). We are open Monday to Saturday, 9 AM to 5 PM. You can visit us or talk on WhatsApp at +92 305 4782677." },
       { q: "Which is the best digital marketing agency in Sahiwal?", a: "Choose an agency that shows real client work, tells you prices upfront, gives you ownership of your ad accounts and website, and reports results monthly. HaadinGlobal is based in Sahiwal and does all four; you can see our projects on the portfolio page before you decide." },
       priceFaq("Sahiwal"),
       { q: "Can you help a small shop or academy in Sahiwal?", a: "Yes. Most local businesses start with a Google Business Profile, a simple website and a small Meta Ads budget. We size the plan to your budget and grow it as the results come in." },

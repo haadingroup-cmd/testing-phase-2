@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | HaadinGlobal",
   },
   description:
-    "HaadinGlobal is a results-driven digital marketing agency in Pakistan. We grow businesses with Meta Ads, Google Ads, SEO, Shopify and web development.",
+    "HaadinGlobal is a digital marketing agency in Sahiwal, Pakistan: SEO for Google and AI search, Meta, Google and TikTok Ads, websites and Shopify stores for brands in Pakistan, the Gulf, the UK and the USA.",
   keywords: [
     "digital marketing agency Pakistan","digital marketing agency Sahiwal",
     "Meta Ads agency Pakistan","Google Ads Pakistan","SEO services Pakistan",
@@ -79,7 +79,7 @@ const jsonLd = {
       foundingLocation: { "@type": "Place", name: "Sahiwal, Pakistan" },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Canal View Town, near Pakpattan Chowk Flyover",
+        streetAddress: "Pakpattan Chowk Flyover, near New Bulbul Hotel, Canal View Town",
         addressLocality: "Sahiwal",
         addressRegion: "Punjab",
         postalCode: "57000",
@@ -125,7 +125,7 @@ const jsonLd = {
       parentOrganization: { "@id": "https://www.haadinglobal.com/#org" },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Canal View Town, near Pakpattan Chowk Flyover",
+        streetAddress: "Pakpattan Chowk Flyover, near New Bulbul Hotel, Canal View Town",
         addressLocality: "Sahiwal",
         addressRegion: "Punjab",
         postalCode: "57000",
@@ -139,7 +139,7 @@ const jsonLd = {
         { "@type": "Country", name: "United Kingdom" },
         { "@type": "Country", name: "United States" },
       ],
-      geo: { "@type": "GeoCoordinates", latitude: 30.6641, longitude: 73.1114 },
+      geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
       hasMap: GBP_MAPS_URL,
       openingHoursSpecification: [
         {

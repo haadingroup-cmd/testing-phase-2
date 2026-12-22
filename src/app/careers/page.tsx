@@ -26,7 +26,7 @@ export default function CareersPage() {
         <div className="container relative z-10 text-center">
           <div className="label mb-5">Join Our Team</div>
           <h1 className="font-display font-black text-white mb-5">Build the Future of <span className="gradient-text">Digital Marketing</span></h1>
-          <p className="text-slate-400 max-w-xl mx-auto">Join results-driven digital marketing agency. Work on international clients, learn cutting-edge skills, and grow fast.</p>
+          <p className="text-slate-400 max-w-xl mx-auto">Join a digital marketing agency that runs campaigns for brands in Pakistan, Saudi Arabia, the UAE and beyond. Learn real skills on live client accounts and grow fast.</p>
         </div>
       </section>
 

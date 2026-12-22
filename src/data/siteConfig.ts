@@ -18,10 +18,14 @@ export const SITE = {
     clutch:    "https://clutch.co/profile/haadinglobal",
     goodfirms: "https://www.goodfirms.co/company/haadinglobal",
   },
-  // Same wording everywhere (footer, contact page, schema, GBP, Clutch) so the NAP matches.
-  address: "Canal View Town, near Pakpattan Chowk Flyover, Sahiwal 57000, Punjab, Pakistan",
-  addressDirections: "Near New Bulbul Hotel, Pakpattan Chowk Flyover",
+  // Same wording and order as the Google Business Profile, so the NAP matches
+  // everywhere (footer, contact page, schema, Clutch, GoodFirms).
+  address: "Pakpattan Chowk Flyover, near New Bulbul Hotel, Canal View Town, Sahiwal 57000, Punjab, Pakistan",
+  // Google plus code of the Business Profile pin (M439+5P4 = 30.65289, 73.11933).
+  addressDirections: "Plus code M439+5P4, Sahiwal",
   hours: "Mon–Sat, 9:00 AM – 5:00 PM (PKT)",
+  // Business Profile pin (plus code M439+5P4), used by the schema and the office map.
+  geo: { lat: 30.65289, lng: 73.11933, plusCode: "M439+5P4" },
   markets: ["Pakistan 🇵🇰","UAE 🇦🇪","Qatar 🇶🇦","Saudi Arabia 🇸🇦","United Kingdom 🇬🇧","United States 🇺🇸"],
   // Google Business Profile. Paste the profile's Share link (maps.app.goo.gl/…
   // or g.page/…) into profileUrl and the "Ask for reviews" link
