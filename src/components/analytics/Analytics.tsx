@@ -18,15 +18,38 @@ const CLARITY_ID = "yg8kuvv42v";
 // Clarity ID: it is visible in the script tag on every page.
 const OPENAI_PIXEL_ID = "TjjJ9CmnYRLgtXDwQyHhiY";
 
+// Campaign parameters in the landing URL. GA4 reads them from the page URL
+// when gtag.js runs, so a visit that carries them loads gtag.js at once.
+const CAMPAIGN_PARAMS = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid)=/i;
+
 /**
- * Meta Pixel and Clarity (~190 KB of JS, ~550 ms of main-thread time on a
- * mid-range phone in Lighthouse) start on the visitor's first interaction
- * (scroll, tap, key) or 3.5 s after the page has loaded, whichever comes
- * first. Until then the page stays responsive for the first tap. Neither is
- * used for lead events (those go to GA4), so nothing is lost but the
- * PageView of a visitor who leaves within the first seconds.
+ * gtag.js (~196 KB, ~400 ms of main-thread time on a mid-range phone in
+ * Lighthouse). The dataLayer and the gtag() queue are set up right after
+ * hydration (see Analytics below), so page views and lead events are queued
+ * and sent once this script arrives. Organic and direct visits keep their
+ * source (GA4 reads it from document.referrer, which client-side navigation
+ * does not change); ad visits load it at once (CAMPAIGN_PARAMS).
+ */
+function loadGtag() {
+  const w = window as unknown as Record<string, unknown>;
+  if (!GA_ID || w.__hgGtagLoaded) return;
+  w.__hgGtagLoaded = true;
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(t);
+}
+
+/**
+ * gtag.js, Meta Pixel and Clarity (~390 KB of JS, ~950 ms of main-thread time
+ * on a mid-range phone in Lighthouse) start on the visitor's first
+ * interaction (scroll, tap, key) or 3.5 s after the page has loaded,
+ * whichever comes first. Until then the page stays responsive for the first
+ * tap. GA4 events are queued meanwhile; nothing is lost but the PageView of
+ * a visitor who leaves within the first seconds without touching the page.
  */
 function loadDeferredTrackers() {
+  loadGtag();
   const w = window as unknown as Record<string, unknown>;
   if (w.__hgTrackersLoaded) return;
   w.__hgTrackersLoaded = true;
@@ -63,6 +86,7 @@ function loadDeferredTrackers() {
 
 function DeferredTrackers() {
   useEffect(() => {
+    if (CAMPAIGN_PARAMS.test(window.location.search)) loadGtag();
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const run = () => {
@@ -144,15 +168,13 @@ export default function Analytics() {
   return (
     <>
       {GA_ID ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}');`}
-          </Script>
-        </>
+        // Queue only: gtag.js itself is loaded by loadGtag().
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}');`}
+        </Script>
       ) : null}
       <OpenAIPixel />
       <DeferredTrackers />

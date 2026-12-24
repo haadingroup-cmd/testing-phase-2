@@ -83,10 +83,46 @@ async function loadTeam(): Promise<DisplayMember[]> {
   }
 }
 
+// The public profiles, as Person entities (each profile page carries the
+// full Person with the same @id).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.haadinglobal.com/team#page",
+      url: "https://www.haadinglobal.com/team",
+      name: "The HaadinGlobal team",
+      about: { "@id": "https://www.haadinglobal.com/#org" },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: STATIC_TEAM.filter((m) => m.is_public).map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Person",
+            "@id": `https://www.haadinglobal.com/team/${m.slug}#person`,
+            name: m.full_name,
+            url: `https://www.haadinglobal.com/team/${m.slug}`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
+        { "@type": "ListItem", position: 2, name: "Team", item: "https://www.haadinglobal.com/team" },
+      ],
+    },
+  ],
+};
+
 export default async function TeamPage() {
   const members = await loadTeam();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="pt-36 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#020205] via-[#0a0215] to-[#020205]" />
         <div className="container relative z-10 text-center max-w-2xl mx-auto">

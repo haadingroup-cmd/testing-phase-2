@@ -274,7 +274,7 @@ select option { background: var(--bg-card); color: var(--text); }
 [data-theme="light"] .bg-red-600.text-white,
 [data-theme="light"] .bg-red-600 .text-white { color: #ffffff !important; }
 [data-theme="light"] .text-green-400 { color: #16a34a !important; }
-[data-theme="light"] .text-green-300 { color: #15803d !important; }
+[data-theme="light"] .text-green-300 { color: #166534 !important; } /* #15803d was 4.3:1 on green-tinted badges */
 [data-theme="light"] .text-amber-400 { color: #d97706 !important; }
 
 /* ── Translucent white/black surfaces → dark-on-light ── */
@@ -367,6 +367,7 @@ html:not([data-theme="light"]) .blog-body th { color: #ffffff; background: rgba(
 [data-theme="light"] .blog-body th { color: #0b1020; background: #f1f5f9; }
 [data-theme="light"] .blog-body th, [data-theme="light"] .blog-body td { border-color: #dbe2ea; }
 .blog-body a { color: #ef4444; text-decoration: underline; }
+[data-theme="light"] .blog-body a { color: #b91c1c; } /* #ef4444 was 3.5:1 on the light background */
 html:not([data-theme="light"]) .blog-body { color: #dbe4f1; }
 html:not([data-theme="light"]) .blog-body h2,
 html:not([data-theme="light"]) .blog-body h3,

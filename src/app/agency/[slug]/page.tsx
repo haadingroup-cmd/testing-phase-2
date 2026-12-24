@@ -269,7 +269,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                   <p className="text-slate-400 text-sm leading-relaxed">{s.desc}</p>
                   {href && (
                     <Link href={href} className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-red-400 hover:text-red-300">
-                      Learn more <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      Learn more<span className="sr-only"> about {s.name}</span> <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
