@@ -12,15 +12,37 @@ export const metadata: Metadata = pageMeta({
   path: "/contact",
 });
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://www.haadinglobal.com/contact#page",
+      url: "https://www.haadinglobal.com/contact",
+      name: "Contact HaadinGlobal",
+      about: { "@id": "https://www.haadinglobal.com/#localbusiness" },
+      mainEntity: { "@id": "https://www.haadinglobal.com/#org" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
+        { "@type": "ListItem", position: 2, name: "Contact", item: "https://www.haadinglobal.com/contact" },
+      ],
+    },
+  ],
+};
+
 export default function ContactPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="pt-36 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#020205] via-[#0a0215] to-[#020205]"/>
         <div className="container relative z-10 text-center">
           <div className="label mb-5">Contact Us</div>
           <h1 className="font-display font-black text-white mb-5">Let's Start a <span className="gradient-text">Conversation</span></h1>
-          <p className="text-slate-400 max-w-xl mx-auto">We respond within 2–4 hours during business hours. For urgent matters, WhatsApp is fastest.</p>
+          <p className="text-slate-400 max-w-xl mx-auto">We usually reply within 2–4 hours in business hours (Mon–Sat, 9 AM–5 PM PKT) and always within 24 hours. WhatsApp is fastest.</p>
         </div>
       </section>
       <section className="py-16 bg-[#030306]">

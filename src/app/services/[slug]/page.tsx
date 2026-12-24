@@ -222,7 +222,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             {/* Right: pricing card — visible immediately, no scroll needed */}
             <div className="lg:col-span-2">
               <div className="card p-6 md:p-7 lg:sticky lg:top-24">
-                <h3 className="font-bold text-white text-lg mb-2">Pricing Starts From</h3>
+                <p className="font-bold text-white text-lg mb-2">Pricing Starts From</p>
                 <ServicePriceTag pricePkr={svc.pricePkr} priceUsd={svc.priceUsd} billing={svc.billing} size="lg" terms={priceTerms(svc)} />
                 <p className="text-slate-400 text-sm mb-5">Custom plans available</p>
                 <ul className="space-y-2 mb-6">

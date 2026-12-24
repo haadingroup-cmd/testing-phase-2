@@ -45,7 +45,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectSlug: "marshan-store",
     seoTitle: "Saudi E-commerce Case Study: Marshan Store",
     metaDescription:
-      "How HaadinGlobal runs Marshan Store's online presence in Saudi Arabia: social media from zero, Arabic and English content, ads, SEO and WhatsApp order chats.",
+      "How HaadinGlobal runs Marshan Store's online presence in Saudi Arabia: social media from zero, Arabic and English content, ads, SEO and WhatsApp orders.",
     h1: "Marshan Store: Running a Saudi Appliance Store's Online Presence from Zero",
     summary:
       "Marshan Store sells original home, kitchen and personal-care appliances online across Saudi Arabia. HaadinGlobal started its social media accounts from zero in 2026 and now runs the brand's whole online presence: Arabic and English content, paid campaigns, SEO, and replies to comments, DMs and WhatsApp order chats.",

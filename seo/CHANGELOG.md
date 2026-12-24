@@ -1,5 +1,33 @@
 # SEO changelog
 
+## 2026-12-24 — Batch 10 (re-audit: speed, contrast, schema, freshness)
+**Evidence:** `seo/AUDIT-2026-12-24.md`.
+- Live crawl of 79 URLs: all 200, no duplicates; 3 descriptions over 160 characters; /contact, /blog and /team without page schema.
+- Live Lighthouse mobile:
+  - home performance 60, TBT 1,790 ms (gtag.js about 400 ms);
+  - light-mode links 3.5:1 contrast;
+  - "Learn more" link text on city pages.
+- Ahrefs DR 0; Semrush PK finds 1 keyword; no client site links back.
+
+**Changed**
+- gtag.js deferred to the first interaction or 3.5 s after load; it loads at once on campaign visits.
+  - The GA4 queue is set up at hydration, so events are kept.
+  - The OpenAI pixel is unchanged.
+- Light-mode body links #b91c1c and green badge #166534.
+- City-page "Learn more" and homepage "Read more" links carry the target in screen-reader text.
+- Service hero "Pricing Starts From" is no longer an h3.
+- Homepage and /blog list posts by last update, with "Updated" dates.
+- Schema: ContactPage, Blog and CollectionPage (team), each with BreadcrumbList.
+- Meta descriptions for the SEO timeline and Pakistan cost guides; Marshan Store description trimmed.
+- Contact hero response time aligned with the 24-hour promise.
+
+**Verified:**
+- typecheck, 48 SEO tests, build.
+- Local Playwright: no gtag.js before interaction, gtag.js after scroll and at once with utm parameters, dataLayer queued; new schema present.
+- Lighthouse mobile (local): home 81 (TBT 350 ms), service 89, city 90, blog 88; accessibility and SEO 100 on all four.
+
+**Rollback:** revert the merge commit.
+
 ## 2026-12-22 — Batch 9 (Search Console + Business Profile fixes)
 **Evidence:** `seo/GSC-GBP-2026-12-22.md`.
 - Search Console, 3 months to 2026-12-20:
