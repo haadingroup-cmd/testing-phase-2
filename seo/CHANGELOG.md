@@ -1,5 +1,20 @@
 # SEO changelog
 
+## 2026-12-25 — Batch 11 (trust label, rank tracking, outreach kit)
+**Changed**
+- Homepage hero stats ("4x ROAS", "60+ projects", "20+ clients") are labelled "agency-reported", as on /about.
+- New `seo/OUTREACH-KIT-2026-12-25.md`:
+  - Business Profile description (739 characters), categories, services with prices and 2027 special hours;
+  - footer-credit and review requests for clients;
+  - directory profile facts and where to add them.
+- Off-site setup (not in the repo):
+  - Semrush project "HaadinGlobal" with a Position Tracking campaign (Google, Pakistan, weekly email);
+  - 10 keywords tracked (the plan's limit): brand, Sahiwal, Multan, Lahore, Islamabad, Pakistan, Meta Ads, the SEO timeline guide and Qatar.
+
+**Verified:** typecheck, 48 SEO tests, build.
+
+**Rollback:** revert the merge commit; delete the Semrush project in Semrush.
+
 ## 2026-12-24 — Batch 10 (re-audit: speed, contrast, schema, freshness)
 **Evidence:** `seo/AUDIT-2026-12-24.md`.
 - Live crawl of 79 URLs: all 200, no duplicates; 3 descriptions over 160 characters; /contact, /blog and /team without page schema.

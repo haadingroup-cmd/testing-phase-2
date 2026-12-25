@@ -304,6 +304,7 @@ export default function HeroSection() {
                 <p className="text-2xl font-black text-white">6</p>
                 <p className="text-[11px] text-slate-400">Markets Served</p>
               </div>
+              <p className="col-span-2 text-[10px] text-slate-500 text-center">Agency-reported figures</p>
             </div>
 
             {/* Card: Live orders */}
@@ -323,7 +324,7 @@ export default function HeroSection() {
             <FloatCard className="-bottom-4 -left-2 md:-left-6 w-40" delay={1.0}>
               <p className="text-[11px] text-slate-400 mb-1">Avg ROAS</p>
               <p className="text-3xl font-black gradient-text">4x</p>
-              <p className="text-[10px] text-slate-500">Meta Ads</p>
+              <p className="text-[10px] text-slate-500">Meta Ads · agency-reported</p>
             </FloatCard>
 
             {/* Card: Rating */}
