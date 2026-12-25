@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     category: "Full Brand Management",
     icon: "🔋",
     gradient: "from-slate-600 to-zinc-900",
-    summary: "Shopify store for a tech-accessories brand: power banks, headphones, chargers, cables and car essentials, in Arabic and English.",
+    summary: "Custom-built online store for a tech-accessories brand: power banks, headphones, chargers, cables and car essentials, in Arabic and English.",
     result: "We run the brand's whole online presence: store, SEO, ads, social media, and replies to comments and WhatsApp messages.",
     liveUrl: "https://celibery.international/",
     year: 2026,

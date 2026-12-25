@@ -1,5 +1,10 @@
 # SEO changelog
 
+## 2026-12-25 — Celibery facts corrected
+- The Celibery case study and portfolio card said the store runs on Shopify and has a 30-day return policy.
+- The live store is custom-built and its policy page says 7-day returns, so both now match the client's site.
+- Added the two-year warranty, which the store states.
+
 ## 2026-12-25 — Batch 12 (2026 search and AI policy alignment)
 Full notes: `seo/POLICY-ALIGNMENT-2026-12-25.md`.
 

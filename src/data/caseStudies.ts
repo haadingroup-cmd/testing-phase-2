@@ -102,7 +102,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     website: "https://celibery.international/",
     services: ["Social media management", "Content & video editing", "Performance marketing", "SEO, AEO & GEO", "WhatsApp & order chats", "Website support"],
     about:
-      "Celibery International is a tech-accessories brand selling power banks, headphones, chargers, cables and car essentials to customers in Saudi Arabia, with free shipping across the Kingdom and a 30-day return and refund policy. Its online store runs on Shopify in Arabic and English.",
+      "Celibery International is a tech-accessories brand selling power banks, headphones, chargers, cables and car essentials to customers in Saudi Arabia, with free delivery across the Kingdom, a two-year warranty and a 7-day return policy. Its online store is custom-built, in Arabic and English.",
     challenge: [
       "A new brand in a crowded category: shoppers can buy chargers and power banks from hundreds of sellers, so Celibery needed a clear reason to be chosen.",
       "Every social account started from zero, across six channels.",
