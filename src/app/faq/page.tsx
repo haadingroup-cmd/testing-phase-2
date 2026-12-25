@@ -72,8 +72,8 @@ export default function FaqPage() {
               <h2 className="font-display font-black text-white text-2xl md:text-3xl mb-2">{g.title}</h2>
               <p className="text-slate-400 text-sm mb-6">{g.intro}</p>
               <div className="space-y-3">
-                {g.faqs.map((f, i) => (
-                  <details key={f.q} className="card p-5 group" open={g.id === "results" && i === 0}>
+                {g.faqs.map((f) => (
+                  <details key={f.q} className="card p-5 group" open>
                     <summary className="font-semibold text-white cursor-pointer list-none flex items-center justify-between gap-4">
                       <h3 className="text-base">{f.q}</h3>
                       <ArrowRight size={16} className="text-red-400 flex-shrink-0 group-open:rotate-90 transition-transform" />

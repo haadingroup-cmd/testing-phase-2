@@ -160,7 +160,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               <h2 className="font-display font-black text-white text-2xl mb-4">Questions about this project</h2>
               <div className="space-y-3">
                 {c.faqs.map((f) => (
-                  <details key={f.q} className="card p-5 group">
+                  <details key={f.q} open className="card p-5 group">
                     <summary className="text-white font-semibold cursor-pointer list-none flex justify-between gap-4">
                       {f.q}<span className="text-red-400 group-open:rotate-45 transition-transform">+</span>
                     </summary>

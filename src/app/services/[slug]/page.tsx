@@ -134,8 +134,10 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const url = `https://www.haadinglobal.com/services/${svc.id}`;
 
   // Combined structured data (@graph): Service + FAQPage + Breadcrumb.
-  // FAQPage feeds People Also Ask / AI Overviews; Breadcrumb gives search
-  // engines clear site hierarchy; Service describes the offering + price.
+  // Google stopped showing FAQ rich results in May 2026 and needs no special
+  // markup for AI features; FAQPage stays because it is harmless and other
+  // engines read it. Breadcrumb gives the site hierarchy; Service describes the
+  // offering and price.
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -187,7 +189,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      {/* Service + FAQ + Breadcrumb structured data for rich results & AI answers */}
+      {/* Service + FAQ + Breadcrumb structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -278,8 +280,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
-      {/* FAQ — question headings + concise answers, optimised for AI Overviews
-          & People Also Ask (matches the FAQPage schema above). */}
+      {/* FAQ: question headings and short answers, open on load so readers and
+          crawlers see every answer (matches the FAQPage schema above). */}
       <section className="py-16 bg-[#020205]" id="faq">
         <div className="container max-w-3xl mx-auto">
           <div className="text-center mb-10">
@@ -291,7 +293,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           </div>
           <div className="space-y-4">
             {faqs.map((f) => (
-              <details key={f.q} className="card rounded-2xl p-5 group">
+              <details key={f.q} open className="card rounded-2xl p-5 group">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
                   <h3 className="text-white font-bold text-[15px] pr-4">{f.q}</h3>
                   <ArrowRight size={16} className="text-red-400 flex-shrink-0 transition-transform group-open:rotate-90" />

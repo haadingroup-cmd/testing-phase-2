@@ -12,6 +12,7 @@ const AI_BOTS = [
   'GPTBot',            // OpenAI / ChatGPT
   'OAI-SearchBot',     // OpenAI search
   'ChatGPT-User',      // ChatGPT browsing
+  'OAI-AdsBot',        // OpenAI: checks ChatGPT ad landing pages
   'ClaudeBot',         // Anthropic / Claude
   'Claude-SearchBot',  // Anthropic search
   'Claude-User',       // Claude fetching a page for a user
