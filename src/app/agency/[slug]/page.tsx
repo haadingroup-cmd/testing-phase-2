@@ -71,6 +71,7 @@ const SERVICE_CARD_RULES: [RegExp, string][] = [
   [/tiktok/i, "tiktok-ads"],
   [/google ads/i, "google-ads"],
   [/shopify/i, "shopify"],
+  [/white-label seo/i, "/white-label-seo"],
   [/white-label/i, ""],
   [/seo|aeo|geo|google maps/i, "seo"],
   [/social media|linkedin/i, "social-media"],
@@ -80,7 +81,11 @@ const SERVICE_CARD_RULES: [RegExp, string][] = [
   [/brand|design|creative/i, "branding"],
 ];
 function serviceCardHref(name: string): string | null {
-  for (const [re, slug] of SERVICE_CARD_RULES) if (re.test(name)) return slug ? `/services/${slug}` : null;
+  for (const [re, slug] of SERVICE_CARD_RULES) {
+    if (!re.test(name)) continue;
+    if (!slug) return null;
+    return slug.startsWith("/") ? slug : `/services/${slug}`;
+  }
   return null;
 }
 
@@ -144,7 +149,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                 <Globe size={12} className="text-red-400" /> Serving {l.country}
               </div>
               {getLandingAr(l.slug) && (
-                <Link href={`/ar/agency/${l.slug}`} hrefLang="ar" lang="ar" dir="rtl" className="inline-block ms-3 mb-6 text-sm text-slate-300 hover:text-white underline">
+                <Link href={`/ar/agency/${l.slug}`} hrefLang="ar" lang="ar" dir="rtl" className="inline-block ml-3 mb-6 text-sm text-slate-300 hover:text-white underline">
                   اقرأ بالعربية
                 </Link>
               )}
@@ -228,7 +233,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                 <div className="lg:col-span-2">
                   <div className="card p-6">
                     <h3 className="flex items-center gap-2 text-white font-bold mb-4">
-                      <Briefcase size={16} className="text-red-400" /> Industries we market in {place}
+                      <Briefcase size={16} className="text-red-400" /> {l.industriesHeading ?? `Industries we market in ${place}`}
                     </h3>
                     <ul className="space-y-4">
                       {l.industries.map((ind) => (
@@ -279,7 +284,71 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* Process — new, unique per-page content: how we work with this city's businesses */}
+      {/* Comparison — the buyer's realistic options, side by side */}
+      {l.compare && (
+        <section className="section-pad bg-[#030306]">
+          <div className="container max-w-5xl">
+            <div className="text-center mb-8">
+              <div className="label mb-4">Compare Your Options</div>
+              <h2 className="font-display font-black text-white text-3xl mb-4">{l.compare.heading}</h2>
+              <p className="text-slate-400 max-w-2xl mx-auto">{l.compare.intro}</p>
+            </div>
+            <p className="md:hidden text-slate-500 text-xs text-center mb-3">Swipe the table sideways to see every column.</p>
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
+              <table className="w-full min-w-[640px] text-sm text-left">
+                <caption className="sr-only">{l.compare.heading}</caption>
+                <thead className="bg-white/5">
+                  <tr>
+                    <th scope="col" className="p-4 text-slate-400 font-semibold w-1/5"><span className="sr-only">Criteria</span></th>
+                    {l.compare.columns.map((c, i) => (
+                      <th key={c} scope="col" className={`p-4 font-bold ${i === l.compare!.columns.length - 1 ? "text-red-300" : "text-white"}`}>{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {l.compare.rows.map((r) => (
+                    <tr key={r.label} className="border-t border-white/8 align-top">
+                      <th scope="row" className="p-4 text-white font-semibold">{r.label}</th>
+                      {r.cells.map((c, i) => (
+                        <td key={i} className="p-4 text-slate-300 leading-relaxed">{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* First 90 days — a concrete plan for this market's main offer */}
+      {l.plan ? (
+        <section className="section-pad">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="label mb-4">How It Works</div>
+              <h2 className="font-display font-black text-white text-3xl mb-4">{l.plan.heading}</h2>
+              <p className="text-slate-400 max-w-2xl mx-auto">{l.plan.intro}</p>
+            </div>
+            <ol className="grid md:grid-cols-3 gap-5">
+              {l.plan.steps.map((st) => (
+                <li key={st.when} className="card p-6">
+                  <p className="text-red-300 text-xs font-bold uppercase tracking-wider mb-2">{st.when}</p>
+                  <h3 className="font-bold text-white mb-3">{st.title}</h3>
+                  <ul className="space-y-2">
+                    {st.items.map((it) => (
+                      <li key={it} className="flex gap-2 text-slate-400 text-sm leading-relaxed">
+                        <CheckCircle size={15} className="text-green-300 flex-shrink-0 mt-0.5" /> {it}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : (
+      /* Process — new, unique per-page content: how we work with this city's businesses */
       <section className="section-pad">
         <div className="container">
           <div className="text-center mb-12">
@@ -306,6 +375,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ */}
       <section className="section-pad bg-[#030306]">

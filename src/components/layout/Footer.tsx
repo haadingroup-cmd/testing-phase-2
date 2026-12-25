@@ -173,9 +173,9 @@ export default function Footer() {
         <div className="container pt-5 pb-28 md:pb-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {year} HaadinGlobal. All rights reserved.</p>
           <nav aria-label="Legal" className="flex items-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
-            <a href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</a>
+            <Link href="/privacy-policy" className="inline-block py-1.5 hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="inline-block py-1.5 hover:text-white transition-colors">Terms &amp; Conditions</Link>
+            <a href="/sitemap.xml" className="inline-block py-1.5 hover:text-white transition-colors">Sitemap</a>
           </nav>
         </div>
       </div>

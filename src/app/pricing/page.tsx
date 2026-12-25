@@ -32,8 +32,11 @@ export default function PricingPage() {
           <p className="text-slate-400 max-w-xl mx-auto">No hidden fees, no long-term contracts. Cancel with 30 days&apos; notice.</p>
         </div>
       </section>
-      <section className="py-16 bg-[#030306]">
-        <div className="container"><PricingCards /></div>
+      <section className="py-16 bg-[#030306]" aria-labelledby="plans-heading">
+        <div className="container">
+          <h2 id="plans-heading" className="font-display font-black text-white text-3xl text-center mb-10">Monthly Plans</h2>
+          <PricingCards />
+        </div>
       </section>
       <PricingCalculator />
       {/* FREE QUOTE / LEAD FORM — captures straight into the CRM */}

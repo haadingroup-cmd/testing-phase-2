@@ -103,7 +103,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       </section>
 
       <section className="pb-16">
-        <div className="container max-w-5xl grid lg:grid-cols-3 gap-10">
+        <div className="container max-w-5xl grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-12">
             <div>
               <h2 className="font-display font-black text-white text-2xl mb-4">About the client</h2>
@@ -151,7 +151,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <div className="card p-6 border-red-500/20">
               <h2 className="font-display font-black text-white text-2xl mb-3 flex items-center gap-2"><Lock size={20} className="text-red-400" />Results</h2>
               <p className="text-slate-300 leading-relaxed">{c.results}</p>
-              <Link href="/consultation" className="btn-primary mt-5 inline-flex text-sm">
+              <Link href="/consultation" className="btn-primary mt-5 inline-flex text-sm !px-6">
                 See the dashboards on a free call <ArrowRight size={15} />
               </Link>
             </div>

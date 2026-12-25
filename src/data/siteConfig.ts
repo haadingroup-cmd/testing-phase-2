@@ -72,6 +72,7 @@ export const FOOTER_SERVICES = [
   { label: "Meta Ads",           href: "/services/meta-ads" },
   { label: "Google Ads",         href: "/services/google-ads" },
   { label: "SEO Services",       href: "/services/seo" },
+  { label: "White-Label SEO",    href: "/white-label-seo" },
   { label: "Social Media",       href: "/services/social-media" },
   { label: "YouTube Channel Mgmt", href: "/services/youtube-channel-management" },
   { label: "Web Development",    href: "/services/web-development" },

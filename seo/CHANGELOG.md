@@ -1,5 +1,43 @@
 # SEO changelog
 
+## 2026-12-25 — Batch 13 (deep audit, benchmark against ranking agencies)
+Evidence and owner tasks: `seo/BENCHMARK-2026-12-25.md`.
+
+**Added**
+- `/white-label-seo`: a page for US and UK agencies.
+  - Why: "white label seo services" (US, about 3,600 searches a month, KD 19) is led by a DR 7 site, so a young domain can compete for it.
+  - Content: an answer first, what is and isn't included, the process, questions to ask any provider, the named SEO team and FAQs.
+  - Schema: Service, FAQPage and BreadcrumbList.
+  - Pricing: per client site after a free audit, from the published $500/month.
+  - Links to it: the footer, the USA hub, /services/seo, the sitemap and llms.txt.
+- Dubai, Saudi Arabia, UK and USA hubs:
+  - market content in 4 paragraphs (how buyers there search and buy, time zones, what we do);
+  - who we're a good fit for;
+  - a first-90-days plan, which replaces the generic 4-step process;
+  - a neutral comparison table of the buyer's options.
+  - Main content grows from about 650–770 words to about 1,050–1,260.
+- The "Why choose an offshore agency…" answers now state the trade-offs. These are no in-person meetings, the time difference, and no published UK or US case study yet. They no longer promise the "same quality".
+
+**Fixed**
+- Phones:
+  - the homepage scrolled sideways (About section animation);
+  - case-study pages and the navbar were wider than a 320px screen. "SEO Analyzer" is hidden below 360px; it is still in the menu.
+  - Dubai hub: the "Serving the UAE" pill touched the Arabic link.
+- Service page H1s now carry the market keywords (for example "SEO Services in Pakistan, UAE & Saudi Arabia").
+- Best Practices: the OpenAI pixel's SDK set a third-party cookie on every page load. It now loads with the other trackers (first interaction or 3.5 s). It still loads at once for campaign links and AI-assistant visits.
+- Accessibility:
+  - /pricing heading order: "Monthly Plans" h2 added;
+  - footer legal links have larger tap targets.
+- Metadata:
+  - the "best digital marketing agency" post title is 56 characters (was 63);
+  - the TikTok vs Meta description is 136 characters;
+  - team descriptions now add the bio after the tagline (were 109–112 characters).
+- Internal links:
+  - the leads playbook links to the AI-automation post;
+  - the digital-marketing-cost post links to the website-cost post.
+
+**Rollback:** revert the merge commit.
+
 ## 2026-12-25 — Celibery facts corrected
 - The Celibery case study and portfolio card said the store runs on Shopify and has a 30-day return policy.
 - The live store is custom-built and its policy page says 7-day returns, so both now match the client's site.
