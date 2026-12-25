@@ -20,7 +20,13 @@ const OPENAI_PIXEL_ID = "TjjJ9CmnYRLgtXDwQyHhiY";
 
 // Campaign parameters in the landing URL. GA4 reads them from the page URL
 // when gtag.js runs, so a visit that carries them loads gtag.js at once.
-const CAMPAIGN_PARAMS = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid)=/i;
+// googsrc: Google adds it to organic links from AI Overviews, AI Mode and AI
+// features in Discover (documented value: googsrc=ai-uk).
+const CAMPAIGN_PARAMS = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid|googsrc)=/i;
+
+// Visits referred by AI assistants also load gtag.js at once, so a reader who
+// arrives from an AI answer is counted even if they leave without scrolling.
+const AI_REFERRERS = /^https?:\/\/([a-z0-9-]+\.)*(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|you\.com|meta\.ai)(\/|$)/i;
 
 /**
  * gtag.js (~196 KB, ~400 ms of main-thread time on a mid-range phone in
@@ -28,7 +34,8 @@ const CAMPAIGN_PARAMS = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid|ttcl
  * hydration (see Analytics below), so page views and lead events are queued
  * and sent once this script arrives. Organic and direct visits keep their
  * source (GA4 reads it from document.referrer, which client-side navigation
- * does not change); ad visits load it at once (CAMPAIGN_PARAMS).
+ * does not change); ad and AI-answer visits load it at once (CAMPAIGN_PARAMS,
+ * AI_REFERRERS).
  */
 function loadGtag() {
   const w = window as unknown as Record<string, unknown>;
@@ -86,7 +93,7 @@ function loadDeferredTrackers() {
 
 function DeferredTrackers() {
   useEffect(() => {
-    if (CAMPAIGN_PARAMS.test(window.location.search)) loadGtag();
+    if (CAMPAIGN_PARAMS.test(window.location.search) || AI_REFERRERS.test(document.referrer)) loadGtag();
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const run = () => {

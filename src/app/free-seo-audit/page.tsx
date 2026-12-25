@@ -285,7 +285,7 @@ export default function SEOAuditPage() {
           </div>
           <div>
             {faqs.map(([question, answer]) => (
-              <details key={question}>
+              <details key={question} open>
                 <summary>
                   {question}
                   <span aria-hidden="true">+</span>

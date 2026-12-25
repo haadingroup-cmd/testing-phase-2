@@ -132,7 +132,7 @@ export default function ArabicLandingPage({ params }: { params: { slug: string }
           <h2 className="font-display font-black text-white text-center mb-10">الأسئلة الشائعة</h2>
           <div className="space-y-4">
             {l.faqs.map((f) => (
-              <details key={f.q} className="card rounded-2xl p-5">
+              <details key={f.q} open className="card rounded-2xl p-5">
                 <summary className="cursor-pointer list-none">
                   <h3 className="text-white font-bold text-[15px]">{f.q}</h3>
                 </summary>

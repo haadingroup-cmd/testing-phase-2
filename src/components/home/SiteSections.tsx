@@ -1,8 +1,6 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Plus, Minus, MessageCircle, Video, BarChart3, ShieldCheck, Eye } from "lucide-react";
+import { ArrowRight, Plus, MessageCircle, Video, BarChart3, ShieldCheck, Eye } from "lucide-react";
 import { SITE } from "@/data/siteConfig";
 import { FAQS } from "@/data/faqs";
 import RegionalText from "@/components/common/RegionalText";
@@ -22,7 +20,6 @@ import { trackContactClick } from "@/lib/trackLead";
 export { FAQS };
 
 export function FAQSection() {
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="section-pad bg-[#020205]" id="faq">
       <div className="container">
@@ -34,30 +31,19 @@ export function FAQSection() {
             <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick("whatsapp-faq")} className="btn-primary inline-flex">Chat on WhatsApp</a>
           </div>
           <div className="lg:col-span-3 space-y-3">
-            {FAQS.map((faq, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className="card overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpen(open === i ? null : i)}
-                  className="w-full flex items-center justify-between px-6 py-5 text-left"
-                  aria-expanded={open === i}
-                >
-                  <span className="font-semibold text-white pr-4 text-sm">{faq.q}</span>
+            {FAQS.map((faq) => (
+              // Answers stay in the HTML and open on load: Google's snippet
+              // guidance asks for content that is visible without a click, and
+              // AI crawlers that don't run JavaScript can read every answer.
+              <details key={faq.q} open className="card overflow-hidden group">
+                <summary className="w-full flex items-center justify-between px-6 py-5 text-left cursor-pointer list-none">
+                  <h3 className="font-semibold text-white pr-4 text-sm">{faq.q}</h3>
                   <div className="w-7 h-7 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 flex-shrink-0">
-                    {open === i ? <Minus size={13} /> : <Plus size={13} />}
+                    <Plus size={13} className="transition-transform group-open:rotate-45" />
                   </div>
-                </button>
-                <AnimatePresence>
-                  {open === i && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
-                      <div className="px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-white/8 pt-4">{"aUsd" in faq && faq.aUsd ? <RegionalText pkr={faq.a} usd={faq.aUsd} /> : faq.a}</div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                </summary>
+                <div className="px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-white/8 pt-4">{"aUsd" in faq && faq.aUsd ? <RegionalText pkr={faq.a} usd={faq.aUsd} /> : faq.a}</div>
+              </details>
             ))}
           </div>
         </div>

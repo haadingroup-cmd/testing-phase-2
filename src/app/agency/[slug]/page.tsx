@@ -315,7 +315,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
           </h2>
           <div className="space-y-3">
             {l.faqs.map((f) => (
-              <details key={f.q} className="card p-5 group">
+              <details key={f.q} open className="card p-5 group">
                 <summary className="font-semibold text-white cursor-pointer list-none flex items-center justify-between">
                   {f.q}
                   <ArrowRight size={16} className="text-red-400 group-open:rotate-90 transition-transform" />

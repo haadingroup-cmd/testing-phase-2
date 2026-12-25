@@ -4,9 +4,9 @@ Ready-to-paste text for the owner tasks in `seo/AUDIT-2026-12-24.md`. Use the sa
 
 ## 1. Google Business Profile
 
-**Description** (Google allows 750 characters; no links or offers):
+**Description** (Google allows 750 characters; no links, prices, offers, promotional wording or calls to action):
 
-> HaadinGlobal is a digital marketing and web development agency in Sahiwal, Punjab, founded in 2025. Our 10-person team helps businesses win customers online with SEO (including AEO and GEO for AI search), Google Business Profile optimisation, Meta, Google and TikTok Ads, social media management, websites, Shopify stores, branding and AI automation. We work with local businesses in Sahiwal, Multan and across Pakistan, and with brands in Saudi Arabia, the UAE, Qatar, the UK and the USA, in English, Urdu and Arabic. Every client gets a dedicated account manager, tracking set up before any ad spend, and monthly reports on leads and sales. Visit our office at Pakpattan Chowk Flyover, near New Bulbul Hotel, or book a free consultation.
+> HaadinGlobal is a digital marketing and web development agency in Sahiwal, Punjab, founded in 2025. Our 10-person team helps businesses win customers online with SEO (including AEO and GEO for AI search), Google Business Profile optimisation, Meta, Google and TikTok Ads, social media management, websites, Shopify stores, branding and AI automation. We work with local businesses in Sahiwal, Multan and across Pakistan, and with brands in Saudi Arabia, the UAE, Qatar, the UK and the USA, in English, Urdu and Arabic. Every client gets a dedicated account manager, tracking set up before any ad spend, and monthly reports on leads and sales. Our office is at Pakpattan Chowk Flyover, near New Bulbul Hotel, Sahiwal.
 
 **Categories**
 - Primary: Marketing agency.
@@ -76,7 +76,7 @@ For Marshan Store and Celibery, ask only in writing and only if they agree to be
 
 ## 3. Ask for reviews
 
-- **Google:** the messages are in `seo/GSC-GBP-2026-12-22.md` §5. The link is the profile's "Ask for reviews" link.
+- **Google:** the messages are in `seo/GSC-GBP-2026-12-22.md` §5, with the April 2026 review rules. The link is the profile's "Ask for reviews" link. Ask every client the same way, never only the happy ones.
 - **Clutch and GoodFirms:** ask two or three clients who know our work well. Clutch interviews the client by phone or form. Those reviews are often quoted when someone asks an AI assistant for the best agency.
 - **Never** write reviews yourself, pay for them, or ask staff or family to post them. Google removes them and can suspend the profile.
 

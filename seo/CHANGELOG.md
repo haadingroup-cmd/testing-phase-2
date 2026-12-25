@@ -1,5 +1,29 @@
 # SEO changelog
 
+## 2026-12-25 — Batch 12 (2026 search and AI policy alignment)
+Full notes: `seo/POLICY-ALIGNMENT-2026-12-25.md`.
+
+**Changed**
+- All public FAQ answers are in the HTML and open on load. The homepage FAQ answers were not in the HTML until clicked.
+- `/blog/best-digital-marketing-agencies-pakistan-2026` rewritten from a self-promotional list (it listed only us) into an honest buyer's guide with FAQs. Same URL.
+- GA4 loads at once for `googsrc` links (Google AI features) and for visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude, You.com, Meta AI).
+- Blog posts:
+  - the byline links to the author or /team;
+  - a Google "favorites" deeplink was added.
+- robots.txt allows OAI-AdsBot.
+- Review-request templates no longer ask only happy clients. The April 2026 review rules were added.
+- The Business Profile description in the kit has no call to action.
+- One blog line that advised asking "every happy customer" for reviews was corrected.
+- Code comments about FAQ schema updated (no Google rich results since May 2026).
+
+**Verified:**
+- typecheck, 48 SEO tests, build;
+- local check: every FAQ answer is in the HTML, open on load, and can still be collapsed;
+- no horizontal overflow on mobile;
+- Lighthouse: accessibility and SEO 100; homepage performance 81–84 (unchanged).
+
+**Rollback:** revert the merge commit.
+
 ## 2026-12-25 — Batch 11 (trust label, rank tracking, outreach kit)
 **Changed**
 - Homepage hero stats ("4x ROAS", "60+ projects", "20+ clients") are labelled "agency-reported", as on /about.

@@ -66,6 +66,13 @@ function authorSchema(name: string) {
   return { "@type": "Organization", "@id": "https://www.haadinglobal.com/#org", name };
 }
 
+// Bylines link to who wrote the post: a named team member's profile, or the
+// team page for the collective byline.
+function authorPage(name: string) {
+  const member = TEAM.find((m) => m.full_name === name && m.is_public);
+  return member ? `/team/${member.slug}` : "/team";
+}
+
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = BLOG_POSTS.find(p => p.slug === params.slug);
   if (!post) notFound();
@@ -129,7 +136,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <div className="label mb-5">{post.category}</div>
           <h1 className="font-display font-black text-white text-3xl md:text-4xl mb-5">{post.title}</h1>
           <div className="flex items-center gap-4 text-sm text-slate-400">
-            <span>By {post.author}</span><span>·</span><span>{post.date}</span>{post.updated && <><span>·</span><span>Updated {post.updated}</span></>}<span>·</span><span>{post.readTime} read</span>
+            <span>By <Link href={authorPage(post.author)} className="text-slate-300 hover:underline">{post.author}</Link></span><span>·</span><span>{post.date}</span>{post.updated && <><span>·</span><span>Updated {post.updated}</span></>}<span>·</span><span>{post.readTime} read</span>
           </div>
         </div>
       </section>
@@ -169,6 +176,17 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               <span key={tag} className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400"># {tag}</span>
             ))}
           </div>
+
+          {/* Google "favorites": readers who add the site see its articles more
+              often in Top Stories, AI Overviews and AI Mode. The deeplink needs no
+              third-party script. */}
+          <p className="mt-8 text-sm text-slate-400">
+            Find our guides useful?{" "}
+            <a href="https://www.google.com/preferences/favorites?q=haadinglobal.com" target="_blank" rel="noopener noreferrer" className="text-red-400 font-semibold hover:underline">
+              Add HaadinGlobal to your favorite sources on Google
+            </a>{" "}
+            to see them more often in your results.
+          </p>
 
           {/* Next step: the matching service (internal link to the money page) + direct contact */}
           {(() => {
