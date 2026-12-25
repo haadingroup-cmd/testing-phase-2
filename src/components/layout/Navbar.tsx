@@ -142,7 +142,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <div className="flex xl:hidden items-center gap-2">
-          <Link href="/free-seo-audit" aria-current={pathname === "/free-seo-audit" ? "page" : undefined} className={`flex items-center gap-1 px-2 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-colors ${pathname === "/free-seo-audit" ? "text-red-400" : "text-slate-300 hover:text-white"}`}>
+          <Link href="/free-seo-audit" aria-current={pathname === "/free-seo-audit" ? "page" : undefined} className={`hidden min-[360px]:flex items-center gap-1 px-2 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-colors ${pathname === "/free-seo-audit" ? "text-red-400" : "text-slate-300 hover:text-white"}`}>
             SEO Analyzer
           </Link>
           <button

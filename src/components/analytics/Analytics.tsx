@@ -57,6 +57,7 @@ function loadGtag() {
  */
 function loadDeferredTrackers() {
   loadGtag();
+  loadOpenAISdk();
   const w = window as unknown as Record<string, unknown>;
   if (w.__hgTrackersLoaded) return;
   w.__hgTrackersLoaded = true;
@@ -115,29 +116,44 @@ function DeferredTrackers() {
 }
 
 /**
- * OpenAI Ads pixel: the setup code from the OpenAI Ads dashboard, run once
- * after hydration, then a "page_viewed" event on every route change (the App
- * Router does not reload the page, so the SDK cannot see client-side
- * navigation on its own), and "registration-content-view" when a lead form
- * comes into view. Lead events are sent from src/lib/trackLead.ts.
- * It is not deferred like Meta and Clarity: the ad click ID is read from the
- * landing URL, which is gone once the visitor moves to another page.
+ * The OpenAI Ads SDK file. Its queue (window.oaiq) is set up at once by
+ * OpenAIPixel, so every event is kept; the SDK sends the queue when it loads.
+ */
+function loadOpenAISdk() {
+  const w = window as unknown as Record<string, unknown>;
+  if (w.__hgOaiqLoaded) return;
+  w.__hgOaiqLoaded = true;
+  const j = document.createElement("script");
+  j.async = true;
+  j.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+  document.head.appendChild(j);
+}
+
+/**
+ * OpenAI Ads pixel, from the setup code in the OpenAI Ads dashboard: the
+ * queue and "init" run once after hydration, then a "page_viewed" event on
+ * every route change (the App Router does not reload the page, so the SDK
+ * cannot see client-side navigation on its own), and
+ * "registration-content-view" when a lead form comes into view. Lead events
+ * are sent from src/lib/trackLead.ts.
+ * The SDK file loads at once when the landing URL has a query string (the ad
+ * click ID is read from it, and it is gone after the first navigation) or the
+ * visitor comes from an AI assistant; otherwise it loads with Meta and
+ * Clarity on the first interaction. It sets a third-party cookie, which
+ * Lighthouse flags under Best Practices when it loads with the page.
  */
 function OpenAIPixel() {
   const pathname = usePathname();
   useEffect(() => {
     /* eslint-disable */
-    // Setup code from the OpenAI Ads dashboard ("Set up your data source").
-    (function (w: any, d: Document, s: string, u: string) {
-      if (w.oaiq) return;
+    const w = window as any;
+    if (!w.oaiq) {
       const q: any = function () { q.q.push(arguments); };
       q.q = []; w.oaiq = q;
-      const j = d.createElement(s) as HTMLScriptElement; j.async = true; j.src = u;
-      const f = d.getElementsByTagName(s)[0];
-      if (f && f.parentNode) f.parentNode.insertBefore(j, f); else d.head.appendChild(j);
       w.oaiq("init", { pixelId: OPENAI_PIXEL_ID, debug: true });
-    })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    }
     /* eslint-enable */
+    if (window.location.search.length > 1 || AI_REFERRERS.test(document.referrer)) loadOpenAISdk();
   }, []);
   useEffect(() => {
     const w = window as unknown as { oaiq?: (...a: unknown[]) => void };

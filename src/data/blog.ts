@@ -484,7 +484,7 @@ export const BLOG_POSTS = [
 <p>Paid gets you leads this week; SEO makes sure you're not renting all your traffic forever. The strongest businesses run both.</p>
 
 <h2>Step 5: Follow up fast — and keep following up</h2>
-<p>Speed wins. Leads contacted within 5 minutes convert dramatically better than those contacted an hour later. Set up instant WhatsApp or email replies, and don't stop after one message — most sales happen after several follow-ups.</p>
+<p>Speed wins. Leads contacted within 5 minutes convert dramatically better than those contacted an hour later. Set up instant WhatsApp or email replies, and don't stop after one message — most sales happen after several follow-ups. <a href="/blog/ai-automation-for-small-business-2026">AI automation</a> can send the first reply for you, even at night.</p>
 
 <h2>Step 6: Track what actually works</h2>
 <p>Measure cost per lead and cost per sale by channel — not likes or clicks. Double down on what converts, cut what doesn't. This is how a marketing budget turns into a growth engine instead of an expense.</p>
@@ -535,7 +535,7 @@ export const BLOG_POSTS = [
 <h3>Google Ads</h3>
 <p>Management from PKR 25,000 – 90,000/month plus ad budget. Best for capturing customers who are actively searching for what you sell.</p>
 <h3>Website / Shopify development</h3>
-<p>A one-time cost: PKR 40,000 – 150,000 for a professional business website; PKR 80,000 – 300,000+ for a full Shopify or custom e-commerce store.</p>
+<p>A one-time cost: PKR 40,000 – 150,000 for a professional business website; PKR 80,000 – 300,000+ for a full Shopify or custom e-commerce store. For a full breakdown, see <a href="/blog/website-development-cost-pakistan-2026">website development cost in Pakistan</a>.</p>
 <h3>Social media management</h3>
 <p>PKR 20,000 – 70,000/month for content, posting and community management across platforms.</p>
 
@@ -921,7 +921,7 @@ export const BLOG_POSTS = [
     slug: "tiktok-ads-vs-meta-ads-2026",
     title: "TikTok Ads vs Meta Ads — What Works Better in 2026?",
     excerpt: "TikTok Ads or Meta Ads for your business in 2026? A practical comparison of cost, audience, creative style and which platform fits different kinds of businesses.",
-    metaDescription: "TikTok Ads or Meta Ads in 2026? Compare cost, audience and creative style to see which platform fits your business.",
+    metaDescription: "TikTok Ads or Meta Ads in 2026? Compare cost, audience, creative style and tracking to see which platform fits your business and budget.",
     category: "Paid Ads",
     author: "HaadinGlobal Team",
     date: "Sep 11, 2026",
@@ -1072,7 +1072,7 @@ export const BLOG_POSTS = [
   {
     slug: "best-digital-marketing-agencies-pakistan-2026",
     title: "How to Choose the Best Digital Marketing Agency in Pakistan (2026)",
-    seoTitle: "Best Digital Marketing Agency in Pakistan? How to Choose (2026)",
+    seoTitle: "Best Digital Marketing Agency in Pakistan? How to Choose",
     excerpt: "We're an agency ourselves, so this isn't a list that ranks us first. It's the checks, red flags and questions that show which agency fits your business.",
     metaDescription: "There is no single best agency. Agency types compared, 7 checks, red flags and questions to ask before you hire a digital marketing agency in Pakistan.",
     category: "Guides",

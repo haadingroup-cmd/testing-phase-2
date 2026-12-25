@@ -18,7 +18,7 @@ const WHY = [
 export default function AboutSection() {
   const { t } = useLanguage();
   return (
-    <section className="section-pad relative" id="about">
+    <section className="section-pad relative overflow-x-clip" id="about">
       <div className="absolute inset-0 bg-gradient-to-b from-[#020205] via-[#060210] to-[#020205]" />
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">

@@ -120,7 +120,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const m = await load(params.slug);
   if (!m) return { title: "Team Member Not Found" };
   // Lead with name + role so the description is never just a 55-character tagline.
-  const description = clip(`${m.full_name}, ${m.title} at HaadinGlobal. ${m.tagline || m.bio}`, 155);
+  const description = clip(`${m.full_name}, ${m.title} at HaadinGlobal. ${[m.tagline, m.bio].filter(Boolean).join(" ")}`, 155);
   const title = `${m.full_name} - ${m.title}`;
   return {
     // Long role names would push "| HaadinGlobal" past what Google shows.

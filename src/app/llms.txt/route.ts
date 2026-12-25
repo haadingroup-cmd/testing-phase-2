@@ -43,7 +43,7 @@ for clients in Pakistan, the Gulf, the UK and the USA.
 - Online stores (Shopify) in Pakistan, Saudi Arabia and the UK that need a store, SEO and ads.
 - Service businesses in Pakistan, Dubai and Saudi Arabia that want enquiries from Google and Meta.
 - Arabic and English (bilingual, right-to-left) websites for Saudi Arabia and the UAE.
-- UK and US agencies that need white-label SEO or web development.
+- UK and US agencies that need white-label SEO or web development: [White-label SEO for agencies](https://www.haadinglobal.com/white-label-seo).
 
 ## Services
 ${services}
