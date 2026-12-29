@@ -3,10 +3,10 @@
 // Copilot. Google does not use IndexNow — use Search Console for Google.
 //
 // Runs as npm "postbuild". It never fails the build: any error is logged and
-// the script exits 0. The key file lives at public/b9a1cbbf62ff2d55e09303ffb467c911.txt.
+// the script exits 0. The key file lives at public/e9bac63fe9b5c09d2e1f34302a8ae79c.txt.
 import { readFile } from "node:fs/promises";
 
-const KEY = "b9a1cbbf62ff2d55e09303ffb467c911";
+const KEY = "e9bac63fe9b5c09d2e1f34302a8ae79c";
 const HOST = "www.haadinglobal.com";
 
 if (process.env.VERCEL_ENV !== "production") {
