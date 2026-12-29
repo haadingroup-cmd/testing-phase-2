@@ -76,7 +76,7 @@ export default function LandingLeadForm({ source, city, priceNote, leadSource = 
         <option>Meta Ads</option>
         <option>Google Ads</option>
         <option>SEO</option>
-        <option>Website / Shopify</option>
+        <option>Website / Shopify / Software</option>
         <option>Social Media</option>
         <option>Branding</option>
         <option>Not sure — need advice</option>

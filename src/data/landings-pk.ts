@@ -72,6 +72,11 @@ export const PK_LANDINGS: Landing[] = [
       { name: "Shops, boutiques & online sellers", detail: "Product Reels, offers and Meta Ads that bring orders, plus a simple online store." },
     ],
     areas: ["Canal View Town", "Farid Town", "Civil Lines", "Chichawatni", "Harappa", "Kamir", "Noor Shah"],
+    related: [
+      { href: "/agency/software-house-sahiwal", label: "Software house in Sahiwal", text: "Websites, school and ISP management systems, and WhatsApp automation." },
+      { href: "/blog/local-seo-guide-small-business-pakistan", label: "Local SEO guide", text: "How a small business can get on Google Maps, step by step." },
+      { href: "/portfolio", label: "Our projects", text: "Work for Sahiwal, Multan, Sialkot and clients abroad." },
+    ],
   },
 
   /* ─────────────── LAHORE ─────────────── */
@@ -342,12 +347,12 @@ export const PK_LANDINGS: Landing[] = [
     country: "Pakistan",
     countryCode: "PK",
     currency: "PKR",
-    headline: "Digital Marketing Agency & SEO Services in Multan",
+    headline: "Digital Marketing Agency in Multan",
     subhead:
-      "HaadinGlobal helps Multan and South Punjab businesses (schools, clinics, agri and mango traders, handicraft sellers, retailers and property dealers) get customers online. We built the school management system for Royal International School System in Multan.",
-    metaTitle: "Digital Marketing & SEO Agency in Multan",
+      "HaadinGlobal is a digital marketing agency for Multan and South Punjab. We run Google and Meta Ads, SEO, Google Maps, websites and social media for schools, clinics, mango traders, handicraft sellers and property dealers, and we built the school management system for Royal International School System in Multan.",
+    metaTitle: "Digital Marketing Agency in Multan",
     metaDescription:
-      "SEO, Google Maps, Meta & Google Ads and websites for Multan schools, clinics and shops. We built a Multan school's management system. Free strategy call.",
+      "Digital marketing agency for Multan schools, clinics and shops: Meta & Google Ads, SEO, Google Maps and websites. Monthly prices in PKR. Free strategy call.",
     heroPoints: ["Multan client: Royal International School System", "Local SEO for South Punjab", "Meta Ads in Urdu & Saraiki markets", "Websites & school software"],
     painPoints: [
       { problem: "Admissions depend on banners and word of mouth", solution: "Admission campaigns on Facebook and Google, a website parents trust, and enquiries delivered to WhatsApp." },
@@ -367,13 +372,15 @@ export const PK_LANDINGS: Landing[] = [
       priceFaq("Multan"),
       { q: "Can you build school or business software in Multan?", a: "Yes. Besides marketing, we build custom web applications such as school management, ISP and business portals, which you own." },
       { q: "How can I sell mangoes online from Multan?", a: "Set up a simple online store or WhatsApp catalogue, take pre-orders before the season, show packing and delivery clearly, and run Meta Ads to cities such as Lahore, Karachi and Islamabad. We can set up the whole flow." },
+      { q: "Which is the best digital marketing agency in Multan?", a: "Compare three things before you decide: real projects you can open or see in a demo, prices in writing, and whether the ad accounts and website stay in your name. Ask each agency who will do the work and what the monthly report looks like. We're happy to answer all of these on a free call, and our Multan project can be shown in a live demo." },
+      { q: "Do you have an office in Multan?", a: "No. Our office is in Sahiwal. We work with Multan clients on video call and WhatsApp, and you are welcome to visit us in Sahiwal." },
       { q: "How long does local SEO take in Multan?", a: "Google Maps results usually improve within 1 to 2 months, and website SEO brings steady traffic in 3 to 6 months." },
     ],
     priceNote: PK_PRICE_NOTE,
     local: {
       heading: "Digital marketing in Multan: what works",
       paragraphs: [
-        "Multan, the City of Saints, is the commercial centre of South Punjab: a hub for cotton and agriculture, famous mangoes, blue pottery and handicrafts, large teaching hospitals and a fast-growing private education sector. Searches like 'digital marketing agency in Multan' are rising, and few local businesses have strong websites yet.",
+        "Multan, the City of Saints, is the commercial centre of South Punjab: a hub for cotton and agriculture, famous mangoes, blue pottery and handicrafts, large teaching hospitals and a fast-growing private education sector. Many local businesses still depend on banners, referrals and a Facebook page, so a clear website and a complete Google Business Profile already set you apart.",
         "Schools and colleges win with admission campaigns timed to the academic year and a website that answers parents' questions. Clinics and labs benefit most from Google Maps and search ads. Mango sellers and handicraft makers can reach the whole country with a simple store, WhatsApp ordering and Meta Ads.",
         "We already work in Multan: we built the custom management system for Royal International School System, so we understand how local institutions run, not just how they advertise.",
       ],
@@ -385,6 +392,20 @@ export const PK_LANDINGS: Landing[] = [
       { name: "Clinics & hospitals", detail: "Local SEO and Google Ads for appointments." },
     ],
     areas: ["Cantt", "Gulgasht Colony", "Bosan Road", "Shah Rukn-e-Alam Colony", "DHA Multan", "Wapda Town", "Hussain Agahi", "Mumtazabad"],
+    plan: {
+      heading: "Your first 90 days in Multan",
+      intro: "A typical start for a school, clinic or shop. We adjust it to your season, for example admissions or the mango harvest.",
+      steps: [
+        { when: "Month 1", title: "Get found", items: ["Google Business Profile completed with photos and services", "Website or landing page with a WhatsApp button", "Tracking for calls, forms and messages"] },
+        { when: "Month 2", title: "Get enquiries", items: ["Meta Ads in Urdu for the areas you serve", "Google Ads for people already searching", "Replies prepared for price, timing and location questions"] },
+        { when: "Month 3", title: "Lower the cost", items: ["Budget moved to the ads that bring real customers", "Service pages for the searches that convert", "Review requests to every happy customer and a clear report"] },
+      ],
+    },
+    related: [
+      { href: "/portfolio", label: "See the Multan school project", text: "Royal International School System and our other work." },
+      { href: "/agency/software-house-sahiwal", label: "Software and web development", text: "School systems, portals and websites from our Sahiwal team." },
+      { href: "/blog/digital-marketing-cost-pakistan", label: "What does digital marketing cost?", text: "Typical monthly prices in Pakistan." },
+    ],
   },
 
   /* ─────────────── SARGODHA ─────────────── */
