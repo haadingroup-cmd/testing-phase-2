@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle, ArrowRight, Shield, Clock, Globe, MapPin, Briefcase } from "lucide-react";
-import { LANDINGS, getLanding } from "@/data/landings";
+import { LANDINGS, getLanding, type LandingTable } from "@/data/landings";
 import { getLandingAr } from "@/data/landings-ar";
 import { SITE } from "@/data/siteConfig";
 import { CASE_STUDIES } from "@/data/caseStudies";
@@ -66,6 +66,8 @@ const SCHEMA_COUNTRY: Record<string, string> = {
  * a card that matches nothing (white-label, lead-generation) stays plain.
  */
 const SERVICE_CARD_RULES: [RegExp, string][] = [
+  [/^seo services in islamabad$/i, "/agency/seo-services-islamabad"],
+  [/^seo services in karachi$/i, "/agency/seo-services-karachi"],
   [/youtube/i, "youtube-channel-management"],
   [/meta|facebook|instagram/i, "meta-ads"],
   [/tiktok/i, "tiktok-ads"],
@@ -89,6 +91,38 @@ function serviceCardHref(name: string): string | null {
   return null;
 }
 
+/** Table with a swipe hint on phones; `highlightLast` marks our own column in comparisons. */
+function DataTable({ table, highlightLast = false }: { table: LandingTable; highlightLast?: boolean }) {
+  return (
+    <>
+      <p className="md:hidden text-slate-500 text-xs text-center mb-3">Swipe the table sideways to see every column.</p>
+      <div className="overflow-x-auto rounded-2xl border border-white/10">
+        <table className="w-full min-w-[640px] text-sm text-left">
+          <caption className="sr-only">{table.heading}</caption>
+          <thead className="bg-white/5">
+            <tr>
+              <th scope="col" className="p-4 text-slate-400 font-semibold w-1/4"><span className="sr-only">Criteria</span></th>
+              {table.columns.map((c, i) => (
+                <th key={c} scope="col" className={`p-4 font-bold ${highlightLast && i === table.columns.length - 1 ? "text-red-300" : "text-white"}`}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr key={r.label} className="border-t border-white/8 align-top">
+                <th scope="row" className="p-4 text-white font-semibold">{r.label}</th>
+                {r.cells.map((c, i) => (
+                  <td key={i} className="p-4 text-slate-300 leading-relaxed">{c}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 export default function LandingPage({ params }: { params: { slug: string } }) {
   const l = getLanding(params.slug);
   if (!l) notFound();
@@ -96,7 +130,9 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
   // "the UK" reads well in prose ("Grow in the UK") but not as an adjective ("your UK business").
   const place = l.city.replace(/^the /, "");
   const headlineCut = l.headline.includes(l.city) ? l.headline.lastIndexOf(l.city) : -1;
-  const nearby = LANDINGS.filter((o) => o.slug !== l.slug && o.countryCode === l.countryCode).slice(0, 6);
+  const isSeo = l.focus === "seo";
+  // Sibling cities only: the same city's other page is linked from `related`.
+  const nearby = LANDINGS.filter((o) => o.countryCode === l.countryCode && o.city !== l.city && !o.focus).slice(0, 6);
   const countryName = SCHEMA_COUNTRY[l.country] ?? l.country;
   const isCity = l.city !== l.country && !l.city.startsWith("the ");
   // Gulf visitors care most about Gulf proof: link the Saudi case studies.
@@ -108,8 +144,8 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
       {
         // A service HaadinGlobal provides to this market, not a separate office.
         "@type": "Service",
-        name: `Digital marketing services in ${place}`,
-        serviceType: "Digital marketing",
+        name: isSeo ? `SEO services in ${place}` : `Digital marketing services in ${place}`,
+        serviceType: isSeo ? "Search engine optimization" : "Digital marketing",
         description: l.metaDescription,
         url: `https://www.haadinglobal.com/agency/${l.slug}`,
         provider: { "@id": "https://www.haadinglobal.com/#org" },
@@ -129,7 +165,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
-          { "@type": "ListItem", position: 2, name: `Digital Marketing Agency in ${l.city}`, item: `https://www.haadinglobal.com/agency/${l.slug}` },
+          { "@type": "ListItem", position: 2, name: isSeo ? `SEO Services in ${l.city}` : `Digital Marketing Agency in ${l.city}`, item: `https://www.haadinglobal.com/agency/${l.slug}` },
         ],
       },
     ],
@@ -176,8 +212,8 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
 
             {/* Lead form — the conversion point */}
             <div className="card p-6 md:p-8">
-              <h2 className="font-bold text-white text-xl mb-1">Get a Free Strategy Session</h2>
-              <p className="text-slate-400 text-sm mb-5">Tell us about your business — we&apos;ll reply within 24 hours with a plan.</p>
+              <h2 className="font-bold text-white text-xl mb-1">{isSeo ? "Get a Free SEO Review" : "Get a Free Strategy Session"}</h2>
+              <p className="text-slate-400 text-sm mb-5">{isSeo ? "Send your website address. We'll reply within 24 hours with what to fix first." : "Tell us about your business — we'll reply within 24 hours with a plan."}</p>
               <LandingLeadForm source={l.slug} city={l.city} priceNote={l.priceNote} />
             </div>
           </div>
@@ -251,6 +287,21 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
+      {/* Local search demand — first-hand keyword data for this city, with its source */}
+      {l.demand && (
+        <section className="section-pad bg-[#030306]">
+          <div className="container max-w-5xl">
+            <div className="text-center mb-8">
+              <div className="label mb-4">Search Demand</div>
+              <h2 className="font-display font-black text-white text-3xl mb-4">{l.demand.heading}</h2>
+              <p className="text-slate-400 max-w-2xl mx-auto">{l.demand.intro}</p>
+            </div>
+            <DataTable table={l.demand} />
+            <p className="text-slate-500 text-xs text-center mt-4">{l.demand.source}</p>
+          </div>
+        </section>
+      )}
+
       {/* Office map on the home-city page (the Business Profile's city) */}
       {l.slug === "digital-marketing-agency-sahiwal" && <OfficeMap heading="Our Office in Sahiwal" />}
 
@@ -259,7 +310,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         <div className="container">
           <div className="text-center mb-12">
             <div className="label mb-4">What We Do</div>
-            <h2 className="font-display font-black text-white text-3xl">Everything to Grow Your Business</h2>
+            <h2 className="font-display font-black text-white text-3xl">{isSeo ? "What Our SEO Work Covers" : "Everything to Grow Your Business"}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {l.services.map((s) => {
@@ -293,30 +344,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
               <h2 className="font-display font-black text-white text-3xl mb-4">{l.compare.heading}</h2>
               <p className="text-slate-400 max-w-2xl mx-auto">{l.compare.intro}</p>
             </div>
-            <p className="md:hidden text-slate-500 text-xs text-center mb-3">Swipe the table sideways to see every column.</p>
-            <div className="overflow-x-auto rounded-2xl border border-white/10">
-              <table className="w-full min-w-[640px] text-sm text-left">
-                <caption className="sr-only">{l.compare.heading}</caption>
-                <thead className="bg-white/5">
-                  <tr>
-                    <th scope="col" className="p-4 text-slate-400 font-semibold w-1/5"><span className="sr-only">Criteria</span></th>
-                    {l.compare.columns.map((c, i) => (
-                      <th key={c} scope="col" className={`p-4 font-bold ${i === l.compare!.columns.length - 1 ? "text-red-300" : "text-white"}`}>{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {l.compare.rows.map((r) => (
-                    <tr key={r.label} className="border-t border-white/8 align-top">
-                      <th scope="row" className="p-4 text-white font-semibold">{r.label}</th>
-                      {r.cells.map((c, i) => (
-                        <td key={i} className="p-4 text-slate-300 leading-relaxed">{c}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable table={l.compare} highlightLast />
           </div>
         </section>
       )}
@@ -396,6 +424,23 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
+
+      {/* Closely related pages: the other page for this city, guides and proof */}
+      {l.related && l.related.length > 0 && (
+        <section className="section-pad">
+          <div className="container max-w-5xl">
+            <h2 className="font-display font-black text-white text-2xl text-center mb-8">Related Pages</h2>
+            <div className="grid md:grid-cols-3 gap-5">
+              {l.related.map((r) => (
+                <Link key={r.href} href={r.href} className="card p-6 block hover:border-red-500/30 transition-colors">
+                  <span className="block font-bold text-white mb-2">{r.label}</span>
+                  <span className="block text-slate-400 text-sm leading-relaxed">{r.text}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Nearby cities — internal linking for topical/local SEO signal */}
       {nearby.length > 0 && (

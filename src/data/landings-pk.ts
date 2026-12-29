@@ -134,13 +134,13 @@ export const PK_LANDINGS: Landing[] = [
     country: "Pakistan",
     countryCode: "PK",
     currency: "PKR",
-    headline: "Digital Marketing Agency & SEO Services in Karachi",
+    headline: "Digital Marketing Agency in Karachi",
     subhead:
       "HaadinGlobal helps Karachi e-commerce brands, retailers, wholesalers, real estate and service businesses grow with SEO, Meta and Google Ads, Shopify stores and social media management, run as one plan with monthly reporting.",
-    metaTitle: "Digital Marketing Agency & SEO in Karachi",
+    metaTitle: "Digital Marketing Agency in Karachi",
     metaDescription:
-      "Digital marketing, SEO services and Shopify for Karachi e-commerce, retail and real estate. Meta & Google Ads with clear monthly prices. Free strategy call.",
-    heroPoints: ["Built for e-commerce & retail", "SEO services for Karachi searches", "Meta & Google Ads with ROAS tracking", "Shopify & websites"],
+      "Digital marketing agency for Karachi e-commerce, retail and real estate: Meta & Google Ads, Shopify stores and social media. Clear monthly prices. Free call.",
+    heroPoints: ["Built for e-commerce & retail", "Social media run by one team", "Meta & Google Ads with ROAS tracking", "Shopify & websites"],
     painPoints: [
       { problem: "High ad spend, thin margins", solution: "We track every order back to the ad, cut losing campaigns quickly and scale only what is profitable." },
       { problem: "Too many cash-on-delivery returns", solution: "Clear product pages, order confirmation on WhatsApp and better-targeted audiences reduce fake and returned COD orders." },
@@ -186,13 +186,13 @@ export const PK_LANDINGS: Landing[] = [
     country: "Pakistan",
     countryCode: "PK",
     currency: "PKR",
-    headline: "SEO Services & Digital Marketing Agency in Islamabad",
+    headline: "Digital Marketing Agency in Islamabad",
     subhead:
-      "HaadinGlobal provides SEO services, Google and Meta Ads, websites and social media for Islamabad businesses: software and IT firms, clinics, consultants, real estate, restaurants, schools and organisations that need to look credible online.",
-    metaTitle: "SEO Services & Digital Marketing in Islamabad",
+      "HaadinGlobal is a digital marketing agency for Islamabad businesses, with Google and Meta Ads, websites, SEO and social media in one team: software and IT firms, clinics, consultants, real estate, restaurants, schools and organisations that need to look credible online.",
+    metaTitle: "Digital Marketing Agency in Islamabad",
     metaDescription:
-      "SEO services, Google & Meta Ads and websites for Islamabad IT firms, clinics, consultants and real estate. Clear monthly plans and reports. Free strategy call.",
-    heroPoints: ["SEO for Islamabad & Rawalpindi", "Google Ads for high-value leads", "Professional websites", "B2B & corporate marketing"],
+      "Digital marketing agency for Islamabad IT firms, clinics, consultants and real estate: Google & Meta Ads, websites, SEO and social media. Free strategy call.",
+    heroPoints: ["Google Ads for high-value leads", "Serving Islamabad & Rawalpindi", "Professional websites", "B2B & corporate marketing"],
     painPoints: [
       { problem: "Your website doesn't match the quality of your work", solution: "A fast, professional website with clear services, case studies and contact paths that builds trust with corporate and international clients." },
       { problem: "Leads are expensive and inconsistent", solution: "Google Search campaigns on high-intent keywords plus SEO, so leads come from people already looking for your service." },
@@ -207,9 +207,9 @@ export const PK_LANDINGS: Landing[] = [
       { name: "AEO & GEO", desc: "Answer-first content and entity signals so ChatGPT and Google AI Overviews mention you." },
     ],
     faqs: [
-      { q: "What do SEO services in Islamabad cost?", a: `SEO starts at ${pkr("seo")} per month for local businesses. Firms targeting international searches need more content and links, so we quote after a free audit. Plans run month to month with 30 days' notice.` },
+      priceFaq("Islamabad"),
       { q: "Do you work with IT and software companies in Islamabad?", a: "Yes. We build websites, SEO and LinkedIn presence for IT and consulting firms selling to clients in the UK, US and Gulf, including AEO and GEO so they appear in AI search." },
-      { q: "How long does SEO take in Islamabad?", a: "Local service searches usually move within 2 to 3 months and bring steady leads by months 4 to 6. International keywords take longer and depend on content and links." },
+      { q: "Which channel should an Islamabad business start with?", a: "If people already search for your service, start with Google Search ads and a clear landing page, and build SEO alongside them. If you sell something visual, such as food, fashion or interiors, start with Instagram and Facebook. We recommend one channel first and add the next once the numbers are clear." },
       { q: "Do you also cover Rawalpindi?", a: "Yes. Most Islamabad campaigns also target Rawalpindi, Bahria Town and DHA, and we have a dedicated Rawalpindi page with local details." },
       { q: "Do you have an office in Islamabad?", a: "Our office is in Sahiwal. We work with Islamabad clients online with scheduled calls, monthly reports and review meetings." },
     ],
@@ -217,7 +217,7 @@ export const PK_LANDINGS: Landing[] = [
     local: {
       heading: "Digital marketing in Islamabad: what works",
       paragraphs: [
-        "Islamabad is Pakistan's capital and home to IT and software houses, consultancies, NGOs and embassies, private hospitals, universities and a fast-growing restaurant and retail scene. 'SEO services in Islamabad' is searched about 1,300 times a month, and many of these buyers are companies, not just consumers.",
+        "Islamabad is Pakistan's capital and home to IT and software houses, consultancies, NGOs and embassies, private hospitals, universities and a fast-growing restaurant and retail scene. 'Digital marketing agency in Islamabad' is searched about 720 times a month, and many of these buyers are companies, not just consumers.",
         "That changes the approach. B2B and professional clients judge you on your website, your reviews and whether you appear when they search, so SEO, Google Search ads and a credible site come first. For restaurants, cafés and retail in sectors such as F-6, F-7 and Blue Area, Google Maps and Instagram matter more.",
         "Many Islamabad firms also sell abroad. We help them rank and appear in AI answers for UK, US and Gulf searches, not only for local ones.",
       ],

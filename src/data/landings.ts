@@ -1,6 +1,7 @@
 /**
  * City and country landing pages (/agency/[slug]).
- * Pakistan cities and Qatar live in ./landings-pk.ts; Gulf, UK and US hubs below.
+ * Pakistan cities and Qatar live in ./landings-pk.ts; city SEO pages and Riyadh
+ * in ./landings-seo.ts; Gulf, UK and US hubs below.
  *
  * Each of these is a dedicated, conversion-focused page tuned for a specific
  * city/country so ad relevance (and therefore Quality Score) is high and the
@@ -10,6 +11,7 @@
  */
 import { STARTING_PRICE } from "./services";
 import { PK_LANDINGS, QATAR_LANDING } from "./landings-pk";
+import { SEO_LANDINGS, RIYADH_LANDING } from "./landings-seo";
 
 export interface Landing {
   slug: string;
@@ -37,11 +39,26 @@ export interface Landing {
   /** A concrete first-90-days plan, shown instead of the generic 4-step process. */
   plan?: { heading: string; intro: string; steps: { when: string; title: string; items: string[] }[] };
   /** A neutral comparison of the buyer's options, rendered as a table. */
-  compare?: { heading: string; intro: string; columns: string[]; rows: { label: string; cells: string[] }[] };
+  compare?: LandingTable;
+  /** Set on single-service pages, so headings and schema name SEO, not all of digital marketing. */
+  focus?: "seo";
+  /** Local search demand by business type, with its source and date. */
+  demand?: LandingTable & { source: string };
+  /** Sibling pages, linked from the local section with their own names. */
+  related?: { href: string; label: string; text: string }[];
+}
+
+export interface LandingTable {
+  heading: string;
+  intro: string;
+  columns: string[];
+  rows: { label: string; cells: string[] }[];
 }
 
 export const LANDINGS: Landing[] = [
   ...PK_LANDINGS,
+  ...SEO_LANDINGS,
+  RIYADH_LANDING,
   {
     slug: "digital-marketing-agency-dubai",
     city: "Dubai",

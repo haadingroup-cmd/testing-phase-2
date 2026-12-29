@@ -10,7 +10,7 @@ const base = 'https://www.haadinglobal.com'
 // Real content-edit dates only (never the build time). Add an entry when a
 // page's content changes meaningfully, so lastmod stays trustworthy.
 const EDITED: Record<string, string> = {
-  '/services/seo': '2026-12-13',
+  '/services/seo': '2026-12-29',
   '/services/web-development': '2026-12-13',
   '/services/shopify': '2026-12-13',
   '/services/meta-ads': '2026-12-13',
@@ -23,7 +23,7 @@ const EDITED: Record<string, string> = {
   '/services/tiktok-ads': '2026-12-13',
   '/services/graphic-design': '2026-12-13',
   '/team': '2026-12-13',
-  '/': '2026-12-13',
+  '/': '2026-12-29',
   '/about': '2026-12-13',
   '/services': '2026-12-13',
   '/portfolio': '2026-12-13',
@@ -37,8 +37,11 @@ const EDITED: Record<string, string> = {
   '/white-label-seo': '2026-12-25',
   '/agency/digital-marketing-agency-sahiwal': '2026-12-22',
   '/agency/digital-marketing-agency-lahore': '2026-12-22',
-  '/agency/digital-marketing-agency-karachi': '2026-12-22',
-  '/agency/digital-marketing-agency-islamabad': '2026-12-22',
+  '/agency/digital-marketing-agency-karachi': '2026-12-29',
+  '/agency/digital-marketing-agency-islamabad': '2026-12-29',
+  '/agency/seo-services-islamabad': '2026-12-29',
+  '/agency/seo-services-karachi': '2026-12-29',
+  '/agency/digital-marketing-agency-riyadh': '2026-12-29',
   '/agency/digital-marketing-agency-rawalpindi': '2026-12-22',
   '/agency/digital-marketing-agency-faisalabad': '2026-12-22',
   '/agency/digital-marketing-agency-multan': '2026-12-22',
