@@ -914,6 +914,8 @@ export const BLOG_POSTS = [
 <h2>Realistic timeline</h2>
 <p>Local SEO isn't instant, but it moves faster than national SEO — most small businesses see meaningful movement in local pack rankings within 6-10 weeks of consistent work, assuming the fundamentals (NAP, reviews, citations) are handled correctly from day one.</p>
 
+<p>In a big city, search demand and competition change a lot by business type. Our pages on <a href="/agency/seo-services-karachi">SEO services in Karachi</a> and <a href="/agency/seo-services-islamabad">SEO services in Islamabad</a> show what people search for there and how hard each search is.</p>
+
 <p>Want your local presence audited for free? <a href="/consultation">Book a free consultation</a> and we'll tell you exactly what's holding your Google ranking back.</p>
 `,
   },
@@ -1198,7 +1200,7 @@ export const BLOG_POSTS = [
 <h2>The bottom line</h2>
 <p>Pick the agency that gives you the most specific, verifiable answers — not the one with the boldest promises. Real access to your own data, a named reference client, and an honest timeline will tell you more than any pitch deck.</p>
 
-<p>Want an honest look at what SEO would actually take for your business? <a href="/services/seo">See our SEO service</a> or <a href="/consultation">book a free consultation</a> — we'll show you real dashboards, not just slides.</p>
+<p>Want an honest look at what SEO would actually take for your business? <a href="/services/seo">See our SEO service</a>, read our local plans for <a href="/agency/seo-services-islamabad">Islamabad</a> and <a href="/agency/seo-services-karachi">Karachi</a>, or <a href="/consultation">book a free consultation</a> — we'll show you real dashboards, not just slides.</p>
 `,
   },
   {

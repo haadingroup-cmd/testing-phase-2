@@ -15,7 +15,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import WhatsAppCTA from "@/components/common/WhatsAppCTA";
 
 export const metadata: Metadata = {
-  title: { absolute: "HaadinGlobal — Digital Marketing, SEO & Web Agency" },
+  title: { absolute: "Digital Marketing Agency in Pakistan & Gulf | HaadinGlobal" },
   description:
     "SEO, Meta & Google Ads, websites, Shopify stores and full social media management for brands in Pakistan, Saudi Arabia, the UAE, the UK and the USA.",
   alternates: { canonical: "https://www.haadinglobal.com" },

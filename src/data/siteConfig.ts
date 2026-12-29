@@ -92,6 +92,7 @@ export const FOOTER_SERVICES = [
 export const FOOTER_AREAS = {
   international: [
     { label: "Saudi Arabia", href: "/agency/digital-marketing-agency-saudi-arabia" },
+    { label: "Riyadh", href: "/agency/digital-marketing-agency-riyadh" },
     { label: "Dubai, UAE", href: "/agency/digital-marketing-agency-dubai" },
     { label: "Qatar", href: "/agency/digital-marketing-agency-qatar" },
     { label: "United Kingdom", href: "/agency/digital-marketing-agency-uk" },
@@ -111,5 +112,7 @@ export const FOOTER_AREAS = {
     { label: "Okara", href: "/agency/digital-marketing-agency-okara" },
     { label: "Jhang", href: "/agency/digital-marketing-agency-jhang" },
     { label: "Pakpattan", href: "/agency/digital-marketing-agency-pakpattan" },
+    { label: "SEO Islamabad", href: "/agency/seo-services-islamabad" },
+    { label: "SEO Karachi", href: "/agency/seo-services-karachi" },
   ],
 } as const;

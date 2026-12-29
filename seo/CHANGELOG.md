@@ -1,5 +1,29 @@
 # SEO changelog
 
+## 2026-12-29 — Batch 14 (three pages for low-difficulty searches)
+**Why:** the 2026-12-29 check found almost no rankings outside the brand name. These searches have real demand and little competition (Semrush):
+
+| Search | Searches a month | Difficulty | Page |
+|---|---|---|---|
+| seo services in islamabad | 1,300 | 19 | `/agency/seo-services-islamabad` |
+| seo services in karachi | 590 | 11 | `/agency/seo-services-karachi` |
+| digital marketing agency riyadh | 390 | 11 | `/agency/digital-marketing-agency-riyadh` |
+| digital marketing agency in pakistan | 320 | 8 | Homepage title |
+
+**Added**
+- The three pages. Each has its own local section, FAQs, 90-day plan or comparison, and a table of local search demand with source and date. The Riyadh table compares Arabic and English demand.
+- New optional fields on city pages: `focus`, `demand` and `related`.
+
+**Changed**
+- The Islamabad and Karachi hubs now target "digital marketing agency in …" and link to the SEO pages, so two pages don't compete for one search.
+- Homepage title: "Digital Marketing Agency in Pakistan & Gulf | HaadinGlobal".
+- Links to the new pages from the hubs, `/services/seo`, two blog posts, the footer, the sitemap and llms.txt.
+
+**Watch:** Search Console position for the Islamabad and Karachi hubs over four weeks. If the hubs lose more than the new pages gain, revert the hub titles.
+
+**Owner action:** request indexing for the three new pages.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-25 — Batch 13 (deep audit, benchmark against ranking agencies)
 Evidence and owner tasks: `seo/BENCHMARK-2026-12-25.md`.
 
