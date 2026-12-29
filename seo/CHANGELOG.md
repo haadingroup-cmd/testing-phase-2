@@ -1,5 +1,11 @@
 # SEO changelog
 
+## 2026-12-29 — New IndexNow key
+**Why:** a direct check on 2026-12-29 showed Bing rejecting our submissions with HTTP 403 `UserForbiddedToAccessSite`, although the key file loads correctly. Submissions after production builds may have been failing too, because the script only logs the result.
+**Changed:** new key in `scripts/indexnow.mjs` and its key file in `public/`.
+**Check after deploy:** submit one URL by hand. If Bing still answers 403, add the site in Bing Webmaster Tools (import from Search Console).
+**Rollback:** revert the merge commit.
+
 ## 2026-12-29 — Batch 14 (three pages for low-difficulty searches)
 **Why:** the 2026-12-29 check found almost no rankings outside the brand name. These searches have real demand and little competition (Semrush):
 
