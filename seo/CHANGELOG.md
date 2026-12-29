@@ -1,5 +1,22 @@
 # SEO changelog
 
+## 2026-12-29 — Batch 15 (from the 29 Dec Search Console and Bing data)
+**What the data says** (Google, 28 days to 27 Dec compared with 28 days to 20 Dec from the previous export):
+- Clicks 40 (was 31), impressions 1,257 (was 1,117), about 45 impressions a day. 29 of the 40 clicks go to the homepage.
+- 56 pages indexed, 28 not. "Discovered – currently not indexed" went from 15 to 17. On 22 Dec that list held 10 of the 12 service pages, never crawled. They have links from every page, so the site is not blocking them.
+- Multan is the closest to page one: 144 impressions, average position 13.6, no clicks.
+- Bing, 90 days: 64 impressions, 1 click. Single pages were submitted there as sitemaps, and `sitemap.xml` was not in the list.
+
+**Added**
+- `/agency/software-house-sahiwal` for "software house in sahiwal" (320 searches a month, difficulty 13): our own city, with the school and ISP systems as real examples.
+
+**Changed**
+- Multan page: title and H1 match the main search, new 90-day plan, two new FAQs.
+- City pages link to all twelve services and to every other Pakistan city page (they linked to six of each).
+
+**Owner action:** request indexing for the new pages and the uncrawled service pages; submit `sitemap.xml` in Bing.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-29 — New IndexNow key
 **Why:** a direct check on 2026-12-29 showed Bing rejecting our submissions with HTTP 403 `UserForbiddedToAccessSite`, although the key file loads correctly. Submissions after production builds may have been failing too, because the script only logs the result.
 **Changed:** new key in `scripts/indexnow.mjs` and its key file in `public/`.

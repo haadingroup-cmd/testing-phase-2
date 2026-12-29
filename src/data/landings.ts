@@ -40,8 +40,8 @@ export interface Landing {
   plan?: { heading: string; intro: string; steps: { when: string; title: string; items: string[] }[] };
   /** A neutral comparison of the buyer's options, rendered as a table. */
   compare?: LandingTable;
-  /** Set on single-service pages, so headings and schema name SEO, not all of digital marketing. */
-  focus?: "seo";
+  /** Set on single-service pages, so headings and schema name that service, not all of digital marketing. */
+  focus?: "seo" | "software";
   /** Local search demand by business type, with its source and date. */
   demand?: LandingTable & { source: string };
   /** Sibling pages, linked from the local section with their own names. */

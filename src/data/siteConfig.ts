@@ -112,6 +112,7 @@ export const FOOTER_AREAS = {
     { label: "Okara", href: "/agency/digital-marketing-agency-okara" },
     { label: "Jhang", href: "/agency/digital-marketing-agency-jhang" },
     { label: "Pakpattan", href: "/agency/digital-marketing-agency-pakpattan" },
+    { label: "Software House Sahiwal", href: "/agency/software-house-sahiwal" },
     { label: "SEO Islamabad", href: "/agency/seo-services-islamabad" },
     { label: "SEO Karachi", href: "/agency/seo-services-karachi" },
   ],

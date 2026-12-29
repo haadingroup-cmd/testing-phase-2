@@ -4,6 +4,7 @@
  * - "seo services in islamabad" 1,300/mo, KD 19
  * - "seo services in karachi" 590/mo, KD 11 (+ "seo expert in karachi" 590)
  * - "digital marketing agency riyadh" 390/mo, KD 11
+ * - "software house in sahiwal" 320/mo, KD 13 (our own city, real software work)
  *
  * The Islamabad and Karachi hubs target "digital marketing agency in …" and
  * link here for SEO, so the two pages don't compete for the same search.
@@ -16,6 +17,9 @@ import { SERVICES, STARTING_PRICE } from "./services";
 const seo = SERVICES.find((s) => s.id === "seo")!;
 const SEO_PKR = `PKR ${seo.pricePkr.toLocaleString("en-US")}`;
 const SEO_USD = `$${seo.priceUsd.toLocaleString("en-US")}`;
+const fromPkr = (id: string) => `PKR ${SERVICES.find((s) => s.id === id)!.pricePkr.toLocaleString("en-US")}`;
+const WEB_PKR = fromPkr("web-development");
+const SHOPIFY_PKR = fromPkr("shopify");
 const DEMAND_COLUMNS = ["Searches a month", "Difficulty (0–100)", "What it takes to rank"];
 
 export const SEO_LANDINGS: Landing[] = [
@@ -170,6 +174,74 @@ export const SEO_LANDINGS: Landing[] = [
       { href: "/agency/digital-marketing-agency-karachi", label: "Digital marketing agency in Karachi", text: "Meta Ads, Google Ads, Shopify stores and social media for Karachi brands." },
       { href: "/blog/shopify-seo-rank-store-google-2026", label: "Shopify SEO guide", text: "How to get store collections and products ranking." },
       { href: "/blog/seo-vs-paid-ads-which-first-2026", label: "SEO or paid ads first?", text: "How to split a small budget between the two." },
+    ],
+  },
+  /* ─────────────── SOFTWARE HOUSE · SAHIWAL ─────────────── */
+  {
+    slug: "software-house-sahiwal",
+    focus: "software",
+    city: "Sahiwal",
+    country: "Pakistan",
+    countryCode: "PK",
+    currency: "PKR",
+    headline: "Software House in Sahiwal",
+    subhead:
+      "HaadinGlobal is a software house and digital agency in Sahiwal, near Pakpattan Chowk Flyover. We build websites, online stores, school and ISP management systems and WhatsApp automation, and the same team can then bring you customers through SEO and ads.",
+    metaTitle: "Software House in Sahiwal: Websites & Portals",
+    metaDescription:
+      "Software house in Sahiwal for websites, Shopify stores, school and ISP management systems and WhatsApp automation. Visit our office or ask for a free plan.",
+    heroPoints: ["Office in Sahiwal, meet in person", "School and ISP systems already built", "You own the software and the data", "Websites, stores and marketing in one team"],
+    painPoints: [
+      { problem: "Your records live in registers and Excel files", solution: "We replace them with one system where staff can find a student, customer or bill in seconds and you can see the totals." },
+      { problem: "The developer disappeared after payment", solution: "You get a written scope, a demo at each stage, and an office in Sahiwal you can walk into." },
+      { problem: "Ready-made software doesn't fit how you work", solution: "We build around your own steps, forms and reports, and leave out the screens nobody will use." },
+    ],
+    services: [
+      { name: "Custom Software & Portals", desc: "Management systems for schools, internet providers, offices and shops, with separate logins for staff and managers." },
+      { name: "Website Development", desc: "Business websites and landing pages in Next.js and React, fast on mobile and ready for Google." },
+      { name: "Shopify & Online Stores", desc: "Stores with cash on delivery, clear product pages and WhatsApp ordering." },
+      { name: "WhatsApp & AI Automation", desc: "Automatic replies, lead follow-up and connections between your website, sheets and CRM." },
+      { name: "SEO After Launch", desc: "A new website needs to be found. We set up Search Console, page titles and your Google Business Profile." },
+      { name: "Branding & Interface Design", desc: "Logo, colours and clean screens your staff can learn quickly." },
+    ],
+    faqs: [
+      { q: "Where is your software house in Sahiwal?", a: "Our office is at Pakpattan Chowk Flyover, near New Bulbul Hotel, Canal View Town, Sahiwal 57000. We are open Monday to Saturday, 9 AM to 5 PM. Message us on WhatsApp at +92 305 4782677 before you visit, so the right person is available." },
+      { q: "What software have you built?", a: "A school management system for Royal International School System in Multan (admissions, classes, students and dashboards) and a management portal for an internet service provider in Sahiwal (customers, packages and billing). Both are private systems, and we can show a live demo on request." },
+      { q: "How much does a website or software cost?", a: `Business websites start at ${WEB_PKR} and Shopify stores at ${SHOPIFY_PKR}, both one-time. Custom software depends on the number of screens, users and reports, so we quote it in writing after a free call.` },
+      { q: "Who owns the code and the data?", a: "You do. The software, the data and the accounts are handed over in your name when the project is complete." },
+      { q: "Do you offer jobs or internships in Sahiwal?", a: "Open roles, such as Next.js developer and graphic designer, are listed on our careers page with the way to apply. If your role isn't there, you can still send your CV and links to your work." },
+      { q: "Do you work with clients outside Sahiwal?", a: "Yes. We have built a school system for a client in Multan, a digital catalogue for a Sialkot manufacturer, online stores for Saudi brands and a website for a Dubai company. We work by video call and WhatsApp, and take projects from Okara, Pakpattan and other nearby cities too." },
+    ],
+    priceNote: `Websites from ${WEB_PKR} one-time · software quoted after a free call`,
+    local: {
+      heading: "Software for Sahiwal's schools, shops and service companies",
+      paragraphs: [
+        "Most organisations in Sahiwal don't need a huge system. A school needs admissions, classes and student records in one place. An internet provider needs customers, packages and monthly bills. A distributor needs stock and outstanding payments. We start with the one task that wastes the most time, build that first, and add the rest after your staff are using it.",
+        "Working with a local software house has a practical advantage: we can sit with the person who fills in the registers today and copy how the work is really done. Training is easier too, because it can happen at your office or ours.",
+        "We are also a marketing agency. If your new website or store needs customers, the same team can handle Google, Facebook and WhatsApp, so you don't have to explain your business twice.",
+      ],
+    },
+    industriesHeading: "Systems we build",
+    industries: [
+      { name: "Schools & academies", detail: "Admissions, classes, student records and dashboards. We built this for Royal International School System." },
+      { name: "Internet service providers", detail: "Customers, packages and billing in one dashboard. We built this for a Sahiwal ISP." },
+      { name: "Shops & distributors", detail: "Stock, orders and customer balances, built to match your process." },
+      { name: "Clinics & offices", detail: "Appointments, customer records and simple reports for the owner." },
+    ],
+    plan: {
+      heading: "How a software project runs",
+      intro: "You see working screens early, so changes are cheap. We agree the dates with you once the scope is clear.",
+      steps: [
+        { when: "Step 1", title: "Understand and write the scope", items: ["Free meeting at our office or on a video call", "List of screens, users and reports", "Fixed scope and price in writing"] },
+        { when: "Step 2", title: "Build and show", items: ["Main screen first, with your real examples", "Demo at each stage and your changes noted", "Testing on phones and office computers"] },
+        { when: "Step 3", title: "Launch and hand over", items: ["Your existing records moved in", "Staff training", "Logins, code and data handed over in your name"] },
+      ],
+    },
+    areas: ["Sahiwal city", "Farid Town", "Canal View Town", "Chichawatni", "Harappa", "Okara", "Pakpattan", "Arifwala"],
+    related: [
+      { href: "/portfolio", label: "Our projects", text: "The school system, ISP portal, stores and websites we have built." },
+      { href: "/agency/digital-marketing-agency-sahiwal", label: "Digital marketing in Sahiwal", text: "Google Maps, SEO and ads for local businesses." },
+      { href: "/careers", label: "Careers at HaadinGlobal", text: "Open developer, design and marketing roles." },
     ],
   },
 ];

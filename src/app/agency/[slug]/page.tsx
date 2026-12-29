@@ -91,6 +91,24 @@ function serviceCardHref(name: string): string | null {
   return null;
 }
 
+/** Wording for single-service pages (`focus` in the landing data). */
+const FOCUS = {
+  seo: {
+    service: "SEO services",
+    serviceType: "Search engine optimization",
+    formTitle: "Get a Free SEO Review",
+    formText: "Send your website address. We'll reply within 24 hours with what to fix first.",
+    servicesTitle: "What Our SEO Work Covers",
+  },
+  software: {
+    service: "Software and web development",
+    serviceType: "Software development",
+    formTitle: "Tell Us What You Want to Build",
+    formText: "Describe the website or system you need. We'll reply within 24 hours.",
+    servicesTitle: "What Our Software Team Builds",
+  },
+} as const;
+
 /** Table with a swipe hint on phones; `highlightLast` marks our own column in comparisons. */
 function DataTable({ table, highlightLast = false }: { table: LandingTable; highlightLast?: boolean }) {
   return (
@@ -130,9 +148,9 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
   // "the UK" reads well in prose ("Grow in the UK") but not as an adjective ("your UK business").
   const place = l.city.replace(/^the /, "");
   const headlineCut = l.headline.includes(l.city) ? l.headline.lastIndexOf(l.city) : -1;
-  const isSeo = l.focus === "seo";
+  const focus = l.focus ? FOCUS[l.focus] : null;
   // Sibling cities only: the same city's other page is linked from `related`.
-  const nearby = LANDINGS.filter((o) => o.countryCode === l.countryCode && o.city !== l.city && !o.focus).slice(0, 6);
+  const nearby = LANDINGS.filter((o) => o.countryCode === l.countryCode && o.city !== l.city && !o.focus).slice(0, 12);
   const countryName = SCHEMA_COUNTRY[l.country] ?? l.country;
   const isCity = l.city !== l.country && !l.city.startsWith("the ");
   // Gulf visitors care most about Gulf proof: link the Saudi case studies.
@@ -144,8 +162,8 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
       {
         // A service HaadinGlobal provides to this market, not a separate office.
         "@type": "Service",
-        name: isSeo ? `SEO services in ${place}` : `Digital marketing services in ${place}`,
-        serviceType: isSeo ? "Search engine optimization" : "Digital marketing",
+        name: focus ? `${focus.service} in ${place}` : `Digital marketing services in ${place}`,
+        serviceType: focus?.serviceType ?? "Digital marketing",
         description: l.metaDescription,
         url: `https://www.haadinglobal.com/agency/${l.slug}`,
         provider: { "@id": "https://www.haadinglobal.com/#org" },
@@ -165,7 +183,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.haadinglobal.com" },
-          { "@type": "ListItem", position: 2, name: isSeo ? `SEO Services in ${l.city}` : `Digital Marketing Agency in ${l.city}`, item: `https://www.haadinglobal.com/agency/${l.slug}` },
+          { "@type": "ListItem", position: 2, name: focus ? l.headline : `Digital Marketing Agency in ${l.city}`, item: `https://www.haadinglobal.com/agency/${l.slug}` },
         ],
       },
     ],
@@ -205,15 +223,15 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-5 text-slate-400 text-sm">
-                <span className="flex items-center gap-1.5"><Shield size={14} className="text-red-400" /> Month-to-month plans</span>
+                <span className="flex items-center gap-1.5"><Shield size={14} className="text-red-400" /> {l.focus === "software" ? "Written scope and price" : "Month-to-month plans"}</span>
                 <span className="flex items-center gap-1.5"><Clock size={14} className="text-red-400" /> Reply within 24 hours</span>
               </div>
             </div>
 
             {/* Lead form — the conversion point */}
             <div className="card p-6 md:p-8">
-              <h2 className="font-bold text-white text-xl mb-1">{isSeo ? "Get a Free SEO Review" : "Get a Free Strategy Session"}</h2>
-              <p className="text-slate-400 text-sm mb-5">{isSeo ? "Send your website address. We'll reply within 24 hours with what to fix first." : "Tell us about your business — we'll reply within 24 hours with a plan."}</p>
+              <h2 className="font-bold text-white text-xl mb-1">{focus?.formTitle ?? "Get a Free Strategy Session"}</h2>
+              <p className="text-slate-400 text-sm mb-5">{focus?.formText ?? "Tell us about your business — we'll reply within 24 hours with a plan."}</p>
               <LandingLeadForm source={l.slug} city={l.city} priceNote={l.priceNote} />
             </div>
           </div>
@@ -310,7 +328,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
         <div className="container">
           <div className="text-center mb-12">
             <div className="label mb-4">What We Do</div>
-            <h2 className="font-display font-black text-white text-3xl">{isSeo ? "What Our SEO Work Covers" : "Everything to Grow Your Business"}</h2>
+            <h2 className="font-display font-black text-white text-3xl">{focus?.servicesTitle ?? "Everything to Grow Your Business"}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {l.services.map((s) => {
@@ -447,7 +465,7 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
       <section className="py-14 bg-[#030306] border-t border-white/8">
         <div className="container max-w-4xl mx-auto text-center">
           <p className="text-slate-500 text-xs uppercase tracking-widest font-semibold mb-5">
-            Also Serving Nearby Cities
+            {l.countryCode === "PK" ? "Also Serving These Cities" : "Also Serving"}
           </p>
           <div className="flex flex-wrap justify-center gap-2.5">
             {nearby.map((o) => (
@@ -478,6 +496,12 @@ export default function LandingPage({ params }: { params: { slug: string } }) {
               { slug: "social-media", name: "Social Media" },
               { slug: "web-development", name: "Web Development" },
               { slug: "shopify", name: "Shopify" },
+              { slug: "tiktok-ads", name: "TikTok Ads" },
+              { slug: "ai-automation", name: "AI Automation" },
+              { slug: "youtube-channel-management", name: "YouTube Management" },
+              { slug: "content-writing", name: "Content Writing" },
+              { slug: "branding", name: "Branding" },
+              { slug: "graphic-design", name: "Graphic Design" },
             ].map((sv) => (
               <Link
                 key={sv.slug}
