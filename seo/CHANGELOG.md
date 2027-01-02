@@ -1,5 +1,19 @@
 # SEO changelog
 
+## 2027-01-02 — January check-in
+**Fixed (live bug since 1 January)**
+- The footer year came from the visitor's clock, but static pages were built in 2026. React found "2026" in the HTML and "2027" in the browser, threw hydration errors #418/#423/#425 and rebuilt every page that uses the site footer. The light theme was lost (pages turned dark) and live homepage Lighthouse performance fell from 87 (29 Dec) to 57–65. The year no longer breaks hydration, and the fallback theme is now light.
+
+**Blog, 6 posts updated with new facts** (`updated` set to 2 Jan 2027, sources linked in each post): AI search, SEO and AEO trends, Meta Ads ROAS, YouTube automation, TikTok vs Meta Ads, Shopify vs WordPress.
+**Blog, 12 evergreen posts**: the year was removed from titles, descriptions or text. Their dates did not change, because the advice did not. URLs are unchanged everywhere.
+**Also:** 9 cover images redrawn to match the new titles; the year removed from the free checklist (PDF and homepage).
+**Layout:** blog cover images keep their 1200×630 shape, so the title on them is no longer cut off on phones.
+**Not changed:** the three price guides (Pakistan, UAE, website cost) still say 2026 until the owner confirms 2027 prices.
+
+**Semrush Position Tracking** (campaign 32494085_6044095), position now and at the start of the period: haadinglobal 1 (1), digital marketing agency in sahiwal 17 (20), seo services in sahiwal 17 (32), digital marketing agency in multan 27 (22). Not in the top 100: digital marketing agency in pakistan, seo services in lahore, seo services in islamabad, digital marketing agency qatar, meta ads agency pakistan, how long does seo take.
+**IndexNow note:** Bing still answers 403 to direct submissions with the new key; submitting through yandex.com/indexnow works, and Bing Webmaster Tools listed all 83 URLs on 29 Dec.
+**Rollback:** revert the merge commit.
+
 ## 2026-12-29 — Batch 15 (from the 29 Dec Search Console and Bing data)
 **What the data says** (Google, 28 days to 27 Dec compared with 28 days to 20 Dec from the previous export):
 - Clicks 40 (was 31), impressions 1,257 (was 1,117), about 45 impressions a day. 29 of the 40 clicks go to the homepage.
