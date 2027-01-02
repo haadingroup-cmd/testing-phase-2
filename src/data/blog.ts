@@ -1,3 +1,18 @@
+import { SERVICES } from "./services";
+
+// Our own starting prices, read from the service data so the price guides always match /pricing.
+const svc = (id: string) => SERVICES.find((s) => s.id === id)!;
+// \u00a0 is a no-break space: it keeps a price on one line in narrow phone columns.
+const pkr = (id: string) => `PKR\u00a0${svc(id).pricePkr.toLocaleString("en-US")}`;
+const usd = (id: string) => `$${svc(id).priceUsd.toLocaleString("en-US")}`;
+/** The dirham is pegged at 3.6725 to the US dollar; rounded to the nearest AED 10. */
+const aed = (id: string) => `AED\u00a0${(Math.round((svc(id).priceUsd * 3.6725) / 10) * 10).toLocaleString("en-US")}`;
+const per = (id: string) => (svc(id).billing === "monthly" ? "a\u00a0month" : "one\u2011time");
+const META_START_SPEND = 30000;
+const metaStartTotal = `PKR ${(svc("meta-ads").pricePkr + META_START_SPEND).toLocaleString("en-US")}`;
+const priceRows = (rows: [string, string, string][], price: (id: string) => string) =>
+  rows.map(([id, name, note]) => `<tr><td>${name}</td><td>${price(id)}<br>${per(id)}</td><td>${note}</td></tr>`).join("\n");
+
 export const BLOG_POSTS = [
   {
     slug: "how-to-rank-in-ai-search-2026",
@@ -218,18 +233,19 @@ export const BLOG_POSTS = [
   },
   {
     slug: "digital-marketing-cost-dubai-uae",
-    title: "How Much Does Digital Marketing Cost in Dubai & the UAE? (2026 Guide)",
-    seoTitle: "Digital Marketing Cost in Dubai & the UAE (2026)",
-    excerpt: "Real 2026 price ranges for SEO, Meta Ads, Google Ads and web development in Dubai and across the UAE — in AED and USD — plus how to budget so you get leads without overpaying.",
-    metaDescription: "Real 2026 prices for SEO, Meta Ads, Google Ads and web development in Dubai and the UAE, in AED and USD, plus how to budget without overpaying.",
+    title: "How Much Does Digital Marketing Cost in Dubai & the UAE? (2027 Guide)",
+    seoTitle: "Digital Marketing Cost in Dubai & the UAE (2027)",
+    excerpt: "2027 price ranges for SEO, Meta Ads, Google Ads and web development in Dubai and across the UAE — in AED and USD — plus how to budget so you get leads without overpaying.",
+    metaDescription: "2027 prices for SEO, Meta Ads, Google Ads and websites in Dubai and the UAE, in AED and USD: local ranges, our own rates and how to budget.",
     category: "Guides",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
+    updated: "Jan 2, 2027",
     readTime: "9 min",
     image: "/images/blog-digital-marketing-cost-dubai-uae.png",
     tags: ["Pricing","Dubai","UAE","Digital Marketing"],
     content: `
-<p>If you run a business in Dubai, Abu Dhabi or anywhere in the UAE and you're weighing up digital marketing, the first question is almost always: <strong>how much does it actually cost?</strong> The UAE is one of the most competitive — and most rewarding — markets in the region, so prices vary widely. In this 2026 guide we give you real price ranges in <strong>AED and USD</strong>, explain what pushes the cost up or down, and show you how to budget so you generate leads without wasting money.</p>
+<p>If you run a business in Dubai, Abu Dhabi or anywhere in the UAE and you're weighing up digital marketing, the first question is almost always: <strong>how much does it actually cost?</strong> The UAE is one of the most competitive — and most rewarding — markets in the region, so prices vary widely. In this 2027 guide we give you price ranges in <strong>AED and USD</strong>, explain what pushes the cost up or down, and show you how to budget so you generate leads without wasting money.</p>
 
 <h2>First, separate two very different numbers</h2>
 <p>The most common mistake UAE business owners make is confusing these two:</p>
@@ -239,8 +255,8 @@ export const BLOG_POSTS = [
 </ul>
 <p>Example: if you spend AED 8,000/month on Meta ads and pay an agency AED 4,000 to manage them, your total is AED 12,000 — but only AED 8,000 reaches customers. Always ask which number a quote refers to before you compare offers.</p>
 
-<h2>Typical digital marketing cost in the UAE (2026)</h2>
-<p>Realistic monthly management-fee ranges for the UAE market. Prices depend on scope, industry and how competitive your niche is:</p>
+<h2>Typical digital marketing cost in the UAE (2027)</h2>
+<p>These monthly management-fee ranges are our estimates for agencies and staff based in the UAE, not survey figures. Use them to check whether a quote is in the normal zone. Prices depend on scope, industry and how competitive your niche is:</p>
 <ul>
 <li><strong>Freelancer:</strong> AED 1,500 – 5,000/month (≈ $400 – $1,360). Affordable, but quality and reliability vary a lot.</li>
 <li><strong>Boutique / small agency:</strong> AED 4,000 – 15,000/month (≈ $1,090 – $4,080). A team covering strategy, ads, content and reporting.</li>
@@ -260,6 +276,23 @@ export const BLOG_POSTS = [
 <h3>Social media management</h3>
 <p>AED 2,500 – 9,000/month for content, posting and community management — often bilingual (English + Arabic) for the UAE audience.</p>
 
+<h2>What a remote agency costs: our own prices</h2>
+<p>You can also hire a team outside the UAE, which usually costs less because salaries and office rent are lower. We are an example: HaadinGlobal works with UAE clients from Sahiwal, Pakistan, by video call and WhatsApp. These are our starting prices for 2027. For ads, the price is our management fee and the ad budget is separate.</p>
+<table>
+<thead><tr><th>Service</th><th>Starts at</th><th>What moves it up</th></tr></thead>
+<tbody>
+${priceRows([
+  ["seo", "SEO", "English and Arabic pages, tougher competitors"],
+  ["meta-ads", "Meta Ads", "Bigger ad budget, more campaigns and creatives"],
+  ["google-ads", "Google Ads", "More campaigns, several languages"],
+  ["social-media", "Social media", "More platforms, Arabic content, replies to messages"],
+  ["web-development", "Business website", "Number of pages, Arabic version, booking features"],
+  ["shopify", "Shopify store", "Custom design, number of products, integrations"],
+], (id) => `${usd(id)}<br>≈\u00a0${aed(id)}`)}
+</tbody>
+</table>
+<p>There is a trade-off: a remote team can't walk into your shop or film on site every week. If you need that, a Dubai-based agency or a local freelancer for filming is the better choice.</p>
+
 <h2>What makes the price go up or down?</h2>
 <ul>
 <li><strong>Competition</strong> — real estate, legal, medical and e-commerce need bigger budgets than local services.</li>
@@ -270,7 +303,7 @@ export const BLOG_POSTS = [
 </ul>
 
 <h2>How much should a UAE small business budget?</h2>
-<p>A practical starting point for most Dubai/UAE SMBs is <strong>AED 10,000 – 25,000/month all-in</strong> (management + ad spend) on a single strong channel, held consistently for at least 3 months. That's usually enough to generate a steady flow of qualified leads while you learn what converts — then you scale what works.</p>
+<p>With a UAE-based agency, a practical starting point for most SMBs is <strong>AED 10,000 – 25,000/month all-in</strong> (management + ad spend) on a single strong channel, held consistently for at least 3 months. That's usually enough to generate a steady flow of qualified leads while you learn what converts — then you scale what works.</p>
 
 <h2>How to budget the smart way</h2>
 <ul>
@@ -282,7 +315,7 @@ export const BLOG_POSTS = [
 <p>Cheap marketing that brings no customers is the most expensive kind. The goal isn't the lowest price — it's the best return on every dirham.</p>
 
 <h2>The bottom line</h2>
-<p>In 2026, expect to invest from a few thousand dirhams a month as a small business up to AED 15,000+ for full-service growth in the UAE. What matters most isn't the number — it's whether that spend is turning into real leads and sales you can measure.</p>
+<p>In 2027, expect to invest from a few thousand dirhams a month as a small business up to AED 15,000+ for full-service growth with an agency based in the UAE. What matters most isn't the number — it's whether that spend is turning into real leads and sales you can measure.</p>
 
 <p>Want a clear, no-pressure breakdown for your specific business and market? <a href="/consultation">Book a free consultation</a> with HaadinGlobal and we'll map out exactly what you'd need — and what it would cost — to start generating leads in Dubai and across the UAE.</p>
 `,
@@ -503,18 +536,36 @@ export const BLOG_POSTS = [
   },
   {
     slug: "digital-marketing-cost-pakistan",
-    title: "How Much Does Digital Marketing Cost in Pakistan? (2026 Guide)",
-    seoTitle: "Digital Marketing Cost in Pakistan (2026 Guide)",
-    excerpt: "A clear, honest breakdown of what SEO, Meta Ads, Google Ads and web development actually cost in Pakistan in 2026 — plus how to budget so you don't overpay.",
-    metaDescription: "What SEO, Meta Ads, Google Ads and web development cost in Pakistan in 2026, with real price ranges and how to budget so you don't overpay.",
+    title: "How Much Does Digital Marketing Cost in Pakistan? (2027 Guide)",
+    seoTitle: "Digital Marketing Cost in Pakistan (2027 Guide)",
+    excerpt: "A clear, honest breakdown of what SEO, Meta Ads, Google Ads and web development actually cost in Pakistan in 2027 — plus how to budget so you don't overpay.",
+    metaDescription: "What SEO, Meta Ads, Google Ads and web development cost in Pakistan in 2027: our own published prices, typical market ranges and how to budget.",
     category: "Guides",
     author: "Muhammad Haseeb",
     date: "Aug 6, 2026",
+    updated: "Jan 2, 2027",
     readTime: "8 min",
     image: "/images/blog-digital-marketing-cost-pakistan.png",
     tags: ["Pricing","Digital Marketing","Pakistan"],
     content: `
-<p>If you run a business in Pakistan and you're considering digital marketing, the first question is almost always the same: <strong>how much does it actually cost?</strong> The honest answer is "it depends" — but that isn't helpful on its own. So in this guide we'll give you real, up-to-date price ranges for 2026, explain what drives the cost up or down, and show you how to budget so you get results without overpaying.</p>
+<p>If you run a business in Pakistan and you're considering digital marketing, the first question is almost always the same: <strong>how much does it actually cost?</strong> The honest answer is "it depends" — but that isn't helpful on its own. So in this guide we'll show you our own prices for 2027, give you typical market ranges, explain what drives the cost up or down, and show you how to budget so you get results without overpaying.</p>
+
+<h2>Short answer: a real price list for 2027</h2>
+<p>These are the starting prices HaadinGlobal charges clients in Pakistan, the same as on our <a href="/pricing">pricing page</a>. For ads, the price is our management fee. The ad budget is separate and goes straight to Meta, Google or TikTok.</p>
+<table>
+<thead><tr><th>Service</th><th>Starts at</th><th>What moves it up</th></tr></thead>
+<tbody>
+${priceRows([
+  ["seo", "SEO", "More pages, more cities, tougher competitors"],
+  ["meta-ads", "Meta Ads", "Bigger ad budget, more campaigns and creatives"],
+  ["google-ads", "Google Ads", "More campaigns, Shopping ads, several languages"],
+  ["tiktok-ads", "TikTok Ads", "Number of videos tested each month"],
+  ["social-media", "Social media", "More platforms, more posts, replies to messages"],
+  ["web-development", "Business website", "Number of pages, booking or payment features"],
+  ["shopify", "Shopify store", "Custom design, number of products, integrations"],
+], pkr)}
+</tbody>
+</table>
 
 <h2>Two costs you must separate: management fee vs ad budget</h2>
 <p>The single biggest mistake business owners make is mixing up these two numbers:</p>
@@ -524,8 +575,8 @@ export const BLOG_POSTS = [
 </ul>
 <p>For example, if you spend PKR 50,000/month on Facebook ads and pay an agency PKR 30,000 to manage them, your total is PKR 80,000 — but only PKR 50,000 reaches customers. Always ask which number a quote refers to.</p>
 
-<h2>Typical digital marketing cost in Pakistan (2026)</h2>
-<p>Here are realistic monthly management-fee ranges for the Pakistani market. Prices vary by city, experience and scope:</p>
+<h2>Typical digital marketing cost in Pakistan (2027)</h2>
+<p>The ranges below are our estimates for the wider market, not survey figures. Use them to check whether a quote is in the normal zone. Prices vary by city, experience and scope:</p>
 <ul>
 <li><strong>Freelancer:</strong> PKR 15,000 – 50,000/month. Affordable, but quality and reliability vary widely.</li>
 <li><strong>Small agency:</strong> PKR 40,000 – 150,000/month. A team handling strategy, ads, content and reporting.</li>
@@ -537,11 +588,11 @@ export const BLOG_POSTS = [
 <h3>SEO (Search Engine Optimization)</h3>
 <p>Typically PKR 25,000 – 120,000/month. SEO is a long-term investment that builds free organic traffic over 3–6 months. Beware cheap "guaranteed #1 ranking" offers — that's usually a red flag.</p>
 <h3>Meta Ads (Facebook &amp; Instagram)</h3>
-<p>Management from PKR 20,000 – 80,000/month, plus your ad budget (many small businesses start with PKR 30,000–50,000/month in ad spend). Great for fast leads and sales.</p>
+<p>Usually PKR 15,000 – 80,000/month for management, plus your ad budget (many small businesses start with PKR 30,000–50,000/month in ad spend). Great for fast leads and sales.</p>
 <h3>Google Ads</h3>
-<p>Management from PKR 25,000 – 90,000/month plus ad budget. Best for capturing customers who are actively searching for what you sell.</p>
+<p>Usually PKR 25,000 – 90,000/month for management, plus ad budget. Best for capturing customers who are actively searching for what you sell.</p>
 <h3>Website / Shopify development</h3>
-<p>A one-time cost: PKR 40,000 – 150,000 for a professional business website; PKR 80,000 – 300,000+ for a full Shopify or custom e-commerce store. For a full breakdown, see <a href="/blog/website-development-cost-pakistan-2026">website development cost in Pakistan</a>.</p>
+<p>A one-time cost: PKR 40,000 – 150,000 for a professional business website; online stores run from about PKR 25,000 for a simple Shopify setup to PKR 80,000 – 300,000+ for a custom-designed store with many products and integrations. For a full breakdown, see <a href="/blog/website-development-cost-pakistan-2026">website development cost in Pakistan</a>.</p>
 <h3>Social media management</h3>
 <p>PKR 20,000 – 70,000/month for content, posting and community management across platforms.</p>
 
@@ -563,7 +614,7 @@ export const BLOG_POSTS = [
 </ul>
 
 <h2>Frequently asked questions</h2>
-<p><strong>What's the minimum budget to start?</strong> Many Pakistani small businesses start effectively with around PKR 50,000–80,000/month total (management + ad budget) on a single channel.</p>
+<p><strong>What's the minimum budget to start?</strong> Plan for about PKR 45,000–80,000 a month in total on a single channel. For example, our Meta Ads management from ${pkr("meta-ads")} plus PKR 30,000 of ad spend comes to ${metaStartTotal} a month.</p>
 <p><strong>Is SEO or paid ads better?</strong> Paid ads bring faster results; SEO brings cheaper, lasting traffic over time. Most growing businesses eventually use both.</p>
 <p><strong>Why do prices vary so much?</strong> Because "digital marketing" covers everything from a single boosted post to a complete growth system. Always match the price to a clear scope.</p>
 
@@ -1263,12 +1314,13 @@ export const BLOG_POSTS = [
   },
   {
     slug: "website-development-cost-pakistan-2026",
-    title: "Website Development Cost in Pakistan: A 2026 Pricing Guide",
+    title: "Website Development Cost in Pakistan: A 2027 Pricing Guide",
     excerpt: "From a simple brochure site to a custom web app — what actually drives website development cost in Pakistan, realistic price ranges, and the hidden costs freelancers often don't mention.",
-    metaDescription: "What drives website development cost in Pakistan in 2026: realistic price ranges from brochure sites to web apps, plus the hidden costs.",
+    metaDescription: "What drives website development cost in Pakistan in 2027: price ranges from brochure sites to web apps, our own rates and the hidden costs.",
     category: "Guides",
     author: "HaadinGlobal Team",
     date: "Sep 18, 2026",
+    updated: "Jan 2, 2027",
     readTime: "7 min",
     image: "/images/shopify-scale.png",
     tags: ["Web Development","Pricing","Pakistan","Guides"],
@@ -1284,18 +1336,23 @@ export const BLOG_POSTS = [
 <li><strong>Content</strong> — whether you're supplying copy and images, or the agency needs to write and source them, changes the timeline and cost.</li>
 </ul>
 
-<h2>Realistic price ranges in Pakistan (2026)</h2>
+<h2>Realistic price ranges in Pakistan (2027)</h2>
+<p>These are our estimates for the wider market, not survey figures:</p>
 <ul>
 <li><strong>Simple brochure/business website (5-8 pages):</strong> roughly PKR 40,000-120,000, depending on design complexity.</li>
-<li><strong>Shopify or WooCommerce store:</strong> roughly PKR 80,000-250,000+, depending on the number of products, custom design work, and integrations (payment gateways, shipping, inventory).</li>
+<li><strong>Shopify or WooCommerce store:</strong> from about PKR 25,000 for a simple store on a ready-made theme, and roughly PKR 80,000-250,000+ once you add custom design, many products and integrations (payment gateways, shipping, inventory).</li>
 <li><strong>Custom-built website or web app (Next.js/React, custom backend):</strong> typically starts higher — from around PKR 150,000 upward — because it's built specifically for your business rather than assembled from a template.</li>
 <li><strong>Ongoing maintenance:</strong> budget separately for hosting, domain renewal, and updates — often overlooked in the initial quote.</li>
 </ul>
+<h3>What we charge</h3>
+<p>Our own starting prices, the same as on our <a href="/pricing">pricing page</a>: a business website from <strong>${pkr("web-development")}</strong> and a Shopify store from <strong>${pkr("shopify")}</strong>, both one-time. Management systems and portals are quoted after a call; see our <a href="/agency/software-house-sahiwal">software house page</a> for examples.</p>
+
 <p>Freelancer quotes far below these ranges are common — and sometimes fine for a very simple one-off page. But for anything a business depends on for leads or sales, unusually low prices usually mean template reuse, no testing across devices, and little to no post-launch support.</p>
 
 <h2>Hidden costs to ask about upfront</h2>
 <ul>
 <li>Hosting and domain — are they included, or billed separately (and by whom, annually)?</li>
+<li>The Shopify subscription, paid to Shopify and not to your developer. Its <a href="https://www.shopify.com/pk/pricing" rel="noopener" target="_blank">Pakistan pricing page</a> lists the Basic plan at US$25 a month, or US$19 a month if you pay for the year (checked January 2027)</li>
 <li>Stock photography or custom photography/videography</li>
 <li>Third-party plugins or apps with their own subscription fees (common on Shopify and WordPress)</li>
 <li>Post-launch support — how many rounds of revisions, and what happens if something breaks after launch?</li>
