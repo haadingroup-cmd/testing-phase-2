@@ -135,14 +135,14 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <div className="container relative z-10 max-w-3xl mx-auto">
           <div className="label mb-5">{post.category}</div>
           <h1 className="font-display font-black text-white text-3xl md:text-4xl mb-5">{post.title}</h1>
-          <div className="flex items-center gap-4 text-sm text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-400">
             <span>By <Link href={authorPage(post.author)} className="text-slate-300 hover:underline">{post.author}</Link></span><span>·</span><span>{post.date}</span>{post.updated && <><span>·</span><span>Updated {post.updated}</span></>}<span>·</span><span>{post.readTime} read</span>
           </div>
         </div>
       </section>
       <section className="py-12 bg-[#030306]">
         <div className="container max-w-3xl mx-auto">
-          <div className="relative h-64 w-full rounded-2xl overflow-hidden mb-10">
+          <div className="relative aspect-[1200/630] w-full rounded-2xl overflow-hidden mb-10">
             <Image src={post.image} alt={post.title} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover"/>
           </div>
           <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed blog-body">

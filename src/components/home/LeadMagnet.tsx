@@ -6,7 +6,7 @@ import { insertLead, SUPABASE_READY } from "@/lib/leads";
 import { trackLead } from "@/lib/trackLead";
 
 /**
- * Top-of-funnel lead magnet: a free "2026 Digital Marketing Audit Checklist"
+ * Top-of-funnel lead magnet: a free "Digital Marketing Audit Checklist"
  * PDF in exchange for name + email. Captures visitors who aren't ready to book
  * a call yet. Leads save into the CRM (Supabase `leads`) and fire a Formspree
  * alert — same pipeline as every other form. On success the PDF is revealed
@@ -39,7 +39,7 @@ export default function LeadMagnet() {
       try {
         const { error } = await insertLead({
           name, email, phone: "", service: "Audit Checklist",
-          message: "Downloaded the free 2026 Digital Marketing Audit Checklist",
+          message: "Downloaded the free Digital Marketing Audit Checklist",
           source: "lead-magnet", status: "new",
         });
         if (!error) saved = true;
@@ -79,7 +79,7 @@ export default function LeadMagnet() {
               <FileText size={13} /> FREE DOWNLOAD
             </div>
             <h2 className="font-display font-black text-white text-2xl md:text-3xl mb-4 leading-tight">
-              The 2026 Digital Marketing <span className="gradient-text">Audit Checklist</span>
+              The Digital Marketing <span className="gradient-text">Audit Checklist</span>
             </h2>
             <p className="text-slate-400 leading-relaxed mb-6 text-sm">
               A practical, 40-point checklist to audit your own website, SEO, Google presence, ads and lead funnel — and spot the quick wins that grow your business. No fluff, built by our team.

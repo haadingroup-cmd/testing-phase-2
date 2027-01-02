@@ -171,7 +171,10 @@ export default function Footer() {
 
       <div className="border-t border-white/8">
         <div className="container pt-5 pb-28 md:pb-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {year} HaadinGlobal. All rights reserved.</p>
+          {/* Static pages keep the year they were built in until the next deploy. Without
+              suppressHydrationWarning, React rebuilds the whole page (and loses the saved theme)
+              for every visitor from 1 January. */}
+          <p>© <span suppressHydrationWarning>{year}</span> HaadinGlobal. All rights reserved.</p>
           <nav aria-label="Legal" className="flex items-center gap-5">
             <Link href="/privacy-policy" className="inline-block py-1.5 hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="inline-block py-1.5 hover:text-white transition-colors">Terms &amp; Conditions</Link>

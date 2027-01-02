@@ -1,20 +1,20 @@
 export const BLOG_POSTS = [
   {
     slug: "how-to-rank-in-ai-search-2026",
-    title: "How to Show Up in AI Search (ChatGPT, Perplexity & Google AI) in 2026",
-    seoTitle: "How to Show Up in ChatGPT & Google AI Answers (2026)",
-    excerpt: "AI answers now sit alongside search results. Learn how AEO and GEO work in 2026 — and the practical steps that make your business easier for ChatGPT, Perplexity, Gemini and Google's AI Overviews to find and cite.",
+    title: "How to Show Up in AI Search (ChatGPT, Perplexity & Google AI) in 2027",
+    seoTitle: "How to Show Up in ChatGPT & Google AI Answers (2027)",
+    excerpt: "AI answers now sit alongside search results. Learn how AEO and GEO work in 2027 — and the practical steps that make your business easier for ChatGPT, Perplexity, Gemini and Google's AI Overviews to find and cite.",
     // Shorter than the excerpt: search engines truncate descriptions past ~160 chars.
-    metaDescription: "How AEO and GEO work in 2026, and practical steps that make your business easier for ChatGPT, Perplexity and Google AI Overviews to find and cite.",
+    metaDescription: "How AEO and GEO work in 2027, and practical steps that make your business easier for ChatGPT, Perplexity and Google AI Overviews to find and cite.",
     category: "AI & AEO",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
-    updated: "Oct 10, 2026",
+    updated: "Jan 2, 2027",
     readTime: "9 min",
     image: "/images/blog-how-to-rank-in-ai-search-2026.png",
     tags: ["AEO","GEO","AI Search","SEO"],
     content: `
-<p>More and more people no longer scroll through ten blue links — they ask ChatGPT, Perplexity or Google's AI Overview and take the answer they're given. If your business isn't mentioned in that answer, you're invisible to a fast-growing slice of your market. This is where <strong>AEO (Answer Engine Optimisation)</strong> and <strong>GEO (Generative Engine Optimisation)</strong> come in. Here's how to win in 2026.</p>
+<p>More and more people no longer scroll through ten blue links — they ask ChatGPT, Perplexity or Google's AI Overview and take the answer they're given. If your business isn't mentioned in that answer, you're invisible to a fast-growing slice of your market. This is where <strong>AEO (Answer Engine Optimisation)</strong> and <strong>GEO (Generative Engine Optimisation)</strong> come in. Here's what to do about it in 2027.</p>
 
 <h2>What are AEO and GEO?</h2>
 <ul>
@@ -31,6 +31,9 @@ export const BLOG_POSTS = [
 <li><strong>Claude and Perplexity</strong> also publish separate search, training and user-request agents. Check each provider's current documentation before writing rules.</li>
 </ul>
 <p>Allowing training crawlers is a content-policy decision, not a requirement for appearing in AI search. An <strong>llms.txt</strong> file is optional: Google says it doesn't use it, and it won't help or hurt your Google rankings. We keep one on our site as a plain summary, but it is not where visibility comes from.</p>
+
+<h3>Check Google's on/off switch</h3>
+<p>Since 31 August 2026 every site in Search Console has a setting called <strong>Search generative AI</strong> (under Settings). Sites are included by default. If someone has set yours to "Exclude", your pages can't be shown or linked in AI Overviews or AI Mode, whatever else you do. It takes a minute to check.</p>
 
 <h2>2. Write content that answers real questions directly</h2>
 <p>AI loves clear, self-contained answers. For every important question your customers ask:</p>
@@ -50,16 +53,19 @@ export const BLOG_POSTS = [
 <h2>5. Keep your facts consistent everywhere</h2>
 <p>Your services, location, contact details and key claims should match across your website, Google Business Profile, directories and social profiles. Contradictory information makes AI engines uncertain — and uncertain engines stay silent about you.</p>
 
-<h2>6. Test it — literally ask the AI</h2>
+<h2>6. Test it, then measure it</h2>
 <p>Open ChatGPT, Perplexity and Google, and ask the questions your customers would ("best digital marketing agency in Dubai for small business"). See who gets named. That gap between where you are and who's being recommended is your AEO/GEO roadmap.</p>
+<p>Then look at the numbers. Search Console's <strong>Generative AI performance report</strong> shows impressions, clicks and click-through rate from AI Overviews and AI Mode, by page, country, device and date. It counts the two features together, and it leaves out the Gemini app. If you can't see the report, your site usually hasn't had enough AI impressions yet.</p>
 
 <h2>The bottom line</h2>
-<p>AI search isn't replacing SEO — it builds on it. The businesses most likely to be cited in 2026 are crawlable, answer real questions clearly, publish original evidence (case studies, data, real examples), keep their business facts consistent, and earn genuine mentions. Nobody can guarantee an AI recommendation, but these steps make you a stronger candidate. In Google Search Console, the Generative AI performance report shows how your pages appear in Google's AI features.</p>
+<p>AI search isn't replacing SEO — it builds on it. The businesses most likely to be cited in 2027 are crawlable, answer real questions clearly, publish original evidence (case studies, data, real examples), keep their business facts consistent, and earn genuine mentions. Nobody can guarantee an AI recommendation, but these steps make you a stronger candidate.</p>
 
 <h2>Sources</h2>
 <ul>
 <li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener" target="_blank">Google Search Central — AI features and your website</a></li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener" target="_blank">Google Search Central — Optimizing for generative AI in Search</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139" rel="noopener" target="_blank">Search Console Help — Generative AI performance report</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16908024" rel="noopener" target="_blank">Search Console Help — Search generative AI control</a></li>
 <li><a href="https://developers.openai.com/api/docs/bots" rel="noopener" target="_blank">OpenAI — Overview of OpenAI crawlers</a></li>
 </ul>
 
@@ -69,8 +75,8 @@ export const BLOG_POSTS = [
   {
     slug: "seo-vs-paid-ads-which-first-2026",
     title: "SEO vs Paid Ads: Which Should You Invest In First?",
-    excerpt: "SEO or paid ads — where should your first marketing budget go in 2026? A clear breakdown of speed, cost, longevity and risk, so you can choose the right starting point for your business.",
-    metaDescription: "SEO or paid ads first? Compare speed, cost, longevity and risk to choose where your first marketing budget should go in 2026.",
+    excerpt: "SEO or paid ads — where should your first marketing budget go? A clear breakdown of speed, cost, longevity and risk, so you can choose the right starting point for your business.",
+    metaDescription: "SEO or paid ads first? Compare speed, cost, longevity and risk to choose where your first marketing budget should go.",
     category: "Growth",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -124,7 +130,7 @@ export const BLOG_POSTS = [
   {
     slug: "why-your-website-isnt-getting-leads",
     title: "Why Your Website Isn't Getting Leads (and 7 Fixes That Work)",
-    excerpt: "Getting traffic but no enquiries? Here are the 7 most common reasons a website fails to convert visitors into leads in 2026 — and exactly how to fix each one.",
+    excerpt: "Getting traffic but no enquiries? Here are the 7 most common reasons a website fails to convert visitors into leads — and exactly how to fix each one.",
     category: "Conversion",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -163,10 +169,10 @@ export const BLOG_POSTS = [
   },
   {
     slug: "digital-marketing-uk-small-business-2026",
-    title: "Digital Marketing for UK Small Businesses: A 2026 Starter Guide",
-    seoTitle: "Digital Marketing for UK Small Businesses (2026)",
-    excerpt: "A practical 2026 starter guide to digital marketing for UK small businesses — which channels to prioritise, realistic budgets, and how to get more local and online customers.",
-    metaDescription: "A 2026 starter guide to digital marketing for UK small businesses: which channels to prioritise, realistic budgets and how to win more customers.",
+    title: "Digital Marketing for UK Small Businesses: A Starter Guide",
+    seoTitle: "Digital Marketing for UK Small Businesses: Starter Guide",
+    excerpt: "A practical starter guide to digital marketing for UK small businesses — which channels to prioritise, realistic budgets, and how to get more local and online customers.",
+    metaDescription: "A starter guide to digital marketing for UK small businesses: which channels to prioritise, realistic budgets and how to win more customers.",
     category: "Guides",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -174,7 +180,7 @@ export const BLOG_POSTS = [
     image: "/images/blog-digital-marketing-uk-small-business-2026.png",
     tags: ["UK","Small Business","Digital Marketing","Local SEO"],
     content: `
-<p>For a UK small business, digital marketing can feel overwhelming — too many channels, too much jargon, and plenty of agencies happy to take your money. This starter guide cuts through it: what actually matters in 2026, where to start, and roughly what to budget.</p>
+<p>For a UK small business, digital marketing can feel overwhelming — too many channels, too much jargon, and plenty of agencies happy to take your money. This starter guide cuts through it: what actually matters, where to start, and roughly what to budget.</p>
 
 <h2>Start with the foundations, not the tactics</h2>
 <p>Before ads or social media, get these right:</p>
@@ -283,10 +289,10 @@ export const BLOG_POSTS = [
   },
   {
     slug: "meta-ads-vs-google-ads-2026",
-    title: "Meta Ads vs Google Ads: Which Is Better for Your Business in 2026?",
-    seoTitle: "Meta Ads vs Google Ads: Which Is Better in 2026?",
-    excerpt: "A no-hype comparison of Meta Ads and Google Ads in 2026 — how each one works, what they cost, who they're best for, and how to choose (or combine) them to get more leads and sales.",
-    metaDescription: "Meta Ads vs Google Ads in 2026: how each works, what they cost, who they suit, and how to choose or combine them for more leads and sales.",
+    title: "Meta Ads vs Google Ads: Which Is Better for Your Business?",
+    seoTitle: "Meta Ads vs Google Ads: Which Is Better?",
+    excerpt: "A no-hype comparison of Meta Ads and Google Ads — how each one works, what they cost, who they're best for, and how to choose (or combine) them to get more leads and sales.",
+    metaDescription: "Meta Ads vs Google Ads: how each works, what they cost, who they suit, and how to choose or combine them for more leads and sales.",
     category: "Paid Ads",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -294,7 +300,7 @@ export const BLOG_POSTS = [
     image: "/images/blog-meta-ads-vs-google-ads-2026.png",
     tags: ["Meta Ads","Google Ads","PPC","Lead Generation"],
     content: `
-<p>"Should I run Meta Ads or Google Ads?" is one of the most common questions business owners ask us — and the honest answer is that they do two different jobs. One creates demand; the other captures it. In this 2026 guide we break down how each platform actually works, what they cost, who they suit best, and how to decide where your first budget should go.</p>
+<p>"Should I run Meta Ads or Google Ads?" is one of the most common questions business owners ask us — and the honest answer is that they do two different jobs. One creates demand; the other captures it. In this guide we break down how each platform actually works, what they cost, who they suit best, and how to decide where your first budget should go.</p>
 
 <h2>The core difference: demand capture vs demand creation</h2>
 <p>This one idea explains almost everything else:</p>
@@ -339,10 +345,10 @@ export const BLOG_POSTS = [
   },
   {
     slug: "local-seo-google-business-profile-uae-2026",
-    title: "Local SEO for UAE Businesses: The 2026 Google Business Profile Guide",
+    title: "Local SEO for UAE Businesses: Google Business Profile Guide",
     seoTitle: "Local SEO in the UAE: Google Business Profile Guide",
-    excerpt: "How UAE businesses show up in Google Maps and 'near me' searches in 2026 — a practical Google Business Profile and local SEO guide to win more calls, direction requests and walk-ins.",
-    metaDescription: "How UAE businesses rank in Google Maps and 'near me' searches in 2026: a Google Business Profile and local SEO guide for more calls and visits.",
+    excerpt: "How UAE businesses show up in Google Maps and 'near me' searches — a practical Google Business Profile and local SEO guide to win more calls, direction requests and walk-ins.",
+    metaDescription: "How UAE businesses rank in Google Maps and 'near me' searches: a Google Business Profile and local SEO guide for more calls and visits.",
     category: "SEO",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -350,7 +356,7 @@ export const BLOG_POSTS = [
     image: "/images/blog-local-seo-google-business-profile-uae-2026.png",
     tags: ["Local SEO","Google Business Profile","UAE","Dubai"],
     content: `
-<p>When someone in Dubai searches "salon near me" or "AC repair Abu Dhabi", Google shows a map with three businesses at the top — the <strong>local pack</strong>. Those three get the majority of the calls and visits. Getting your business into that pack is what local SEO is all about, and it starts with your Google Business Profile. Here's how to do it right in 2026.</p>
+<p>When someone in Dubai searches "salon near me" or "AC repair Abu Dhabi", Google shows a map with three businesses at the top — the <strong>local pack</strong>. Those three get the majority of the calls and visits. Getting your business into that pack is what local SEO is all about, and it starts with your Google Business Profile. Here's how to do it right.</p>
 
 <h2>Step 1: Claim and fully complete your Google Business Profile</h2>
 <p>An incomplete profile simply won't rank. Fill in <strong>every</strong> field:</p>
@@ -365,7 +371,7 @@ export const BLOG_POSTS = [
 <p>Google matches searches to categories. A "dental clinic" won't rank for "orthodontist" unless that's set. List your real services with short, keyword-honest descriptions — no stuffing.</p>
 
 <h2>Step 3: Reviews are your local ranking engine</h2>
-<p>Reviews are one of the strongest local ranking and trust signals. In 2026:</p>
+<p>Reviews are one of the strongest local ranking and trust signals:</p>
 <ul>
 <li>Ask every customer for an honest review, not only the happy ones (Google treats asking only satisfied customers as review gating). A simple WhatsApp link makes it effortless.</li>
 <li>Reply to <strong>every</strong> review, positive or negative, professionally.</li>
@@ -396,9 +402,9 @@ export const BLOG_POSTS = [
   },
   {
     slug: "shopify-seo-rank-store-google-2026",
-    title: "Shopify SEO: How to Rank Your Store on Google in 2026",
-    excerpt: "A practical Shopify SEO guide for 2026 — the store structure, product-page optimisation, technical fixes and content strategy that bring free, buyer-ready traffic to your store.",
-    metaDescription: "A 2026 Shopify SEO guide: store structure, product-page optimisation, technical fixes and content that bring free, buyer-ready traffic.",
+    title: "Shopify SEO: How to Rank Your Store on Google",
+    excerpt: "A practical Shopify SEO guide — the store structure, product-page optimisation, technical fixes and content strategy that bring free, buyer-ready traffic to your store.",
+    metaDescription: "A Shopify SEO guide: store structure, product-page optimisation, technical fixes and content that bring free, buyer-ready traffic.",
     category: "SEO",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -406,7 +412,7 @@ export const BLOG_POSTS = [
     image: "/images/blog-shopify-seo-rank-store-google-2026.png",
     tags: ["Shopify","SEO","eCommerce","Conversion"],
     content: `
-<p>Paid ads bring instant sales, but they stop the moment you stop paying. Shopify SEO is the opposite — it builds a stream of free, buyer-ready traffic that compounds over time. The problem is that most Shopify stores are set up to sell, not to rank. Here's how to fix that in 2026.</p>
+<p>Paid ads bring instant sales, but they stop the moment you stop paying. Shopify SEO is the opposite — it builds a stream of free, buyer-ready traffic that compounds over time. The problem is that most Shopify stores are set up to sell, not to rank. Here's how to fix that.</p>
 
 <h2>1. Get your store structure right</h2>
 <p>Google (and shoppers) should understand your store in seconds. Use a clean, logical structure:</p>
@@ -449,9 +455,9 @@ export const BLOG_POSTS = [
   },
   {
     slug: "how-to-get-more-leads-2026-playbook",
-    title: "How to Get More Leads for Your Business: A 2026 Playbook",
-    excerpt: "A step-by-step 2026 playbook for generating more qualified leads — from your offer and website to ads, SEO and follow-up — so you can grow predictably instead of relying on referrals.",
-    metaDescription: "A step-by-step 2026 playbook for more qualified leads, from your offer and website to ads, SEO and follow-up, so growth doesn't rely on referrals.",
+    title: "How to Get More Leads for Your Business: A Step-by-Step Playbook",
+    excerpt: "A step-by-step playbook for generating more qualified leads — from your offer and website to ads, SEO and follow-up — so you can grow predictably instead of relying on referrals.",
+    metaDescription: "A step-by-step playbook for more qualified leads, from your offer and website to ads, SEO and follow-up, so growth doesn't rely on referrals.",
     category: "Growth",
     author: "HaadinGlobal Team",
     date: "Sep 5, 2026",
@@ -459,7 +465,7 @@ export const BLOG_POSTS = [
     image: "/images/blog-how-to-get-more-leads-2026-playbook.png",
     tags: ["Lead Generation","Growth","Marketing Strategy","Funnels"],
     content: `
-<p>Most businesses don't have a traffic problem — they have a <strong>conversion and consistency</strong> problem. Leads come in bursts from referrals, then dry up. This 2026 playbook lays out a simple, repeatable system to generate qualified leads on demand, whether you're a local service business or a B2B company.</p>
+<p>Most businesses don't have a traffic problem — they have a <strong>conversion and consistency</strong> problem. Leads come in bursts from referrals, then dry up. This playbook lays out a simple, repeatable system to generate qualified leads on demand, whether you're a local service business or a B2B company.</p>
 
 <h2>Step 1: Sharpen your offer</h2>
 <p>Before spending a dirham on marketing, get your offer right. A strong offer answers three questions instantly: <strong>what do I get, why should I trust you, and why act now?</strong> A clear, specific offer ("Free 30-minute strategy call — leave with a plan whether you hire us or not") beats a vague "contact us" every time.</p>
@@ -566,19 +572,21 @@ export const BLOG_POSTS = [
   },
   {
     slug: "seo-trends-2025",
-    title: "Latest SEO & AEO Trends for 2026: AI Search, AEO and GEO",
-    excerpt: "AI Overviews, zero-click search and answer engines are rewriting the rules. Here are the 10 shifts every business must prepare for in 2026 to stay visible.",
+    title: "Latest SEO & AEO Trends for 2027: AI Search, AEO and GEO",
+    seoTitle: "Latest AEO & SEO Trends for 2027: AI Search",
+    metaDescription: "The latest AEO and SEO trends for 2027: AI Overviews, AI Mode clicks in Search Console, entity clarity and local intent, and what to do about each.",
+    excerpt: "AI Overviews, zero-click search and answer engines are rewriting the rules. Here are the 10 shifts every business must prepare for in 2027 to stay visible.",
     category: "SEO",
     author: "Muhammad Haseeb",
     date: "Jul 31, 2026",
-    updated: "Dec 13, 2026",
+    updated: "Jan 2, 2027",
     readTime: "8 min",
     image: "/images/blog-seo-trends-2025.png",
     tags: ["SEO","AEO","GEO","AI"],
     content: `
-<p>Search changed more between 2024 and 2026 than in the entire decade before it. AI Overviews, chatbots and answer engines now sit between your business and your customers. If you still think of SEO as simply "rank #1 on Google," you're optimising for a world that is disappearing. Here are the 10 trends defining SEO in 2026 — and what to do about each.</p>
+<p>Search changed more between 2024 and 2026 than in the entire decade before it. AI Overviews, chatbots and answer engines now sit between your business and your customers. If you still think of SEO as simply "rank #1 on Google," you're optimising for a world that is disappearing. Here are the 10 trends defining SEO in 2027 — and what to do about each.</p>
 
-<h2>Latest AEO trends from 2025 to 2026, at a glance</h2>
+<h2>Latest AEO trends from 2025 to 2027, at a glance</h2>
 <p><strong>Short answer:</strong> answer engine optimisation (AEO) moved from "win the featured snippet" to "be the source AI answers quote and recommend". The trends that matter most:</p>
 <ul>
 <li><strong>AI answers on more searches:</strong> Google's AI Overviews and AI Mode now answer many questions directly, so fewer, better-qualified clicks reach websites.</li>
@@ -586,12 +594,20 @@ export const BLOG_POSTS = [
 <li><strong>Answer-first writing:</strong> pages that open with a clear, quotable answer and then explain are easier for engines to lift.</li>
 <li><strong>Entity clarity:</strong> consistent business name, address, profiles and structured data (Organization, FAQPage, Service, Article) help engines know exactly who you are.</li>
 <li><strong>Brand mentions beyond your site:</strong> reviews, directory profiles, forums and press mentions shape which brands assistants such as ChatGPT, Gemini and Perplexity recommend.</li>
-<li><strong>Measuring AI visibility:</strong> Search Console's Performance report includes traffic from Google's AI features, and businesses now also track how often assistants mention them for their key questions.</li>
+<li><strong>Measuring AI visibility:</strong> Search Console now has its own report for AI Overviews and AI Mode, and businesses also track how often assistants mention them for their key questions.</li>
+</ul>
+
+<h2>What changed in the second half of 2026</h2>
+<ul>
+<li><strong>AI clicks can be measured.</strong> Search Console's Generative AI performance report reached every site by 31 August 2026. It now shows clicks and click-through rate as well as impressions for AI Overviews and AI Mode.</li>
+<li><strong>Sites can opt out.</strong> A "Search generative AI" setting in Search Console includes or excludes your whole site from these features. It is on by default, so check that nobody has switched it off.</li>
+<li><strong>Google has said what it thinks of AEO and GEO.</strong> Its guide for site owners calls them "still SEO": the same index and ranking systems decide which pages AI answers link to.</li>
+<li><strong>One page per question variation is a risk.</strong> The same guide warns that making separate pages for every way people might ask something, mainly to influence rankings or AI answers, breaks the scaled content abuse policy.</li>
 </ul>
 <p>The ten trends below explain each shift and what to do about it.</p>
 
 <h2>1. AI Overviews and zero-click search</h2>
-<p>For many simple questions, people now get an answer on the results page — from an AI Overview, a featured snippet or a knowledge panel — without clicking. Clicks still matter, but the goal also includes being a trustworthy source that these summaries link to. Track both: Search Console's Performance report includes impressions and clicks from Google's AI features, such as AI Overviews and AI Mode.</p>
+<p>For many simple questions, people now get an answer on the results page — from an AI Overview, a featured snippet or a knowledge panel — without clicking. Clicks still matter, but the goal also includes being a trustworthy source that these summaries link to. Track both: compare the normal Performance report with the Generative AI performance report, page by page.</p>
 
 <h2>2. AEO — Answer Engine Optimization</h2>
 <p>AEO means structuring content so engines like Google AI Overviews, ChatGPT and Perplexity can lift a clear, direct answer from it. Lead with the answer, then explain. Use question-based headings and short, quotable summaries near the top of each page.</p>
@@ -621,13 +637,15 @@ export const BLOG_POSTS = [
 <p>Through every algorithm shift, one thing holds true: content that genuinely helps a real person gets ranked and cited. Thin, mass-produced AI filler is being filtered out on every surface.</p>
 
 <h2>What this means for your business</h2>
-<p>SEO in 2026 isn't dead — it has expanded. You need traditional SEO to be found, plus AEO and GEO to survive the new answer layer. The businesses that blend all three will own visibility for years to come.</p>
+<p>SEO in 2027 isn't dead — it has expanded. You need traditional SEO to be found, plus AEO and GEO to survive the new answer layer. The businesses that blend all three will own visibility for years to come.</p>
 
-<p>Want a search strategy built for 2026? <a href="/consultation">Book a free consultation</a> with HaadinGlobal and we'll map out your SEO, AEO and GEO plan.</p>
+<p>Want a search strategy built for 2027? <a href="/consultation">Book a free consultation</a> with HaadinGlobal and we'll map out your SEO, AEO and GEO plan.</p>
 
 <h2>Sources</h2>
 <ul>
 <li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener" target="_blank">Google Search Central — AI features and your website</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139" rel="noopener" target="_blank">Search Console Help — Generative AI performance report</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16908024" rel="noopener" target="_blank">Search Console Help — Search generative AI control</a></li>
 <li><a href="https://developers.google.com/search/updates" rel="noopener" target="_blank">Google Search Central — Documentation updates (FAQ rich results)</a></li>
 <li><a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener" target="_blank">Google Search Central — Spam policies</a></li>
 </ul>
@@ -635,32 +653,35 @@ export const BLOG_POSTS = [
   },
   {
     slug: "meta-ads-roas-case-study",
-    title: "How to Achieve High ROAS with Meta Ads in 2026 (Strategy Guide)",
-    seoTitle: "How to Get High ROAS from Meta Ads in 2026",
-    excerpt: "The Meta Ads playbook has changed. Here's the 2026 strategy — Advantage+, creative volume and clean data — that actually drives strong return on ad spend.",
+    title: "How to Achieve High ROAS with Meta Ads in 2027 (Strategy Guide)",
+    seoTitle: "How to Get High ROAS from Meta Ads in 2027",
+    metaDescription: "A 2027 Meta Ads strategy for better return on ad spend: Advantage+ sales campaigns, varied creative, clean conversion data and honest ROAS checks.",
+    excerpt: "The Meta Ads playbook has changed. Here's the 2027 strategy — Advantage+ sales campaigns, varied creative and clean data — that actually drives strong return on ad spend.",
     category: "Paid Ads",
     author: "Muhammad Haseeb",
     date: "Jul 31, 2026",
+    updated: "Jan 2, 2027",
     readTime: "8 min",
     image: "/images/blog-meta-ads-roas-case-study.png",
     tags: ["Meta Ads","ROAS","Strategy"],
     content: `
-<p>The Meta Ads playbook that worked in 2023 will quietly drain your budget in 2026. Detailed interest targeting has been scaled back, the algorithm now handles most audience selection, and creative has become the single biggest lever on your return on ad spend (ROAS). Here's the strategy that actually works today.</p>
+<p>The Meta Ads playbook that worked in 2023 will quietly drain your budget in 2027. Detailed interest targeting has been scaled back, the algorithm now handles most audience selection, and creative has become the single biggest lever on your return on ad spend (ROAS). Here's the strategy that actually works today.</p>
 
 <h2>1. Let Advantage+ handle the targeting</h2>
-<p>In January 2026 Meta removed many manual targeting options — and for most advertisers that's fine, because broad targeting with Advantage+ Audience now usually beats tightly segmented audiences. Give the algorithm clean conversion data and a location, and let it find your buyers.</p>
+<p>In January 2026 Meta merged many detailed-targeting interests into broader groups, and campaigns still using the old options stopped delivering. For most advertisers that's fine: broad targeting with Advantage+ audience is the better place to start, and you can still test a narrower audience against it. Give the algorithm clean conversion data and a location, and let it find your buyers.</p>
 
-<h2>2. Make Advantage+ Shopping the core</h2>
-<p>For e-commerce, Advantage+ Shopping Campaigns should be your main revenue driver — often 70–80% of budget. Add a retargeting campaign (roughly 15–20%) for warm audiences, and a small testing campaign (5–10%) for new creative ideas.</p>
+<h2>2. Make Advantage+ sales campaigns the core</h2>
+<p>If a guide tells you to create an "Advantage+ Shopping campaign", it is out of date. Meta has replaced that campaign type with <strong>Advantage+ sales campaigns</strong>, one setup where budget, audience and placements are automated by default.</p>
+<p>For an online store, a common starting split is 70–80% of the budget in this campaign. Add a retargeting campaign (roughly 15–20%) for warm audiences, and a small testing campaign (5–10%) for new creative ideas. Then move the money to whatever your own sales numbers support.</p>
 
 <h2>3. Creative volume beats clever targeting</h2>
-<p>The algorithm now needs variety to optimise — often 15 to 50+ active creatives. It tests combinations no human would try, then scales the winners. One "perfect" ad is a bottleneck; a steady pipeline of creative is the real engine.</p>
+<p>The system needs variety to choose from: different hooks, formats and angles, not ten versions of one image. Larger accounts often run 15 or more active creatives. On a small budget, start with four to six different ideas so each one gets enough data. One "perfect" ad is a bottleneck; a steady pipeline of creative is the real engine.</p>
 
 <h2>4. Creative quality is the number one variable</h2>
-<p>Creative resonance now outweighs targeting, bidding and placement combined. Your ad has to attract the right buyer and repel the wrong one. Lead with a strong hook in the first three seconds, focus on the benefit, and design mobile-first vertical formats.</p>
+<p>With targeting and placements mostly automated, the ad itself does the work of finding buyers. It has to attract the right buyer and repel the wrong one. Lead with a strong hook in the first three seconds, focus on the benefit, and design mobile-first vertical formats.</p>
 
 <h2>5. Refresh before fatigue hits</h2>
-<p>Because winning ads get shown aggressively, creative fatigues faster in 2026 — plan fresh creative every 2–3 weeks. If frequency climbs above 3 and results dip, the fix is almost always new creative, not new targeting.</p>
+<p>Winning ads get shown heavily, so they wear out. On active budgets, plan fresh creative every 2–3 weeks. If frequency climbs above 3 and results dip, the fix is almost always new creative, not new targeting.</p>
 
 <h2>6. Feed the algorithm first-party data</h2>
 <p>Clean pixel events, the Conversions API (CAPI) and your own email and customer lists are now more valuable than third-party interests. Good data helps Meta exit the learning phase (around 50 conversions per week) and target far more efficiently.</p>
@@ -669,7 +690,13 @@ export const BLOG_POSTS = [
 <p>In-platform ROAS can over-report. Cross-check it against your actual sales, and for larger budgets run simple incrementality tests to understand the true causal impact of your spend.</p>
 
 <h2>The bottom line</h2>
-<p>Strong ROAS in 2026 comes from a simple loop: broad targeting, plenty of strong creative, clean data, and fast creative refreshes. Master that loop and Meta's AI does the heavy lifting for you.</p>
+<p>Strong ROAS in 2027 comes from a simple loop: broad targeting, plenty of strong creative, clean data, and fast creative refreshes. Master that loop and Meta's AI does the heavy lifting for you.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version24.0" rel="noopener" target="_blank">Meta for Developers — Marketing API v24.0 changes (detailed targeting, Advantage+)</a></li>
+<li><a href="https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/" rel="noopener" target="_blank">Meta for Developers — Advantage+ Shopping campaign deprecation</a></li>
+</ul>
 
 <p>Want this run properly for your business? <a href="/consultation">Book a free consultation</a> and we'll build a Meta Ads plan around your goals and budget.</p>
 `,
@@ -740,17 +767,18 @@ export const BLOG_POSTS = [
   },
   {
     slug: "youtube-automation-2025",
-    title: "YouTube Automation in 2026: How Faceless Channels Really Work",
+    title: "YouTube Automation in 2027: How Faceless Channels Really Work",
     seoTitle: "YouTube Automation: How Faceless Channels Work",
-    excerpt: "An honest, hype-free look at faceless YouTube channels in 2026 — how they work, what they cost, the risks, and whether they're still worth starting.",
+    excerpt: "An honest, hype-free look at faceless YouTube channels in 2027 — how they work, what they cost, the risks, and whether they're still worth starting.",
     category: "YouTube",
     author: "Muhammad Haseeb",
     date: "Jul 31, 2026",
+    updated: "Jan 2, 2027",
     readTime: "8 min",
     image: "/images/blog-youtube-automation-2025.png",
     tags: ["YouTube","Automation","Passive Income"],
     content: `
-<p>"Faceless" YouTube channels — where you never appear on camera — are one of the most talked-about online business models. But a lot of the advice online is pure hype. Here's an honest look at how YouTube automation actually works in 2026, what it costs, and whether it's still worth starting.</p>
+<p>"Faceless" YouTube channels — where you never appear on camera — are one of the most talked-about online business models. But a lot of the advice online is pure hype. Here's an honest look at how YouTube automation actually works in 2027, what it costs, and whether it's still worth starting.</p>
 
 <h2>What "YouTube automation" really means</h2>
 <p>It simply means running a channel where the work — scripting, voiceover, editing, thumbnails — is systemised and often outsourced, so you act as the producer rather than the on-camera creator. Common niches include finance, tech, history, motivation and "top 10" style content.</p>
@@ -760,9 +788,16 @@ export const BLOG_POSTS = [
 
 <h2>How these channels make money</h2>
 <p>Income usually comes from a mix of YouTube ad revenue (once you meet monetisation requirements), affiliate links, brand sponsorships and selling your own products. Sponsorships and affiliates often earn more than ads alone.</p>
+<p>To earn from ads, a channel needs 1,000 subscribers plus either 4,000 qualified watch hours in the last 12 months or 10 million qualified Shorts views in the last 90 days. Reaching the number is not the end: YouTube then reviews the channel before approving it.</p>
 
-<h2>The 2026 reality check</h2>
-<p>YouTube has cracked down hard on low-effort, mass-produced content. Channels that pump out generic, repetitive AI videos now struggle to get monetised or recommended. In 2026, originality, genuine value and quality production are what survive — automation is about systemising good content, not spamming cheap content.</p>
+<h2>The rule that decides most faceless channels</h2>
+<p>YouTube does not pay for what it calls "inauthentic content". In July 2026 it explained the rule in more detail, with three groups of videos that can't be monetised:</p>
+<ul>
+<li><strong>Generic or repetitive videos</strong> that look made from a template, such as slideshows or near-identical storylines with little commentary.</li>
+<li><strong>Off-putting or manipulative videos</strong> made to upset people for views.</li>
+<li><strong>AI personas on sensitive topics</strong>, such as an invented "doctor" or finance expert giving advice.</li>
+</ul>
+<p>Using AI is not the problem; interchangeable videos are. A simple test: if a viewer watched five of your videos in a row, would each one teach or show something different? Automation should systemise good content, not multiply cheap content.</p>
 
 <h2>What it actually costs</h2>
 <p>Expect to invest in scripts, voiceovers (AI or human), editing and thumbnails — from a modest DIY budget to a few hundred dollars per video if fully outsourced. Most channels need several months of consistent publishing before meaningful income appears.</p>
@@ -770,11 +805,18 @@ export const BLOG_POSTS = [
 <h2>Is it worth it?</h2>
 <p>YouTube automation can build a real, semi-passive asset — but it's a business, not a get-rich-quick scheme. Success comes from choosing the right niche, keeping quality high, and staying consistent long enough for the algorithm to trust you. Anyone promising guaranteed income by next month is selling a dream, not a strategy.</p>
 
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.google.com/youtube/answer/1311392" rel="noopener" target="_blank">YouTube Help — Channel monetization policies</a></li>
+<li><a href="https://support.google.com/youtube/answer/72851" rel="noopener" target="_blank">YouTube Help — YouTube Partner Program eligibility</a></li>
+<li><a href="https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/" rel="noopener" target="_blank">TechCrunch — YouTube clarifies its inauthentic content policy (July 2026)</a></li>
+</ul>
+
 <p>Thinking about launching or scaling a channel? <a href="/consultation">Book a free consultation</a> with HaadinGlobal and we'll help you plan it properly.</p>
 `,
   },  {
     slug: "choosing-meta-ads-agency-pakistan",
-    title: "How to Choose a Meta Ads Agency in Pakistan (2026 Checklist)",
+    title: "How to Choose a Meta Ads Agency in Pakistan (8-Point Checklist)",
     excerpt: "Hiring someone to run your Facebook & Instagram ads? Here's the exact checklist to separate a real Meta Ads agency from someone who just boosts posts.",
     category: "Paid Ads",
     author: "HaadinGlobal Team",
@@ -792,7 +834,7 @@ export const BLOG_POSTS = [
 <p>Ask them: "How will you structure my campaigns?" A competent agency will talk about cold prospecting, warm retargeting, and lookalike audiences — not just "we'll target people interested in your niche." If they can't explain the structure, they probably don't have one.</p>
 
 <h2>3. Do they talk about creative testing?</h2>
-<p>Meta Ads success in 2026 lives or dies on creative — the ad itself, not just targeting. Ask how many ad variations they test per campaign. "We'll make one good ad" is a warning sign; "we test 3-5 creative angles and cut what underperforms" is what a serious operator says.</p>
+<p>Meta Ads success lives or dies on creative — the ad itself, not just targeting. Ask how many ad variations they test per campaign. "We'll make one good ad" is a warning sign; "we test 3-5 creative angles and cut what underperforms" is what a serious operator says.</p>
 
 <h2>4. Will they show you real numbers, not just screenshots?</h2>
 <p>Anyone can screenshot a good month. Ask for a live screen-share of an actual ad account — reach, cost per result, ROAS, over a real time period. If an agency is confident in their work, they won't hesitate to show you the real dashboard.</p>
@@ -826,13 +868,14 @@ export const BLOG_POSTS = [
   },
   {
     slug: "shopify-vs-wordpress-pakistan-ecommerce",
-    title: "Shopify vs WordPress for Pakistani eCommerce Businesses (2026)",
+    title: "Shopify vs WordPress for Pakistani eCommerce Businesses",
     seoTitle: "Shopify vs WordPress for eCommerce in Pakistan",
     excerpt: "Starting an online store in Pakistan? Here's an honest comparison of Shopify and WordPress/WooCommerce — cost, ease of use, payment gateways and which fits your business.",
     metaDescription: "Shopify vs WordPress/WooCommerce for an online store in Pakistan: cost, ease of use, payment gateways and which one fits your business.",
     category: "eCommerce",
     author: "HaadinGlobal Team",
     date: "Sep 11, 2026",
+    updated: "Jan 2, 2027",
     readTime: "8 min",
     image: "/images/shopify-scale.png",
     tags: ["Shopify", "WordPress", "eCommerce", "Pakistan"],
@@ -843,7 +886,7 @@ export const BLOG_POSTS = [
 <p><strong>Shopify</strong> is better if you want a store running fast, with minimal technical headache, and you're comfortable with a monthly subscription. <strong>WordPress + WooCommerce</strong> is better if you want maximum control, lower long-term cost, and don't mind more setup and maintenance work.</p>
 
 <h2>Cost comparison</h2>
-<p>Shopify has a predictable monthly fee (plans typically start around $25-39/month internationally) plus transaction fees unless you use Shopify Payments. WordPress + WooCommerce is technically "free" software, but you pay for hosting, a theme, plugins, and — critically — more developer time to keep everything secure and updated. For a small store, Shopify's all-in-one cost is often simpler; for a larger catalogue with custom needs, WooCommerce can end up cheaper long-term.</p>
+<p>Shopify has a predictable monthly fee. Its pricing page for Pakistan lists the Basic plan at US$25 a month, or US$19 a month if you pay for the year (checked January 2027). Shopify can also charge a transaction fee when you use another payment provider instead of Shopify Payments, and the rate depends on your plan. WordPress + WooCommerce is technically "free" software, but you pay for hosting, a theme, plugins, and — critically — more developer time to keep everything secure and updated. For a small store, Shopify's all-in-one cost is often simpler; for a larger catalogue with custom needs, WooCommerce can end up cheaper long-term.</p>
 
 <h2>Ease of use</h2>
 <p>Shopify wins here clearly. It's built specifically for selling products — the admin panel, inventory, and checkout are all designed around eCommerce from day one. WordPress is a general content-management system with WooCommerce added on top, so there's more configuration involved to get the same result.</p>
@@ -866,12 +909,17 @@ export const BLOG_POSTS = [
 <h2>Our honest take</h2>
 <p>For most Pakistani D2C brands selling nationally with some international ambition, Shopify's speed-to-launch and clean checkout experience usually wins. For businesses deeply reliant on local payment methods and COD logistics, a well-built WooCommerce store can serve the market better.</p>
 
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.shopify.com/pk/pricing" rel="noopener" target="_blank">Shopify — Pricing for Pakistan</a></li>
+</ul>
+
 <p>Not sure which fits your business? <a href="/consultation">Book a free consultation</a> and we'll recommend the right platform based on your actual products, market and budget — not just what's easier for us to sell.</p>
 `,
   },
   {
     slug: "local-seo-guide-small-business-pakistan",
-    title: "Local SEO Guide for Small Businesses in Pakistan (2026)",
+    title: "Local SEO Guide for Small Businesses in Pakistan",
     excerpt: "A practical, step-by-step local SEO guide for Pakistani small businesses — Google Business Profile, citations, reviews, and ranking for 'near me' searches in your own city.",
     metaDescription: "A step-by-step local SEO guide for Pakistani small businesses: Google Business Profile, citations, reviews and ranking for 'near me' searches.",
     category: "SEO",
@@ -921,17 +969,18 @@ export const BLOG_POSTS = [
   },
   {
     slug: "tiktok-ads-vs-meta-ads-2026",
-    title: "TikTok Ads vs Meta Ads — What Works Better in 2026?",
-    excerpt: "TikTok Ads or Meta Ads for your business in 2026? A practical comparison of cost, audience, creative style and which platform fits different kinds of businesses.",
-    metaDescription: "TikTok Ads or Meta Ads in 2026? Compare cost, audience, creative style and tracking to see which platform fits your business and budget.",
+    title: "TikTok Ads vs Meta Ads — What Works Better in 2027?",
+    excerpt: "TikTok Ads or Meta Ads for your business in 2027? A practical comparison of cost, audience, creative style and which platform fits different kinds of businesses.",
+    metaDescription: "TikTok Ads or Meta Ads in 2027? Compare cost, audience, creative style and tracking to see which platform fits your business and budget.",
     category: "Paid Ads",
     author: "HaadinGlobal Team",
     date: "Sep 11, 2026",
+    updated: "Jan 2, 2027",
     readTime: "7 min",
     image: "/images/meta-ads.png",
-    tags: ["TikTok Ads", "Meta Ads", "Paid Ads", "2026"],
+    tags: ["TikTok Ads", "Meta Ads", "Paid Ads"],
     content: `
-<p>Both TikTok and Meta (Facebook/Instagram) are "scroll and discover" platforms — but they behave differently enough in 2026 that picking the wrong one can waste a real budget. Here's how to decide.</p>
+<p>Both TikTok and Meta (Facebook/Instagram) are "scroll and discover" platforms — but they behave differently enough in 2027 that picking the wrong one can waste a real budget. Here's how to decide.</p>
 
 <h2>Audience and demographics</h2>
 <p>TikTok's core strength remains a younger, highly engaged audience, though its user base has broadened significantly since its early years. Meta's audience skews slightly older on average and remains the deeper platform for reaching a wide age range in one place, from Gen Z through older millennials and beyond.</p>
@@ -941,6 +990,9 @@ export const BLOG_POSTS = [
 
 <h2>Cost per result</h2>
 <p>TikTok Ads often deliver a lower cost-per-impression and can be very efficient for building broad awareness quickly, especially for visually engaging or trend-friendly products. Meta Ads, with years of accumulated targeting and retargeting data across the ecosystem, often edges out on cost-per-conversion for direct-response campaigns once the pixel has enough data to optimize.</p>
+
+<h2>Minimum budget: check this first</h2>
+<p>TikTok sets a floor. A daily budget must be above <strong>$50 for a campaign</strong> and above <strong>$20 for each ad group</strong>, so testing three audiences side by side already needs more than $60 a day. Meta usually lets you start with less. If your whole test budget is smaller than TikTok's minimum, start with Meta and come back to TikTok when one offer is already selling.</p>
 
 <h2>Where TikTok Ads tend to win</h2>
 <ul>
@@ -953,7 +1005,7 @@ export const BLOG_POSTS = [
 <ul>
 <li>Direct-response campaigns aiming for leads or immediate sales</li>
 <li>Retargeting website visitors who didn't convert the first time</li>
-<li>Businesses needing precise audience targeting (interests, behaviours, lookalikes)</li>
+<li>Businesses with data to work from: website visitors, customer lists and lookalike audiences. Interest targeting still exists, but Meta merged many interests into broader groups in January 2026</li>
 <li>Wider age-range targeting in a single campaign</li>
 </ul>
 
@@ -965,6 +1017,12 @@ export const BLOG_POSTS = [
 
 <h2>Our recommendation if you can only pick one</h2>
 <p>If your product is visual, impulse-friendly, and you can produce genuine native content regularly — start with TikTok. If you need reliable lead generation, retargeting, or are targeting a broader age range — start with Meta. Either way, budget for platform-specific creative from day one; it's the single biggest factor separating a profitable campaign from a wasted one.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://ads.tiktok.com/help/article/budget?lang=en" rel="noopener" target="_blank">TikTok Business Help Center — About budgets (updated July 2026)</a></li>
+<li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version24.0" rel="noopener" target="_blank">Meta for Developers — Marketing API v24.0 changes (detailed targeting)</a></li>
+</ul>
 
 <p>Not sure which platform fits your product? <a href="/consultation">Book a free consultation</a> and we'll recommend the right starting point based on your actual business and budget.</p>
 `,
@@ -1073,7 +1131,7 @@ export const BLOG_POSTS = [
   },
   {
     slug: "best-digital-marketing-agencies-pakistan-2026",
-    title: "How to Choose the Best Digital Marketing Agency in Pakistan (2026)",
+    title: "How to Choose the Best Digital Marketing Agency in Pakistan",
     seoTitle: "Best Digital Marketing Agency in Pakistan? How to Choose",
     excerpt: "We're an agency ourselves, so this isn't a list that ranks us first. It's the checks, red flags and questions that show which agency fits your business.",
     metaDescription: "There is no single best agency. Agency types compared, 7 checks, red flags and questions to ask before you hire a digital marketing agency in Pakistan.",
@@ -1150,7 +1208,7 @@ export const BLOG_POSTS = [
   },
   {
     slug: "how-to-choose-an-seo-agency-pakistan",
-    title: "How to Choose an SEO Agency in Pakistan (2026 Checklist)",
+    title: "How to Choose an SEO Agency in Pakistan: A Checklist",
     excerpt: "Guaranteed #1 rankings, $50/month packages, copy-pasted case studies — Pakistan's SEO market is full of red flags. Here's exactly what to check before you sign a contract.",
     metaDescription: "Guaranteed #1 rankings and $50 packages are red flags. What to check before you hire an SEO agency in Pakistan and sign a contract.",
     category: "SEO",
@@ -1255,10 +1313,10 @@ export const BLOG_POSTS = [
   },
   {
     slug: "ai-automation-for-small-business-2026",
-    title: "AI Automation for Small Business: What It Actually Means in 2026",
-    seoTitle: "AI Automation for Small Business (2026 Guide)",
-    excerpt: "Past the buzzword — what AI automation actually looks like for a small or mid-size business in 2026, real use cases, realistic ROI, and where it still needs a human in the loop.",
-    metaDescription: "What AI automation really looks like for small businesses in 2026: real use cases, realistic ROI, and where a human still needs to be involved.",
+    title: "AI Automation for Small Business: What It Actually Means",
+    seoTitle: "AI Automation for Small Business: A Practical Guide",
+    excerpt: "Past the buzzword — what AI automation actually looks like for a small or mid-size business, real use cases, realistic ROI, and where it still needs a human in the loop.",
+    metaDescription: "What AI automation really looks like for small businesses: real use cases, realistic ROI, and where a human still needs to be involved.",
     category: "Growth",
     author: "HaadinGlobal Team",
     date: "Sep 18, 2026",
