@@ -8,7 +8,7 @@
 **Blog, 12 evergreen posts**: the year was removed from titles, descriptions or text. Their dates did not change, because the advice did not. URLs are unchanged everywhere.
 **Also:** 9 cover images redrawn to match the new titles; the year removed from the free checklist (PDF and homepage).
 **Layout:** blog cover images keep their 1200×630 shape, so the title on them is no longer cut off on phones.
-**Not changed:** the three price guides (Pakistan, UAE, website cost) still say 2026 until the owner confirms 2027 prices.
+**Price guides (second PR, same day):** the owner confirmed that the published rates stay the same for 2027. The three price guides (Pakistan, UAE, website cost) now say 2027 and show our own starting prices, read from `src/data/services.ts` so they always match `/pricing`. Market ranges are labelled as our estimates, and the store range now starts at PKR 25,000, because the old PKR 80,000 contradicted our own Shopify price. Two covers redrawn.
 
 **Semrush Position Tracking** (campaign 32494085_6044095), position now and at the start of the period: haadinglobal 1 (1), digital marketing agency in sahiwal 17 (20), seo services in sahiwal 17 (32), digital marketing agency in multan 27 (22). Not in the top 100: digital marketing agency in pakistan, seo services in lahore, seo services in islamabad, digital marketing agency qatar, meta ads agency pakistan, how long does seo take.
 **IndexNow note:** Bing still answers 403 to direct submissions with the new key; submitting through yandex.com/indexnow works, and Bing Webmaster Tools listed all 83 URLs on 29 Dec.
